@@ -111,6 +111,20 @@ See [its README](../iterations/06-readme-workflow/README.md).
 `feat/readme-sync`, the `/readme-sync` skill and a README step in
 `/doc-audit`, was dropped (ADR 0068).
 
+### Iteration 7: sections and octaves
+
+See [its README](../iterations/07-sections-and-octaves/README.md).
+
+1. **Planned.** `feat/repeat-octave`: `(xN ...)`, and `(octave N
+   SOURCE)` (ADR 0072)
+2. **Planned.** `feat/show-duration`: `:show-duration` on a score, group
+   and member (ADR 0074)
+3. **Planned.** `feat/pickup-from-end`: `:pickup (from-end P)`
+4. **Planned.** `feat/sections`: `section` and the piece's body (ADR
+   0073); Jaya Semara rewritten with them
+5. **Planned.** `feat/several-pieces`: several pieces in a file (ADRs
+   0071, 0075); Gambangan with two pieces
+
 ### Deferred
 
 Scores in Typst documents (06) and the old "v2 features" are in the

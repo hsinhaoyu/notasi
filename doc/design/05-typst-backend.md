@@ -35,6 +35,11 @@ bold but the standalone title, a line between an annotation row and
 its group's rows, the last pulse closed on its right, and subtler
 part-marker defaults: iteration 5's backend is built.
 
+**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
+the command line and `render-piece` for files with several pieces
+(ADR 0071), and `--save-piece` writing one file per piece (ADR 0075).
+The JSON contract stays version 4 and the template doesn't change.
+
 ## Responsibility
 
 - Guile side: serialise the layout `figure` to JSON, write a small `.typ`
@@ -720,6 +725,39 @@ committed. `make manual` copies them into `doc/manual/src/figures/`
 with mdBook alone (07). `tests/manual.scm` checks that every image a
 page shows has an example to draw it from, and `tests/examples.scm`
 that it has its image.
+
+## Iteration 7
+
+**Planned** (ADRs 0071, 0075), agreed and not built. The figure, the
+JSON contract (version 4) and the template don't change: sections and
+`:show-duration` are the reader's and layout's (03, 04).
+
+- **Reading.** `render-piece`, `notasi render` and `--list` read a file
+  with `read-pieces-file` (03), and draw each score with the piece that
+  holds it. `(render-score piece score ...)` and `render-one-file` are
+  unchanged: their scores are one piece's.
+- **The file's scores**, for `--score`, `--all`, `--list` and drawing
+  without `--score`: the scores written, in file order, then the
+  default scores of the pieces that have none, in piece order. Score
+  names are unique in the file, so `--score NAME` needs no piece.
+  Without `--score`, the first of them is drawn, to `PIECE.EXT` as now.
+- **`--all`** draws every score to `NAME_SCORE.EXT`; a file whose only
+  score is a single unnamed piece's `default` draws it to `NAME.EXT`, as
+  now. A file with several pieces and no `score` forms draws each
+  piece's default score to `NAME_PIECE.EXT`, its name being the piece's.
+- **`--list`** prints those scores' names, one per line. A file whose
+  only score is `default` prints nothing, as now.
+- **`--save-piece FILE`** (ADR 0075): a file with one piece is saved to
+  FILE, as now. A file with several saves every piece, each to FILE with
+  `_PIECE` before its extension (`--save-piece out.json` writes
+  `out_gambangan.json` and `out_gambangan-4.json`); on success nothing
+  is printed for them, as now. `--save-piece -` for a file with several
+  pieces prints `notasi: ` and a message saying to save them to a file,
+  and exits with status 1, before anything is drawn.
+- **The command line as a contract** (ADR 0048) doesn't change: an
+  editor draws one score with `--score NAME -o OUT`, and score names
+  are unique in the file. The Emacs package (08) doesn't change.
+- **The manual's figures** are named as now, `figures/NAME_SCORE.png`.
 
 ## Version pinning
 

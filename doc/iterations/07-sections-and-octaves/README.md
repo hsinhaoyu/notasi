@@ -1,6 +1,6 @@
 # Iteration 7: sections and octaves
 
-Status: deciding
+Status: building
 
 ## Goal
 
@@ -80,7 +80,7 @@ In dependency order (ADR 0023), one PR per step. Each ADR lands with the first d
 3. `04-layout.md` and `05-typst-backend.md`: `:show-duration` (one-column notes for any part, the step rule, collisions on `notes` rows); default scores named after their pieces; `--save-piece` with several pieces.
 4. The build order in `doc/design/README.md`, and the milestones here.
 
-Promoted so far: `01-notation.md` and the glossary (ADRs 0071–0074), `02-piece.md`, `03-reader.md` and `04-layout.md`.
+Promoted so far: `01-notation.md` and the glossary (ADRs 0071–0074), `02-piece.md`, `03-reader.md`, `04-layout.md` and `05-typst-backend.md` (ADR 0075), and the build order. Promotion is complete.
 
 Settled (2026-11-29), the questions [several pieces in a file](design_ideas/2026-11-28-several-pieces.md) left open:
 
@@ -92,4 +92,12 @@ Settled (2026-11-29), the questions [several pieces in a file](design_ideas/2026
 
 ## Milestones
 
-Not yet planned.
+Each milestone is its own branch and PR into `dev`, started with `/start-milestone <branch>`, with no slices. Each updates the records, reader, layout and command it touches, the golden files, and the manual, with an example and its mistakes (acceptance test 3). After each one, `make check` passes. The design is in 01–05, "Iteration 7".
+
+1. **`feat/repeat-octave`** (01, 03, ADR 0072): `(xN ...)` as `rep`, and `(octave N SOURCE)`, also on another instrument with the same scale; the reserved names; `bad-octave`, `octave-of-strokes`, `wrong-scale`. First: the smallest, and the later milestones' examples use both.
+2. **`feat/show-duration`** (01–04, ADR 0074): `:show-duration` on a score, group and member; group members as `member` records; one-column notes for any part, the step, labels, holds and compact rows; the saved piece's `show_duration` (version 2). Closes the backlog item "Strokes drawn at their durations".
+3. **`feat/pickup-from-end`** (01, 03): `:pickup (from-end P)` in a piece without sections, the note cut at the pickup's start.
+4. **`feat/sections`** (01–03, ADR 0073): `section`, the piece's body, the union of parts, silence and `_` at a section's start, `from-end` from the last section, and their errors. `examples/gallery/jaya-semara.nts` rewritten with `x2`, sections and `:pickup (from-end 1)`, its figures unchanged, with a new score of a kantilan part written with `(octave 1 @polos)` (acceptance test 1).
+5. **`feat/several-pieces`** (01–05, ADRs 0071, 0075): piece names, `read-pieces-file`, `:piece` on scores, default scores per piece, top-level parts only in a one-piece file; the saved piece's `name`, golden files ending in `-piece.json`, and `--save-piece` with several pieces. The Gambangan file with two pieces, the second with four reyong parts (acceptance test 2).
+
+Then Verify: the acceptance test, and `/doc-audit`.
