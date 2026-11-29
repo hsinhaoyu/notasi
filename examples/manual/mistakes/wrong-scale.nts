@@ -1,0 +1,6 @@
+(piece "Two scales")
+(use gong-kebyar)
+(scale pelog ding dong deng deung dung dang daing)
+(instrument gender pelog ding2 dong2 deng2 deung2 dung2 dang2 daing2)
+(pattern figure :instrument gender ding2 dong2 deng2 dung2)
+(part :instrument reyong (octave 1 @figure))

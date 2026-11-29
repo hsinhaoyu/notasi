@@ -24,7 +24,8 @@ and span annotations, a part's `texts`, the `free-text` and
 `annotation-row` records and the group's `annotation` since
 `feat/collapsed-annotation`, so every record change of "Iteration 5"
 is built. Saving the piece (ADR 0058) since `feat/save-piece`, in
-`(notasi export-piece)`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
+`(notasi export-piece)`. Spans of patterns used inside `octave` since
+iteration 7's `feat/repeat-octave`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
 the piece's `name`, a file read as a list of pieces (ADR 0071), the
@@ -525,7 +526,8 @@ sections don't have it, so invariants 1 to 4 hold as now, and layout
 can't tell how a part was written. The pickup taken from the end,
 `(from-end P)`, gives the same `pickup` and `length` as a written one.
 
-Octaves (ADR 0072): a pattern used inside `octave` gives a
+Octaves (ADR 0072), **implemented** since `feat/repeat-octave`: a
+pattern used inside `octave` gives a
 `pattern-span` as any use does, with the names in force. Its `pattern`
 may then be written for another instrument than the part's, with the
 same scale. The span records no octave shift: the events already have

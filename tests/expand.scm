@@ -1575,6 +1575,429 @@ else (KIND TIME) of the &expansion-error, or the raised object."
     (list "no value" 'bad-option "(@ plain :annotation)")
     (list "twice" 'duplicate-option "(@ plain :annotation \"a\" :annotation \"b\")"))))
 
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/repeat-octave: `(xN TOKEN ...)` and
+;;; `(octave N SOURCE)`. Written from 01-notation.md ("Tokens",
+;;; "Durations", "pattern", "Octaves"), 02-piece.md ("Iteration 7",
+;;; "Octaves"), 03-reader.md ("Iteration 7", "Step 9, tokens" and its
+;;; bullets decided for feat/repeat-octave; the error cases "`xN`" and
+;;; "Octaves"), ADRs 0029 and 0072; not from the implementation.
+;;; Choices made where the docs are not explicit:
+;;; - `(x00 1)` is N = 0: bad-rep. `(xa 1)` and `(xb2 1)` are not xN
+;;;   (x followed by something other than digits): unknown-token, at
+;;;   their time.
+;;; - The octave shift's errors at the use (octave-of-strokes,
+;;;   wrong-scale) list no uses for the pattern the `octave` names, as
+;;;   wrong-instrument and undefined-pattern don't: the offending token
+;;;   is the use. moved-note-out-of-range lists the source pattern, as
+;;;   for `:step` ("with the chain of uses").
+;;; - A pattern of strokes in an `octave` on a pitched instrument is
+;;;   octave-of-strokes (listed first in 03), not wrong-scale.
+;;; - `(octave 1 (octave 1 @two))` and `(octave 1 (rep 2 @two))` are
+;;;   bad-octave: SOURCE is one `@NAME` or `(@ NAME ...)`. So is
+;;;   `(octave 1 . @two)`. An undefined source pattern is
+;;;   undefined-pattern, as for any use.
+;;; - bad-octave's time is where the `octave` list starts.
+
+;;; wide: every key from ding1 to dang3 on selisir, so that a pattern
+;;; moved by an octave lands on it.
+;;; ding1 0  dong1 1  deng1 2  dung1 3  dang1 4
+;;; ding2 5  dong2 6  deng2 7  dung2 8  dang2 9
+;;; ding3 10 dong3 11 deng3 12 dung3 13 dang3 14
+(define wide
+  (make-instrument
+   'wide selisir
+   (list->vector
+    (map (match-lambda ((name octave) (pitched-note name octave)))
+         '((ding 1) (dong 1) (deng 1) (dung 1) (dang 1)
+           (ding 2) (dong 2) (deng 2) (dung 2) (dang 2)
+           (ding 3) (dong 3) (deng 3) (dung 3) (dang 3))))
+   loc))
+
+;;; pelog: another scale, of seven pitches, and an instrument on it.
+(define pelog
+  (make-scale 'pelog
+              (list (deg 'ding 'i "i") (deg 'dong 'o "o") (deg 'deng 'e "e")
+                    (deg 'deung #f "eu") (deg 'dung 'u "u") (deg 'dang 'a "a")
+                    (deg 'daing #f "ai"))
+              #t loc))
+
+;; gender: 1 ding2  2 dong2  3 deng2
+(define gender
+  (make-instrument 'gender pelog
+                   (vector (make-note 'ding2 0 2) (make-note 'dong2 1 2)
+                           (make-note 'deng2 2 2))
+                   loc))
+
+;;; The patterns of the tests above, and these, as (NAME INSTRUMENT
+;;; LINE BODY).
+(define oct-pattern-specs
+  `((oct-wide    ,wide   80 "(octave 1 @degrees)")
+    (oct-in      ,reyong 81 "1 (octave 1 @degrees)")
+    (hi-lo       ,reyong 82 "i2 deng1")
+    (pel         ,gender 83 "1 2")
+    (oct-x       ,wide   84 "(x2 (octave 1 @degrees))")
+    (x-body      ,reyong 85 "(x2 3 4)")
+    (oct-pel     ,reyong 86 "1 (octave 0 @pel)")
+    (oct-wide-j  ,wide   87 "(octave 1 @jkey)")
+    (oct-wide-js ,wide   88 "(octave 1 (@ jkey :step 1))")))
+
+(define oct-patterns
+  (append all-patterns
+          (map (match-lambda
+                 ((name instrument line body)
+                  (cons name (cons (pat name instrument line) (toks body)))))
+               oct-pattern-specs)))
+
+(define (oct-record name)
+  (car (assq-ref oct-patterns name)))
+
+(define (opart str instrument)
+  "(TRIPLES LENGTH SPANS) from expand-part with oct-patterns, spans as
+span-fields sorted by start then depth; or the raised object."
+  (guard (c (#t c))
+    (call-with-values
+        (lambda () (expand-part (toks str) instrument #:patterns oct-patterns))
+      (lambda (events length spans . rest)
+        (list (map (lambda (e)
+                     (list (event-start e) (event-duration e) (event-notes e)))
+                   events)
+              length
+              (by-start-then-depth (map span-fields spans)))))))
+
+(define (o-triples str instrument)
+  (match (opart str instrument) ((triples _ _) triples) (other other)))
+(define (o-length str instrument)
+  (match (opart str instrument) ((_ length _) length) (other other)))
+(define (o-spans str instrument)
+  (match (opart str instrument) ((_ _ spans) spans) (other other)))
+
+(define (o-err str instrument)
+  "(KIND TIME USES) of the &expansion-error expand-part raises for STR."
+  (let ((c (opart str instrument)))
+    (if (expansion-error? c)
+        (list (expansion-error-kind c) (expansion-error-time c)
+              (expansion-error-uses c))
+        c)))
+
+(define (o-err-line str instrument)
+  "(KIND TIME LINE USES) of the &expansion-error raised for STR."
+  (let ((c (opart str instrument)))
+    (if (expansion-error? c)
+        (list (expansion-error-kind c) (expansion-error-time c)
+              (expansion-error-line c) (expansion-error-uses c))
+        c)))
+
+(define (o-check str instrument)
+  "check-pattern on STR with oct-patterns: ok when it returns, else
+(KIND TIME) of the &expansion-error, or the raised object."
+  (let ((c (guard (c (#t c))
+             (check-pattern (toks str) instrument #:patterns oct-patterns)
+             'ok)))
+    (if (expansion-error? c)
+        (list (expansion-error-kind c) (expansion-error-time c))
+        c)))
+
+(define (o-event-tests cases)
+  "CASES is a list of (NAME INSTRUMENT TOKENS TRIPLES)."
+  (for-each
+   (match-lambda
+     ((name instrument tokens expected)
+      (test-equal name expected (o-triples tokens instrument))))
+   cases))
+
+(define (o-error-tests kind cases)
+  "CASES is a list of (NAME INSTRUMENT TOKENS TIME USES)."
+  (for-each
+   (match-lambda
+     ((name instrument tokens time uses)
+      (test-equal name (list kind time uses) (o-err tokens instrument))))
+   cases))
+
+;;; (xN TOKEN ...)
+
+(test-group "iteration 7: xN"
+  (event-tests
+   (list
+    (list "(x2 ...) plays its tokens twice" reyong "(x2 1 2)"
+          '((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1))))
+    (list "(x1 ...) is the body itself" reyong "(x1 1 2)"
+          '((0 1 (0)) (1 1 (1))))
+    (list "notes before and after" reyong "1 (x3 2) 3"
+          '((0 1 (0)) (1 1 (1)) (2 1 (1)) (3 1 (1)) (4 1 (2))))
+    (list "strokes" gong "(x2 G P)"
+          '((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1))))
+    (list "a chord in the body" reyong "(x2 (1 3))"
+          '((0 1 (0 2)) (1 1 (0 2))))
+    (list "01's example: (x2 o2:1/2) is o2:1/2 o2, and a note after it is half a pulse"
+          reyong "(x2 o2:1/2) 3"
+          '((0 1/2 (4)) (1/2 1/2 (4)) (1 1/2 (2))))
+    (list "the body takes the duration in force before it" reyong "1:2 (x2 2) 3"
+          '((0 2 (0)) (2 2 (1)) (4 2 (1)) (6 2 (2))))
+    (list "every repetition starts with the duration before it; after it, the body's last"
+          reyong "1:1/2 (x2 2 3:1) 4"
+          '((0 1/2 (0)) (1/2 1/2 (1)) (1 1 (2)) (2 1/2 (1)) (5/2 1 (2))
+            (7/2 1 (3))))
+    (list "a leading _ holds the note before, then the body's last note"
+          reyong "1 (x2 _ 2)"
+          '((0 2 (0)) (2 2 (1)) (4 1 (1))))
+    (list "a leading _, the body's last note not its first" reyong "1 (x2 _ 2 3)"
+          '((0 2 (0)) (2 1 (1)) (3 2 (2)) (5 1 (1)) (6 1 (2))))
+    (list "nested: (x4 (x2 1) 2)" reyong "(x4 (x2 1) 2)"
+          '((0 1 (0)) (1 1 (0)) (2 1 (1)) (3 1 (0)) (4 1 (0)) (5 1 (1))
+            (6 1 (0)) (7 1 (0)) (8 1 (1)) (9 1 (0)) (10 1 (0)) (11 1 (1))))
+    (list "nested in rep, and rep in xN" reyong "(rep 2 (x2 1)) (x2 (rep 1 2))"
+          '((0 1 (0)) (1 1 (0)) (2 1 (0)) (3 1 (0)) (4 1 (1)) (5 1 (1))))))
+  (test-equal "the length" 4 (len "(x2 1 2)" reyong))
+  (test-equal "two digits: x10" 10 (len "(x10 1)" reyong))
+  (test-equal "x16, with a duration" 4 (len "(x16 1:1/4)" reyong))
+  (test-equal "trailing rests in the body count" 6 (len "(x3 1 -)" reyong))
+  (for-each
+   (lambda (body)
+     (test-equal (string-append "exactly rep: " body)
+       (triples (string-append "1:1/3 (rep 3 " body ") 4") reyong)
+       (triples (string-append "1:1/3 (x3 " body ") 4") reyong)))
+   '("1 _ 2:1/2" "_ 2 - 3:2" "(1 2) (rep 2 3)" "1 / 2 |"))
+  (test-equal "tokens built by hand"
+    '(((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1))) . 4)
+    (match (expand-list (list (list 'x2 1 2)) reyong)
+      (((? list? events) . length)
+       (cons (map (lambda (e)
+                    (list (event-start e) (event-duration e) (event-notes e)))
+                  events)
+             length))
+      (other other)))
+  (error-tests 'hold-without-note
+   (list
+    (list "a part starting with xN that starts with _" reyong "(x2 _ 1)" 0)
+    (list "the body ends in a rest: the second time" reyong "1 (x2 _ 2 -)" 4)))
+  (error-tests 'misplaced-pulse-check
+   (list
+    (list "| in the body is checked at every repetition" reyong
+          "(x2 1:1/4 2 3 4 |) 5:1/2 (x2 1 |)" 7/2))))
+
+(test-group "iteration 7: xN with patterns"
+  (o-event-tests
+   (list
+    (list "(x2 @two)" reyong "(x2 @two)"
+          '((0 1 (2)) (1 1 (3)) (2 1 (2)) (3 1 (3))))
+    (list "xN in a pattern's body" reyong "@x-body"
+          '((0 1 (2)) (1 1 (3)) (2 1 (2)) (3 1 (3))))))
+  (test-equal "(x2 @two): one span per repetition"
+    '((two "two" "two" 0 2 0) (two "two" "two" 2 4 0))
+    (o-spans "(x2 @two)" reyong))
+  (test-equal "xN in a pattern's body: one span for the pattern"
+    '((x-body "x-body" "x-body" 0 4 0))
+    (o-spans "@x-body" reyong))
+  (test-equal "check-pattern: xN in a body" 'ok (o-check "(x2 1 2) (x2 @two)" reyong))
+  (test-equal "check-pattern: a bad xN in a body" '(bad-rep 1)
+    (o-check "1 (x0 2)" reyong))
+  (test-equal "check-pattern: x and a letter in a body" '(unknown-token 1)
+    (o-check "1 (xa 2)" reyong)))
+
+(test-group "iteration 7: xN errors"
+  (for-each
+   (match-lambda
+     ((name tokens time line)
+      (test-equal name (list 'bad-rep time line) (rep-err tokens reyong))))
+   (list
+    (list "x0" "(x0 1)" 0 1)
+    (list "x00 is 0" "(x00 1)" 0 1)
+    (list "no tokens" "(x2)" 0 1)
+    (list "an improper list" "(x2 1 . 2)" 0 1)
+    (list "at the time where it starts" "1 2:1/2 (x0 3)" 3/2 1)
+    (list "at its line" "1\n(x0 1)" 1 2)
+    (list "nested: the inner one's time and line" "(x2 1\n (x0 2))" 1 2)
+    (list "the shape is checked before the body" "(x0 9)" 0 1)))
+  (error-tests 'unknown-token
+   (list
+    (list "x and a letter is not xN" reyong "(xa 1)" 0)
+    (list "at its time" reyong "1 (xa i2)" 1)
+    (list "x, a letter and a digit" reyong "(xb2 1)" 0))))
+
+;;; (octave N SOURCE)
+
+(test-group "iteration 7: octave events"
+  (o-event-tests
+   (list
+    (list "N is added to every note's octave number" wide "(octave 1 @degrees)"
+          '((0 1 (10)) (1 1 (11))))
+    (list "on the pattern's own instrument" reyong "(octave 1 @bottom-key)"
+          '((0 1 (5))))
+    (list "N may be negative" wide "(octave -1 @degrees)"
+          '((0 1 (0)) (1 1 (1))))
+    (list "N may be 0: unshifted, on another instrument" wide "(octave 0 @degrees)"
+          '((0 1 (5)) (1 1 (6))))
+    (list "N = 0 on the pattern's own instrument is the pattern" reyong
+          "(octave 0 @two)" '((0 1 (2)) (1 1 (3))))
+    (list "key numbers mean the pattern's instrument's keys" wide
+          "(octave 1 @keys)" '((0 1 (10)) (1 1 (11))))
+    (list "a chord: every note moves" wide "(octave 1 @chord)"
+          '((0 1 (10 12))))
+    (list "the source may be (@ NAME :step N)" wide
+          "(octave 1 (@ degrees :step 1))" '((0 1 (11)) (1 1 (12))))
+    (list "a step, an octave down" wide "(octave -1 (@ degrees :step 1))"
+          '((0 1 (1)) (1 1 (2))))
+    (list ":step moves keys on the source's instrument, before the shift" wide
+          "(octave 1 (@ jkey :step 1))" '((0 1 (9))))
+    (list "a pattern nested in the source is resolved on its instrument" wide
+          "(octave 1 @outer)"
+          '((0 1/2 (7)) (1/2 1 (9)) (3/2 1 (10)) (5/2 1/2 (8))))
+    (list "the part's duration after it is as before" wide
+          "1:1/2 (octave 1 @degrees) 2"
+          '((0 1/2 (0)) (1/2 1 (10)) (3/2 1 (11)) (5/2 1/2 (1))))
+    (list "the source's own durations" wide "1:1/4 (octave 1 @fast) 2"
+          '((0 1/4 (0)) (1/4 1/2 (9)) (3/4 1/2 (10)) (5/4 1/4 (1))))
+    (list "a leading _ holds the note before the use" wide "1 (octave 1 @hold)"
+          '((0 2 (0)) (2 1 (9))))
+    (list "in xN" wide "(x2 (octave 1 @degrees))"
+          '((0 1 (10)) (1 1 (11)) (2 1 (10)) (3 1 (11))))
+    (list "in a pattern's body" wide "@oct-wide" '((0 1 (10)) (1 1 (11))))
+    (list "inside xN in a pattern's body" wide "@oct-x"
+          '((0 1 (10)) (1 1 (11)) (2 1 (10)) (3 1 (11))))
+    (list "a trailing rest in the source takes time" wide "(octave 1 @rest) 2"
+          '((0 1 (9)) (2 1 (1))))))
+  (test-equal "the length with a trailing rest" 3
+    (o-length "(octave 1 @rest) 2" wide)))
+
+(test-group "iteration 7: octave, the step in force carries in"
+  (o-event-tests
+   (list
+    (list "an outer pattern moved by degree" wide "(@ oct-wide :step 1)"
+          '((0 1 (11)) (1 1 (12))))
+    (list "unmoved, for comparison" wide "@oct-wide-j" '((0 1 (7))))
+    (list "a key moved on the source's instrument, then shifted" wide
+          "(@ oct-wide-j :step 1)" '((0 1 (9))))
+    (list "the source's own :step adds to the step in force" wide
+          "(@ oct-wide-js :step 1)" '((0 1 (10))))
+    (list "the source's own :step alone" wide "@oct-wide-js" '((0 1 (9)))))))
+
+(test-group "iteration 7: octave spans"
+  (for-each
+   (match-lambda
+     ((name instrument tokens expected)
+      (test-equal name expected (o-spans tokens instrument))))
+   (list
+    (list "a span for the source use" wide "1 (octave 1 @degrees)"
+          '((degrees "degrees" "degrees" 1 3 0)))
+    (list "the pattern's names" wide "(octave 1 @with-names)"
+          '((with-names "1" "Norot on 1" 0 2 0)))
+    (list "names given at the use" wide
+          "(octave 1 (@ with-names :short \"6\" :long \"Norot on 6\"))"
+          '((with-names "6" "Norot on 6" 0 2 0)))
+    (list "octave adds no level: inside a pattern, depth 1" wide "@oct-wide"
+          '((oct-wide "oct-wide" "oct-wide" 0 2 0)
+            (degrees "degrees" "degrees" 0 2 1)))
+    (list "a pattern nested in the source, one level deeper" wide
+          "(octave 1 @outer)"
+          '((outer "outer" "outer" 0 3 0) (two "two" "two" 1/2 5/2 1)))
+    (list "in xN: one span per repetition" wide "(x2 (octave 1 @degrees))"
+          '((degrees "degrees" "degrees" 0 2 0)
+            (degrees "degrees" "degrees" 2 4 0)))
+    (list "unshifted on another instrument" wide "(octave 0 @degrees)"
+          '((degrees "degrees" "degrees" 0 2 0)))))
+  (let ((spans (guard (c (#t c))
+                 (call-with-values
+                     (lambda () (expand-part (toks "(octave 1 @degrees)") wide
+                                             #:patterns oct-patterns))
+                   (lambda (events length spans . rest) spans)))))
+    (test-eq "the span holds the source pattern, for another instrument"
+      (oct-record 'degrees)
+      (and (list? spans) (pair? spans) (pattern-span-pattern (car spans))))))
+
+(test-group "iteration 7: bad-octave, at the octave list's line"
+  (for-each
+   (match-lambda
+     ((name tokens time line)
+      (test-equal name (list 'bad-octave time line '())
+        (o-err-line tokens reyong))))
+   (list
+    (list "no N and no source" "(octave)" 0 1)
+    (list "no source" "(octave 1)" 0 1)
+    (list "no N" "(octave @two)" 0 1)
+    (list "two sources" "(octave 1 @two @two)" 0 1)
+    (list "a list of tokens" "(octave 1 i2 @two)" 0 1)
+    (list "a key number as the source" "(octave 1 3)" 0 1)
+    (list "a rep as the source" "(octave 1 (rep 2 @two))" 0 1)
+    (list "an octave as the source" "(octave 1 (octave 1 @two))" 0 1)
+    (list "N a fraction" "(octave 1/2 @two)" 0 1)
+    (list "N inexact" "(octave 1.5 @two)" 0 1)
+    (list "N inexact and whole" "(octave 1.0 @two)" 0 1)
+    (list "N a symbol" "(octave x @two)" 0 1)
+    (list "N a string" "(octave \"1\" @two)" 0 1)
+    (list "an improper list" "(octave 1 . @two)" 0 1)
+    (list "at the time where it starts" "1 2:1/2 (octave 1)" 3/2 1)
+    (list "at its line" "1\n(octave 1)" 1 2)
+    (list "in a rep: its time and line" "(rep 2 1\n (octave x @two))" 1 2)
+    (list "in xN: its time and line" "(x2 1\n (octave 1 @two @two))" 1 2))))
+
+(test-group "iteration 7: octave errors at the use"
+  (o-error-tests 'octave-of-strokes
+   (list
+    (list "a pattern of strokes on a pitched instrument" reyong
+          "1 (octave 1 @g)" 1 '())
+    (list "a pattern of strokes on its own instrument" gong
+          "G (octave 0 @g)" 1 '())
+    (list "with operators" reyong "(octave 1 (@ gG :step 1))" 0 '())))
+  (o-error-tests 'wrong-scale
+   (list
+    (list "a pattern on another scale" reyong "1 (octave 0 @pel)" 1 '())
+    (list "on another instrument, shifted" wide "(octave 1 @pel)" 0 '())
+    (list "inside a pattern" reyong "@oct-pel" 1 '((oct-pel . 86)))))
+  (o-error-tests 'moved-note-out-of-range
+   (list
+    (list "shifted above the part's instrument" reyong "(octave 1 @degrees)" 0
+          '((degrees . 33)))
+    (list "shifted below it" reyong "(octave -1 @degrees)" 0 '((degrees . 33)))
+    (list "two octaves up" wide "(octave 2 @degrees)" 0 '((degrees . 33)))
+    (list "two octaves down" wide "(octave -2 @degrees)" 0 '((degrees . 33)))
+    (list "the second note: its time" wide "(octave -1 @hi-lo)" 1
+          '((hi-lo . 82)))
+    (list "a chord member" reyong "1:1/2 (octave -1 @chord)" 1/2
+          '((chord . 38)))
+    (list "a pattern nested in the source: the chain" reyong "(octave 1 @outer)"
+          3/2 '((two . 20) (outer . 24)))
+    (list "an octave inside a pattern: the chain" reyong "1 @oct-in" 2
+          '((degrees . 33) (oct-in . 81)))))
+  (o-error-tests 'undefined-pattern
+   (list (list "an undefined source" reyong "1 (octave 1 @nope)" 1 '())))
+  (o-error-tests 'wrong-instrument
+   (list
+    (list "outside octave, a pattern for another instrument" wide "@degrees" 0 '())
+    (list "with operators" wide "1 (@ degrees :step 1)" 1 '())
+    (list "a pattern on another scale" reyong "@pel" 0 '())))
+  (test-equal ":octave in the source's (@ ...) is unknown-option, at its line"
+    '(unknown-option 1 2 ())
+    (o-err-line "1\n(octave 1 (@ two :octave 1))" reyong)))
+
+(test-group "iteration 7: check-pattern and octave"
+  (for-each
+   (match-lambda
+     ((name instrument tokens)
+      (test-equal name 'ok (o-check tokens instrument))))
+   (list
+    (list "an octave of a pattern for another instrument, same scale" wide
+          "(octave 1 @degrees)")
+    (list "the range is not checked where the pattern is defined" reyong
+          "1 (octave 1 @degrees)")
+    (list "far out of range" wide "(octave 5 @degrees)")
+    (list "with operators" wide "(octave -1 (@ degrees :step 1))")
+    (list "in xN" reyong "(x2 (octave 0 @two))")))
+  (for-each
+   (match-lambda
+     ((name instrument tokens expected)
+      (test-equal name expected (o-check tokens instrument))))
+   (list
+    (list "bad-octave: no source" reyong "1 (octave)" '(bad-octave 1))
+    (list "bad-octave: N a fraction" reyong "1 (octave 1/2 @two)" '(bad-octave 1))
+    (list "bad-octave: two sources" reyong "(octave 1 @two @two)" '(bad-octave 0))
+    (list "a pattern of strokes" reyong "1 (octave 1 @g)" '(octave-of-strokes 1))
+    (list "a pattern of strokes, on a stroke instrument" gong "G (octave 0 @g)"
+          '(octave-of-strokes 1))
+    (list "another scale" reyong "1 (octave 0 @pel)" '(wrong-scale 1))
+    (list "outside octave, another instrument is still wrong-instrument" wide
+          "@degrees" '(wrong-instrument 0)))))
+
 (define runner (test-runner-current))
 (test-end "expand")
 
