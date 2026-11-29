@@ -1,6 +1,8 @@
 # Iteration 6: a workflow for the README
 
-Status: building
+Status: done
+
+Closed on 2026-11-29; tagged `v0.6.0-dev` on `dev` (on #153, before the README edits of #154–#156). The acceptance test passes (`make check`, in CI too), except the last part of item 5: GitHub shows a licence for the default branch, `main`, which gets `LICENSE` only with a release. Not released: `/release` (v0.6.0 on `main`) was skipped, and can still be run.
 
 ## Goal
 

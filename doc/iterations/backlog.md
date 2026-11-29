@@ -20,7 +20,7 @@ Item 6 of the old build order:
 | Repeats | Covered by iteration 2: `(rep N ...)` ([notation language](02-gold-and-tenzer/design_ideas/2026-11-21-notation-language.md)) |
 | Syllables | Covered by iteration 2: names instead of colours, open and damped forms (Baris; [score](02-gold-and-tenzer/design_ideas/2026-11-21-score.md)) |
 | Looping parts | Partly: in iteration 2 a colotomic part shorter than its cycle repeats ([notation language](02-gold-and-tenzer/design_ideas/2026-11-21-notation-language.md), `colotomy`). Other parts don't loop. |
-| Sections | Later: see "Colotomy and form" below |
+| Sections | Taken up by iteration 7: [sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md) |
 
 ## Later, from iteration 2
 
@@ -32,10 +32,10 @@ Neither target needs them; the design leaves room for them.
 
 - `(relative ...)` octaves
 - Duration scaling `(* M ...)` and chord durations
-- Pattern operators `:octave`, `:drop-first`, `:drop-last`
+- Pattern operators `:octave` (taken up by iteration 7 as a form: [octaves](07-sections-and-octaves/design_ideas/2026-11-28-octave.md)), `:drop-first`, `:drop-last`
 - Patterns with parameters; patterns written in degrees only
 - Patterns written for a scale (`:scale`) and shared between instruments,
-  with `:octave` to change register
+  with `:octave` to change register (iteration 7 lets `(octave N PATTERN)` play a pattern on another instrument with the same scale)
 - A surface syntax: a line-based text format without parentheses, as a
   second front end (ADR 0001; formerly a planned extension in 01)
 - Stroke `n` (kelenang)
@@ -44,7 +44,7 @@ Neither target needs them; the design leaves room for them.
 ### Colotomy and form ([colotomy](02-gold-and-tenzer/design_ideas/2026-11-21-colotomy.md), [notation language](02-gold-and-tenzer/design_ideas/2026-11-21-notation-language.md))
 
 - `:lines N`: lines inside long cycles
-- Departing from the colotomy, changing colotomies, sections
+- Departing from the colotomy, changing colotomies, sections (sections are taken up by iteration 7: [sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md))
 - A pickup longer than a cycle
 - Longgor forms and other meters
 - Another timekeeper (`:timekeeper`, e.g. the kajar) or its own pattern
@@ -68,8 +68,9 @@ Neither target needs them; the design leaves room for them.
 ## Later, from iteration 3
 
 - **Strokes drawn at their durations**, as an option against ADR 0042's
-  one column: not until someone needs it
-  ([stroke width](03-refining-the-examples/design_ideas/2026-11-23-stroke-width.md)).
+  one column ([stroke width](03-refining-the-examples/design_ideas/2026-11-23-stroke-width.md)):
+  taken up by iteration 7, as `:show-duration` on a score, group or part
+  ([showing durations](07-sections-and-octaves/design_ideas/2026-11-29-show-duration.md)).
 - **Choosing the font** of a standalone figure (`:font` on a score, or
   `notasi render --font`), beyond ADR 0045's list: later, if asked for
   ([sans-serif](03-refining-the-examples/design_ideas/2026-11-23-sans-serif.md)).

@@ -96,7 +96,7 @@ See [its README](../iterations/05-collapsed-and-gallery/README.md).
 5. **Implemented.** `feat/gallery`: the acceptance test: Jaya Semara and Baris in the
    gallery
 
-### Iteration 6: a workflow for the README
+### Iteration 6: a workflow for the README (done, tagged v0.6.0-dev)
 
 See [its README](../iterations/06-readme-workflow/README.md).
 
