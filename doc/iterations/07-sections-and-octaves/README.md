@@ -86,7 +86,7 @@ Settled (2026-11-29), the questions [several pieces in a file](design_ideas/2026
 - **Default scores:** a single unnamed piece's default score is `default`, as now; any other piece's is named after the piece. Single-piece files and their golden files don't change.
 - **`notasi render --list` and the Emacs preview don't change:** score names are unique in the file, so `--list` prints them as now, and the contract with editors (ADR 0048) and 08 are untouched.
 
-Still open, to settle by step 2: the saved piece's file name with several pieces, and its golden files (ADR 0058 names one, `NAME.piece.json`).
+- **Saved pieces' golden files end in `-piece.json`,** not `.piece.json`: `NAME-piece.json` for a file with one piece (`gambangan-readme-piece.json`), and `NAME_PIECE-piece.json` for each piece otherwise (`gambangan-excerpt_gambangan-4-piece.json`). The existing golden files are renamed. Only the tests' file names change: `--save-piece FILE` writes where it is told. To settle in step 2: a score named `PIECE-piece` would get the same file name as the piece `PIECE` (probably an error), and whether ADR 0058, which names `NAME.piece.json`, needs a new ADR or only a line in another.
 
 ## Milestones
 
