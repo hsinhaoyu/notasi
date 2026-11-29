@@ -28,7 +28,7 @@ in one sweep.
 | **colotomy** | notasi's name for one named colotomic meter: a length in pulses and the gong parts that mark it (Gold's "colotomic meter"). The word is ours, not Balinese; each length of a meter is its own colotomy | `colotomy` | meter |
 | **colotomic** | Of the gongs, kempur, kempli and the like, which mark off the cycle. A word from Western writing about gamelan | | |
 | **cycle** | One repetition of the colotomy. Cycle 1 is the first complete one | `cycle` | gongan |
-| **pickup** | Pulses before the first complete cycle, when a piece opens on the gong. Shown as cycle 0 | `pickup` | |
+| **pickup** | Pulses before the first complete cycle, when a piece opens on the gong. Shown as cycle 0. **Planned**: `:pickup (from-end P)` takes it from the end of the music | `pickup` | |
 | **position** | A place in time: a cycle and a pulse ("cycle 2, pulse 4"), or a pulse number without a colotomy | | |
 
 ## Pitches, keys and strokes
@@ -61,6 +61,10 @@ in one sweep.
 | **pattern use** | One `@NAME` or `(@ NAME ...)` in a part | `span` | |
 | **annotation** | Text written on a pattern, shown in the annotation row | `annotation` | remark, comment |
 | **free text** | `(text ...)` in a part, shown in the annotation row | `free-text`, `part-texts` | |
+| **piece name** | **Planned** (ADR 0071). The symbol before a piece's title, `gambangan-4`; scores name their piece by it (`:piece`) | | |
+| **section** | **Planned** (ADR 0073). A span of music for the whole ensemble: named parts of equal length, joined and repeated in a piece's body | `section` | gongan |
+| **body** | **Planned** (ADR 0073). The sections a piece plays, in order, after its title and options: `(x2 A) B A` | | |
+| **octave shift** | **Planned** (ADR 0072). `(octave N @NAME)`: a pattern played N octaves higher, or lower when N is negative | | transposition |
 
 ## Scores and drawing
 

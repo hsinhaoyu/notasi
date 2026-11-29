@@ -167,3 +167,10 @@ In the Emacs package (08):
   twice in `selisir`", and a `coding: utf-8` comment doesn't help.
   Fix: always read `.nts` files as UTF-8 (`#:encoding "UTF-8"`), with
   a test that reads a non-ASCII file under `LANG=C`.
+
+## Later, from iteration 7
+
+- **A part's own pickup** while the others use `:pickup (from-end P)` (a kendang lead-in, a solo opening), perhaps `(pickup TOKENS)` as a part's first token; and a written pickup in a piece with sections, e.g. a `(pickup (part …) …)` form ([pickup from the end](07-sections-and-octaves/design_ideas/2026-11-28-pickup-from-end.md)).
+- **Showing sections in a score:** labels over each section, or a repeated section printed once, with each section use recorded in the piece (name, start, end) as pattern uses are ([sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md)).
+- **Sections that depart from the colotomy** ([sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md)).
+- **Copying a part with changes** ("the jublag, but this note differs") ([octaves](07-sections-and-octaves/design_ideas/2026-11-28-octave.md)).
