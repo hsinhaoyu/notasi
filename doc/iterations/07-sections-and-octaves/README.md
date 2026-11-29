@@ -67,15 +67,26 @@ From the discussion of 2026-11-29:
 
 ## Promotion
 
-To be planned once the design ideas are reviewed. It touches the
-glossary (section, piece name), 01 (notation), 02 (the piece), 03
-(reader steps and errors) and probably 04 (default scores). Expected
-ADRs: several pieces per file (reverses "exactly one per file");
-`octave` lets a pattern be used on another instrument (narrows ADR
-0029's "a pattern belongs to its instrument"); and the piece's body
-as its sections; `:show-duration` generalises ADR 0042 (strokes one
-column wide) and closes its backlog item. `:show-duration` also
-touches 04 (layout).
+In dependency order (ADR 0023), one PR per step. Each ADR lands with the first design doc it changes, so all four land with 01. 06 and 07 don't change.
+
+1. `01-notation.md` and `glossary.md` (section, piece name, the piece's body), with four new ADRs:
+   - several pieces in a file, with names and `:piece` on scores (reverses "exactly one per file");
+   - `(octave N PATTERN)` may use a pattern on another instrument with the same scale (narrows ADR 0029);
+   - a piece's body is its sections, and its parts are their union;
+   - `:show-duration` on a score, group or part (generalises ADR 0042, and closes the backlog item "Strokes drawn at their durations").
+
+   Also in 01, with no ADR: `(xN …)` as `(rep N …)`, and `:pickup (from-end P)`.
+2. `02-piece.md` and `03-reader.md`: the piece's name; what the reader returns for a file with several pieces; sections expanded into one timed line per part; the pickup taken from the end; `octave`'s resolution and range check; the new reader steps and errors (`piece-not-first` changes); saving the piece with several pieces.
+3. `04-layout.md` and `05-typst-backend.md`: `:show-duration` (one-column notes for any part, the step rule, collisions on `notes` rows); default scores named after their pieces; `notasi render --list` and `--save-piece` with several pieces.
+4. `08-emacs.md`: the score at point in a file with several pieces, if 05 changes what the command line gives the editor (ADR 0048).
+5. The build order in `doc/design/README.md`, and the milestones here.
+
+Open, to settle by step 2 (from [several pieces in a file](design_ideas/2026-11-28-several-pieces.md)):
+
+- What `read-piece-file` returns for a file with several pieces.
+- The saved piece's file name with several pieces, and its golden files (ADR 0058 names one, `NAME.piece.json`).
+- How a default score is named, so that single-piece files keep `default` and their golden files.
+- `notasi render --list` and the Emacs score at point with several pieces.
 
 ## Milestones
 
