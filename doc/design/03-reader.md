@@ -37,6 +37,12 @@ the annotation row, pattern annotations and `(text ...)` (`bad-text`),
 `pattern-names-overlap` removed (ADR 0057). Iteration 5's reader is
 built; see "Iteration 5".
 
+**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
+several pieces in a file and `read-pieces-file` (ADR 0071), sections and
+the piece's body (ADR 0073), `(xN ...)`, `(octave N ...)` (ADR 0072),
+`:pickup (from-end P)` and `:show-duration` (ADR 0074), with the error
+cases tagged **[iteration 7]**.
+
 ## Responsibility
 
 Turn a `.nts` file into a valid `piece` record, with its scores, or fail
@@ -322,6 +328,8 @@ followed by its `kind`.
   `duplicate-piece` (line of the second `piece` form).
 - [v1] `piece` not the first form: `piece-not-first` (line of the first
   form in the file).
+- **Planned** ([iteration 7], ADR 0071): `duplicate-piece` and
+  `piece-not-first` are removed; see "Iteration 7".
 - [v1] `piece` title not a string: `bad-title`.
 - [v1] A form that is not a list, or whose head is not a known symbol
   (including the v1 form `text`): `unknown-form`.
@@ -749,6 +757,179 @@ error cases tagged with its feature, and the steps above that they need.
      stroke moves N keys.
 
 The **[scores]** cases are built in milestone 2 (04, "Slices").
+
+## Iteration 7
+
+**Planned** (ADRs 0071–0074), agreed and not built. The notation is in
+01, the records in 02, "Iteration 7". Every file written so far reads
+as before and gives the same piece, so its figures don't change.
+
+### Public interface
+
+```
+(read-pieces-file path)                   → list of piece   ; raises on error
+(read-pieces-port port #:key directory)   → list of piece
+(read-pieces-string str #:key directory)  → list of piece
+```
+
+- The pieces are in the order their `piece` forms are written; a file
+  with one piece gives a list of one.
+- `read-piece-file`, `read-piece-port` and `read-piece-string` stay, for
+  a file with one piece: they return that piece, and raise
+  `several-pieces` (line `#f`) for a file with more. The command line
+  uses `read-pieces-file` (05).
+
+### Steps
+
+What changes in each step; steps 1, 3, 5, 7 and 8 are as they are.
+
+- **Step 2** knows `section` as a head.
+- **Step 4**: `piece`'s positional arguments are an optional NAME, a
+  symbol, then TITLE, a string. `section`'s is its NAME.
+- **Step 6** resolves names in order: scales and stroke sets →
+  instruments → colotomies → patterns → sections → pieces, each with its
+  parts and then its scores.
+- **Steps 9 to 13 run once per piece**, in file order. Definitions are
+  checked once, before the first piece.
+- **Step 9, tokens** (`(notasi expand)`):
+  - `(xN TOKEN ...)` is read exactly as `(rep N TOKEN ...)`, N the
+    digits after `x`.
+  - `(octave N SOURCE)`: SOURCE, one pattern use, is expanded on the
+    pattern's own instrument, with its operators, as any use is; then N
+    is added to the octave number of every event's notes, and each note
+    is looked up on the part's instrument, which must have the same
+    scale. The span is recorded as for any use. A pattern of strokes, a
+    different scale, and a note the instrument doesn't have are errors
+    at the use.
+- **Step 9, sections**: a piece with a body builds each part as one
+  line of tokens: for each section in the body, written out with its
+  repeats, the tokens of the part's `part` form in that section, or a
+  rest as long as the section where the section lacks the part. The line
+  is expanded once, from time 0, so `_` at the start of a section holds
+  the note before it, a section in which the part is silent damps it,
+  and `|` and `||` are checked against the piece's time. An error's line
+  is the line of the `part` form whose tokens hold it, in the first use
+  of its section.
+- **Step 9, the pickup from the end**: with `(from-end P)`, each part is
+  expanded as written, with no pickup; then its events in the last P
+  pulses are copied to the front, an event that starts before the last
+  P pulses cut to start there, and every event is moved P pulses later.
+  `||` checks are made against the cycles of the written music, before
+  the move. The piece's `pickup` is P.
+- **Step 10, lengths**: in each section, every part has the length of
+  the section's first part; with a colotomy, whole cycles. With
+  `(from-end P)`, every part is whole cycles. The piece's length is its
+  pickup plus its written length.
+- **Step 11** generates the colotomy's parts for each piece.
+- **Step 12, scores**: each score is read for the piece its `:piece`
+  names, or for the only piece. Each piece without a score gets a
+  default score, named after the piece, or `default` for a single
+  unnamed piece. Each member's `show-duration?` is filled in from the
+  part's, else the group's, else the score's `:show-duration`, else the
+  default: `#t` for a pitched part, `#f` for a stroke part (02).
+  `notes-collide` measures a note with `show-duration?` `#f` as its one
+  column, on `notes` and compact rows.
+- **Check order**: check 3 becomes "the `piece` forms: at least one,
+  and their names" (`missing-piece`, `unnamed-piece`, a duplicate
+  piece name as `duplicate-definition`); `piece-not-first` and
+  `duplicate-piece` are gone. Check 7's namespaces gain sections and
+  pieces. Checks 12 to 16 run for each piece in turn: its colotomy and
+  pickup, its body (`bad-body`, `undefined-section`), its parts in body
+  order (a section's parts in the order written), lengths, generated
+  parts, then the scores that name it, in file order. Scores naming an
+  unknown piece (`undefined-piece`), and a score without `:piece` in a
+  file with several pieces, are found after check 7, in file order.
+
+A section is checked where a piece uses it, against that piece's
+colotomy, the first time it is reached; a section no piece uses is
+checked only for its shape (check 6) and its name (check 7).
+
+### Error cases ([iteration 7])
+
+Files and pieces:
+
+- A `piece` whose first argument is neither a name nor a title string:
+  `bad-title`. A piece name containing `_`, since it may name a default
+  score (ADR 0040): `bad-form`, at the piece.
+- A second `piece` form when a piece has no name: `unnamed-piece`, at
+  the second `piece` form. Two pieces with one name:
+  `duplicate-definition`, at the second.
+- A file with several pieces given to `read-piece-file`,
+  `read-piece-port` or `read-piece-string`: `several-pieces`, line
+  `#f`.
+- `piece` after `use` or a definition is no longer an error:
+  `piece-not-first` and `duplicate-piece` are removed. `use` after a
+  definition, part, section or score is `use-not-first`, as now.
+- A part at the top level in a file with several pieces, or in a file
+  whose piece has a body: `part-outside-section`, at the part. The
+  message says to put it in a section.
+
+The body:
+
+- A body token that is not a section name, `(xN ...)` or `(rep N
+  ...)`: `bad-body`, at the `piece`, the message naming the token. A
+  section name no `section` defines: `undefined-section`. A bad `(xN
+  ...)` or `rep` in the body: `bad-rep`.
+
+Sections:
+
+- A `section` with no name, a name that is not a symbol, no parts, or
+  an item that is not a `part` form: `bad-form`, at the section.
+  Duplicate section names: `duplicate-definition`.
+- A `section` in a template: `not-in-template`.
+- In one section, two parts on one instrument where either has no
+  `:name`: `parts-need-names`; a part whose length differs from the
+  section's first part's: `unequal-length`; with a colotomy, a section
+  that is not whole cycles: `incomplete-cycle`. All at the part's line.
+- One part name on different instruments in different sections:
+  `part-on-two-instruments`, at the later part, the message naming both
+  instruments and both sections.
+- `_` at the start of a section, in a part silent in the section before
+  or at the start of the piece: `hold-without-note`.
+
+The pickup:
+
+- `:pickup (from-end P)` with P not a whole number of pulses from 0 to
+  one cycle, or any other list: `bad-pickup`; without a colotomy:
+  `no-colotomy`. At the `piece`.
+- A plain `:pickup P` in a piece with a body: `pickup-needs-from-end`,
+  at the `piece`, the message showing `(from-end P)`.
+- With `(from-end P)`, a part that is not whole cycles:
+  `incomplete-cycle`, at the part.
+
+`xN`:
+
+- `(xN ...)` with N not a whole number from 1 (`x0`), or no tokens:
+  `bad-rep`, at its line. `x` followed by anything but digits (`xa`) is
+  not `xN`: as a list head it is `unknown-token`.
+- A stroke called `x` followed by digits (`x2`), or a pitch or stroke
+  called `octave`: `reserved-name`.
+
+Octaves:
+
+- An `octave` that is not `(octave N SOURCE)`, with N an exact integer
+  and SOURCE one `@NAME` or `(@ NAME ...)`: `bad-octave`, at its line.
+- A pattern of strokes in an `octave`: `octave-of-strokes`. A pattern
+  for an instrument with a different scale from the part's:
+  `wrong-scale`. A shifted note the part's instrument doesn't have:
+  `moved-note-out-of-range`, as for `:step`, with the chain of uses.
+  At the use, with `part` and `time` set.
+- Outside `octave`, a pattern for another instrument is
+  `wrong-instrument`, as now. The `(@ ...)` operator `:octave` stays
+  `unknown-option`: octaves are the `octave` form.
+
+Scores:
+
+- `:piece` that is not a symbol: `bad-option`; naming no piece:
+  `undefined-piece`; missing in a file with several pieces:
+  `missing-option`, the message naming `:piece`. At the score.
+- Score names are unique in the file: a second score with a name, in
+  whichever piece, is `duplicate-definition`. So is a default score
+  whose piece's name is a written score's name, at the `piece`.
+- `:show-duration` that is not `yes` or `no`, on a score, group or
+  member: `bad-option`. A member that is not a part name or `(PART
+  :key value ...)` with only `:label` and `:show-duration`: `bad-form`,
+  at the group, as now.
 
 ## Open questions
 
