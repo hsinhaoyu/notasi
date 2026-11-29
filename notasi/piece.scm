@@ -358,7 +358,7 @@ none."
 (define (group-row-keys group)
   "Return the notes the parts of GROUP play, each once, as note records:
 one row per key or stroke.  Pitched notes come highest first; strokes in their
-instrument's order.  With several instruments, each instrument's lanes
+instrument's order.  With several instruments, each instrument's rows
 follow in the order its first part appears in GROUP."
   (define (instrument-keys instrument)
     (let* ((used (append-map

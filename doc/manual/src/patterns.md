@@ -9,13 +9,13 @@ name, so you write it once:
 ```
 
 - `(pattern norot :instrument reyong …)` names a figure for the reyong.
-  Its notes are checked against the reyong's pots, even if no part uses
+  Its notes are checked against the reyong's keys, even if no part uses
   it yet.
 - `@norot` plays the figure where you write it, in a part, in a `rep`,
   or in another pattern.
 - `(@ norot :step -1)` plays it moved one pitch down the scale: every
   `i` becomes `a`, every `o` becomes `i`. `:step 1` moves it one pitch
-  up. Notes written by number move by that many pots instead.
+  up. Notes written by number move by that many keys instead.
 
 ## A pattern in another octave
 

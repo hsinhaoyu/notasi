@@ -115,7 +115,7 @@ See [its README](../iterations/06-readme-workflow/README.md).
 
 See [its README](../iterations/07-sections-and-octaves/README.md).
 
-1. **Planned.** `feat/repeat-octave`: `(xN ...)`, and `(octave N
+1. **Implemented.** `feat/repeat-octave`: `(xN ...)`, and `(octave N
    SOURCE)` (ADR 0072)
 2. **Planned.** `feat/show-duration`: `:show-duration` on a score, group
    and member (ADR 0074)

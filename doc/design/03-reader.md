@@ -401,7 +401,8 @@ All at the line of the list that holds the option.
   `duplicate-pitch`. Pitch name or alias ending in a digit (scales
   only): `pitch-ends-in-digit`.
 - [syntax] A pitch or stroke called `rep` or `@`, by name or alias:
-  `reserved-name`. [iteration 5] `text` too.
+  `reserved-name`. [iteration 5] `text` too. [iteration 7] `octave`,
+  and `x` followed by digits (`x2`), too.
 - [v1] Instrument notes: `unknown-note`, `notes-not-ascending`,
   `duplicate-note`, at the instrument's line, as in v1. An instrument
   with an option (v1's `show-names`) is `bad-form`: instruments take
@@ -786,7 +787,11 @@ as before and gives the same piece, so its figures don't change.
 
 ### Steps
 
-What changes in each step; steps 1, 3, 5, 7 and 8 are as they are.
+What changes in each step; steps 1, 3, 5 and 7 are as they are.
+
+- **Step 8** checks an `octave` in a pattern's body: its shape, and
+  its source pattern, when known, for strokes and scale (see "Step 9,
+  tokens"), **implemented** since `feat/repeat-octave`.
 
 - **Step 2** knows `section` as a head.
 - **Step 4**: `piece`'s positional arguments are an optional NAME, a
