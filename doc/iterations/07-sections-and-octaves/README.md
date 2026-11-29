@@ -67,7 +67,7 @@ From the discussion of 2026-11-29:
 
 ## Promotion
 
-In dependency order (ADR 0023), one PR per step. Each ADR lands with the first design doc it changes, so all four land with 01. 06 and 07 don't change.
+In dependency order (ADR 0023), one PR per step. Each ADR lands with the first design doc it changes, so all four land with 01. 06, 07 and 08 don't change.
 
 1. `01-notation.md` and `glossary.md` (section, piece name, the piece's body), with four new ADRs:
    - several pieces in a file, with names and `:piece` on scores (reverses "exactly one per file");
@@ -77,16 +77,16 @@ In dependency order (ADR 0023), one PR per step. Each ADR lands with the first d
 
    Also in 01, with no ADR: `(xN …)` as `(rep N …)`, and `:pickup (from-end P)`.
 2. `02-piece.md` and `03-reader.md`: the piece's name; what the reader returns for a file with several pieces; sections expanded into one timed line per part; the pickup taken from the end; `octave`'s resolution and range check; the new reader steps and errors (`piece-not-first` changes); saving the piece with several pieces.
-3. `04-layout.md` and `05-typst-backend.md`: `:show-duration` (one-column notes for any part, the step rule, collisions on `notes` rows); default scores named after their pieces; `notasi render --list` and `--save-piece` with several pieces.
-4. `08-emacs.md`: the score at point in a file with several pieces, if 05 changes what the command line gives the editor (ADR 0048).
-5. The build order in `doc/design/README.md`, and the milestones here.
+3. `04-layout.md` and `05-typst-backend.md`: `:show-duration` (one-column notes for any part, the step rule, collisions on `notes` rows); default scores named after their pieces; `--save-piece` with several pieces.
+4. The build order in `doc/design/README.md`, and the milestones here.
 
-Open, to settle by step 2 (from [several pieces in a file](design_ideas/2026-11-28-several-pieces.md)):
+Settled (2026-11-29), the questions [several pieces in a file](design_ideas/2026-11-28-several-pieces.md) left open:
 
-- What `read-piece-file` returns for a file with several pieces.
-- The saved piece's file name with several pieces, and its golden files (ADR 0058 names one, `NAME.piece.json`).
-- How a default score is named, so that single-piece files keep `default` and their golden files.
-- `notasi render --list` and the Emacs score at point with several pieces.
+- **The reader returns a list of pieces,** each with the scores that name it (`:piece`); a file with one piece gives a list of one. The piece record keeps its shape.
+- **Default scores:** a single unnamed piece's default score is `default`, as now; any other piece's is named after the piece. Single-piece files and their golden files don't change.
+- **`notasi render --list` and the Emacs preview don't change:** score names are unique in the file, so `--list` prints them as now, and the contract with editors (ADR 0048) and 08 are untouched.
+
+Still open, to settle by step 2: the saved piece's file name with several pieces, and its golden files (ADR 0058 names one, `NAME.piece.json`).
 
 ## Milestones
 
