@@ -24,6 +24,11 @@ since `feat/collapsed-annotation`: iteration 5's layout is
 implemented. Text colour at 4.5:1 contrast, since note text stopped
 being bold, in `feat/gallery`.
 
+**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
+`:show-duration` (ADR 0074), drawn from each member's setting, and the
+golden figures of files with several pieces (ADR 0071). The contract
+stays version 4.
+
 Everything in this document is **Implemented** unless it says otherwise.
 
 ## Responsibility
@@ -208,7 +213,9 @@ Layout works out every header number and every line, for every column:
 - (ADR 0042) An event of a stroke instrument is one column
   wide (`dur` 1), starting where the stroke starts, whatever its
   written duration; its text is still chosen by the written duration
-  (`du` or `du'`). Pitched notes keep their widths.
+  (`du` or `du'`). Pitched notes keep their widths. (**Planned**, ADR
+  0074: the member's `show-duration?` decides, for any part; see
+  "Iteration 7".)
 - A stroke in a group's `display` shows that
   display name instead of its own, as text and in its row label.
 - (ADRs 0041, 0043) Each group carries `pulse_lines` and
@@ -520,6 +527,53 @@ Layout doesn't measure text. The template aligns an item's text in its
 span when it fits, and otherwise left-aligns it and cuts it at the
 span's end; the row is always one line. Cycle lines run through the
 row, pulse lines don't, and the group's frame encloses it (05).
+
+## Iteration 7
+
+**Planned** (ADRs 0071, 0073, 0074), agreed and not built. The records
+are 02's ("Iteration 7"). The contract doesn't change: it stays version
+4, since layout already writes one-column events for strokes. Every
+existing figure is unchanged: the defaults draw as today, and no
+existing score's step changes when strokes add only their starts to it
+(checked on every example's scores, 2026-11-29).
+
+### Showing durations
+
+Each member's `show-duration?` (02) replaces "is it a stroke?" in the
+drawing (ADR 0074):
+
+- **Width.** An event of a member with `show-duration?` false is one
+  column wide (`dur` 1), starting where its note starts. With true, it
+  is as wide as the note sounds. By default strokes are false and
+  pitched notes true, which is ADR 0042's drawing.
+- **The step.** A note of a member with `show-duration?` false adds
+  only its start to the times the step must divide (see "The step"), not
+  its end, so a held note doesn't force a finer grid. A note with true
+  adds its start and end, as now.
+- **What a note shows.** A note drawn one column wide shows the label
+  its written duration chooses: a one-pulse `o2` shows `o2`, not the
+  damped form `o'2`, as strokes do now.
+- **Holds.** `:holds dash` writes no dashes after a note drawn one
+  column wide, pitched or not; a stroke drawn as long as it sounds gets
+  no dashes either, since only pitched notes are held.
+- **Compact rows.** Two notes sound together when their boxes, as
+  drawn, overlap: a note with `show-duration?` false counts for its one
+  column, whatever its instrument.
+- A unison is two notes on one key with the same start and length, as
+  now, whichever way they are drawn.
+
+### Pieces and sections
+
+- `(layout-score piece score)` is unchanged: SCORE is one of the
+  piece's own scores, and a file's pieces are laid out one at a time.
+- Sections leave no trace in the piece (02), so layout draws a piece
+  with sections as any other; nothing on the page marks a section.
+- **Golden figures** (ADR 0040's names): each score's figure is
+  `NAME_SCORE.json`, as now, score names being unique in the file. A
+  file whose only score is `default` keeps `NAME.json`. Each piece's
+  default score is named after the piece, so a file with several pieces
+  and no scores has `NAME_PIECE.json` for each. The saved pieces beside
+  them are 02's (`NAME-piece.json`, `NAME_PIECE-piece.json`).
 
 ## Slices (iteration 2)
 

@@ -80,7 +80,7 @@ In dependency order (ADR 0023), one PR per step. Each ADR lands with the first d
 3. `04-layout.md` and `05-typst-backend.md`: `:show-duration` (one-column notes for any part, the step rule, collisions on `notes` rows); default scores named after their pieces; `--save-piece` with several pieces.
 4. The build order in `doc/design/README.md`, and the milestones here.
 
-Promoted so far: `01-notation.md` and the glossary (ADRs 0071–0074), `02-piece.md` and `03-reader.md`.
+Promoted so far: `01-notation.md` and the glossary (ADRs 0071–0074), `02-piece.md`, `03-reader.md` and `04-layout.md`.
 
 Settled (2026-11-29), the questions [several pieces in a file](design_ideas/2026-11-28-several-pieces.md) left open:
 
