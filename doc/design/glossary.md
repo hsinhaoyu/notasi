@@ -72,6 +72,7 @@ in one sweep.
 |---|---|---|---|
 | **score** | How the music is printed: which parts, in which groups, with which options. A file may have several | `score` | |
 | **group** | Parts drawn together in one block of rows, e.g. polos and sangsih | `group` | staff |
+| **member** | **Planned** (ADR 0074). One part of a group, with its row label and its `:show-duration` | `member` | |
 | **row** | One horizontal line of cells in a group | `row` (JSON `rows`, `row`, `row_label_width`; contract version 4) | lane |
 | **row label** | The pitch column's text for a row | | lane label |
 | **pitch column** | The column of row labels (`:row-labels`) | | |

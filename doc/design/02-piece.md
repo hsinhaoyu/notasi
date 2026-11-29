@@ -26,6 +26,11 @@ and span annotations, a part's `texts`, the `free-text` and
 is built. Saving the piece (ADR 0058) since `feat/save-piece`, in
 `(notasi export-piece)`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
 
+**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
+the piece's `name`, a file read as a list of pieces (ADR 0071), the
+group's members as `member` records carrying `show-duration?` (ADR
+0074), and the saved piece's version 2 and golden file names.
+
 Everything in this document is **Implemented** unless it says otherwise.
 
 A `piece` record is the single source of truth after reading. Layout
@@ -403,7 +408,7 @@ annotation-row
 ## Saving the piece
 
 **Implemented** (ADR 0058) since `feat/save-piece`, in `(notasi
-save)`, with golden files `tests/golden/NAME.piece.json`. `notasi
+export-piece)`, with golden files `tests/golden/NAME.piece.json`. `notasi
 render PIECE.nts --save-piece FILE`
 (05) writes the piece record, after reading, to FILE: JSON for
 `.json`, an s-expression for `.scm`, JSON on standard output for `-`.
@@ -487,6 +492,85 @@ The format, decided for `feat/save-piece`:
   `examples/gallery/` and `examples/demos/`, written by `make golden`
   with the figures and compared by `make check`.
 
+## Iteration 7
+
+**Planned** (ADRs 0071–0074), agreed and not built. Every file written
+so far gives the same records, except the saved piece's `version` and
+its golden files' names.
+
+A file and its pieces (ADR 0071):
+
+- Reading a file gives a list of pieces, in the order their `piece`
+  forms are written; a file with one piece gives a list of one (03).
+- Each piece holds every definition of the file, after templates are
+  merged (scales, stroke sets, instruments, colotomies, patterns), as a
+  single piece does now, and only its own parts and scores: the scores
+  that name it with `:piece`, or its default score.
+- Invariant 8 becomes: part names are unique in the piece, generated
+  parts included, and score names are unique in the file, across its
+  pieces.
+
+```
+piece
+  name        : symbol | #f            the piece name (`(piece NAME
+                                       TITLE ...)`); #f for a single
+                                       unnamed piece. The last argument
+                                       of make-piece, after info
+```
+
+Sections (ADR 0073) are used up by expansion, as a pattern's body is:
+the piece has no section record and keeps no section uses. Each part is
+one timed line over the whole piece, silent (no events) where its
+sections don't have it, so invariants 1 to 4 hold as now, and layout
+can't tell how a part was written. The pickup taken from the end,
+`(from-end P)`, gives the same `pickup` and `length` as a written one.
+
+Octaves (ADR 0072): a pattern used inside `octave` gives a
+`pattern-span` as any use does, with the names in force. Its `pattern`
+may then be written for another instrument than the part's, with the
+same scale. The span records no octave shift: the events already have
+the shifted notes.
+
+Showing durations (ADR 0074): a group's members become `member`
+records, so each carries its effective `:show-duration`, filled in by
+the reader as every group setting is (ADR 0033):
+
+```
+group
+  members       : list of member       in the order written
+
+member                                 one part of a group
+  part           : part
+  label          : string              the row label: the part's name
+                                       unless `:label` gave one
+  show-duration? : boolean             the part's, else its group's,
+                                       else its score's :show-duration;
+                                       by default #t for a pitched part,
+                                       #f for a stroke part
+```
+
+`(make-member part label show-duration?)` replaces the
+`(part . row-label)` pair, with accessors `member-part`, `member-label`
+and `member-show-duration?`. The score keeps no setting of its own: its
+`:show-duration` reaches the parts through their groups.
+
+Saving the piece (ADR 0058):
+
+- **One saved piece per piece.** The format stays one piece; which
+  pieces `notasi render --save-piece` writes from a file with several
+  is 05's.
+- **Version 2.** The piece's JSON gains `name` (null for a single
+  unnamed piece) after `version`; each group member gains
+  `show_duration` after `label`. The s-expression likewise.
+- **Golden files** end in `-piece.json`, not `.piece.json`:
+  `tests/golden/NAME-piece.json` for a file with one piece, and
+  `tests/golden/NAME_PIECE-piece.json` for each piece of a file with
+  several (`gambangan-excerpt_gambangan-4-piece.json`). The existing
+  golden files are renamed. A score named `PIECE-piece` would give its
+  figure the same file name as the piece PIECE's saved piece; the golden
+  test fails on such a clash, naming both, rather than the notation
+  forbidding the name, since only the tests' files are named this way.
+
 ## Decided
 
 - Two stroke instruments in one group whose strokes share a name (two
@@ -498,5 +582,7 @@ The format, decided for `feat/save-piece`:
 
 ## Open questions
 
-How a note ends (an `ending` field on events) and sections are in the
-[backlog](../iterations/backlog.md).
+How a note ends (an `ending` field on events), and recording section
+uses so that a score can show sections, are in the
+[backlog](../iterations/backlog.md). None for iteration 7: its
+questions were settled before promotion.
