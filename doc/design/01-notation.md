@@ -25,6 +25,12 @@ and `(text ...)`, in place of `:pattern-names` and `:pattern-level`
 (ADR 0057), since `feat/collapsed-annotation`. The removed options got
 no migration: they are unknown keys or values, errors like any other.
 
+**Planned** for iteration 7, agreed and not built: several pieces in a
+file, with piece names and `:piece` on scores (ADR 0071); `section` and
+the piece's body (ADR 0073); `(xN ...)`; `(octave N ...)` (ADR 0072);
+`:pickup (from-end P)`; and `:show-duration` (ADR 0074). Every file
+written so far reads as before and gives the same figures.
+
 Everything in this document is **Implemented** unless it says otherwise.
 
 ## Goals
@@ -88,6 +94,26 @@ off, so that `|`, `||` and `:key` are ordinary symbols. Comments use `;`.
   contains only `piece`, `use`, patterns, parts and scores.
 - Everything except `score` describes the music.
 
+**Planned** (ADRs 0071, 0073): a file may have several pieces, and
+music for the whole ensemble is written in sections:
+
+```scheme
+(use TEMPLATE) ...                                         ; templates first
+(scale ...) (strokes ...) (instrument ...) (colotomy ...)  ; definitions
+(pattern ...) ...                                          ; patterns
+(section NAME (part ...) ...) ...                          ; the music
+(piece NAME TITLE :key value ... BODY ...) ...             ; the pieces
+(score NAME :piece NAME ...) ...                           ; how they are printed
+```
+
+- `piece` need not come first. `use` forms come before any definition,
+  part, section or score; a `piece` may come before them, as in every
+  file written so far.
+- Definitions (scales, stroke sets, instruments, colotomies, patterns,
+  sections) are shared by every piece in the file.
+- A file with one piece may still be written as above, with its parts at
+  the top level and no sections (see `part`).
+
 A short piece:
 
 ```scheme
@@ -134,6 +160,53 @@ Exactly one per file, first.
 | `:pickup P` | 0 | The piece starts P pulses before the end of a cycle. A whole number of pulses, at most one cycle. An error without a colotomy. |
 
 A piece with a colotomy is its pickup plus whole cycles.
+
+**Planned** (iteration 7). Several pieces in a file (ADR 0071):
+`(piece NAME TITLE :key value ... BODY ...)`.
+
+- NAME is a symbol before the title: `(piece gambangan-4 "Gambangan:
+  kotekan, four players" kotekan-4)`. It may be left out when the file
+  has one piece, so every existing file keeps working.
+- A second piece when a piece has no name, and two pieces with one name,
+  are errors.
+
+The body (ADR 0073): after the title and options, the piece's form, as
+sections in order:
+
+```scheme
+(piece jaya-semara "Jaya Semara: pangecet" :colotomy bapang-16 :pickup (from-end 1)
+  (x2 A) B A)
+```
+
+- Joining is writing sections one after another; `(xN ...)` and
+  `(rep N ...)` repeat. Body tokens are only section names, `(xN ...)`
+  and `(rep N ...)`; anything else is an error naming the form.
+- A piece with a body takes its parts from its sections (see `section`).
+  A piece with no body takes the parts written at the top level.
+
+The pickup taken from the end, `:pickup (from-end P)`:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `:pickup (from-end P)` | none | Each part's pickup is the last P pulses of its own music. Parts are written as whole cycles, with no pickup; the reader puts the pickup in front. |
+
+```scheme
+(piece "Jaya Semara: pangecet" :colotomy bapang-16 :pickup (from-end 1))
+(use gong-kebyar)
+(part :instrument jublag  (x2 @pokok))      ; whole cycles; no pickup written
+```
+
+- P follows `:pickup P`'s rules: a whole number of pulses, at most one
+  cycle, and only with a colotomy. `:pickup P` works as before: parts
+  write their own pickups.
+- A note that started before the last P pulses and is still sounding is
+  cut at the pickup's start, as generated colotomy strokes are.
+- With sections, the pickup is taken from the end of the piece's last
+  section, and a part silent in that section has a silent pickup. A
+  piece with sections has `(from-end P)` or no pickup: a plain
+  `:pickup P` is an error whose message shows `(from-end P)`.
+- The piece is the same as with a written pickup: its pickup and length
+  (02) don't change.
 
 **Implemented** (iteration 5's `feat/collapsed-terms`): information
 about the piece, all optional, every value a string:
@@ -227,7 +300,9 @@ Rules:
 - Names and aliases must not end in a digit, so that the octave number
   in `ding2` is unambiguous.
 - No pitch may be called `rep`, `@` or `text`, which are
-  reserved list heads.
+  reserved list heads. **Planned**: nor `octave` (ADR 0072). `x`
+  followed by digits (`x2`) is reserved too, but a pitch name can't end
+  in a digit anyway.
 - The reader resolves aliases: the piece always stores the pitch's own
   name, so `i2` and `ding2` are the same note.
 
@@ -249,7 +324,9 @@ Rules:
 - A stroke set and a scale cannot share a name, because an instrument
   refers to either by name.
 - Stroke names may end in a digit, since there is no octave number.
-- No stroke may be called `rep`, `@` or `text`.
+- No stroke may be called `rep`, `@` or `text`. **Planned**: nor
+  `octave`, nor `x` followed by digits (`x2`, `x16`), which are reserved
+  list heads; a stroke set that defines one is an error.
 
 ### `(instrument NAME SCALE-OR-STROKES NOTE ...)`
 
@@ -395,6 +472,12 @@ Rules:
   `pemade` has two parts; give them names with `:name`".
 - Part names are unique in the piece, generated parts included.
 
+**Planned** (ADRs 0071, 0073): a `part` is written at the top level, as
+above, or inside a `section`. Top-level parts are allowed only in a file
+with one piece, and only when that piece has no sections; anywhere else
+a top-level part is an error saying to put it in a section. Part names
+are unique within each piece, not across the file.
+
 #### Tokens
 
 | Token | Meaning |
@@ -412,13 +495,18 @@ Rules:
 | `(@ NAME :key value ...)` | Play the pattern NAME, changed by operators. |
 | `/` | Visual separator for the reader of the file; ignored, takes no time. |
 | `(text STRING)`, `(text STRING LENGTH)` | (ADR 0057). Free text, shown in an annotation row: at this point, or across LENGTH pulses from it. Takes no time. |
+| `(xN TOKEN ...)` | **Planned**. Exactly `(rep N TOKEN ...)`, for any N ≥ 1: `(x2 @polos)`, `(x4 (x2 i3) o3)`. `rep` stays. |
+| `(octave N @NAME)`, `(octave N (@ NAME :key value ...))` | **Planned** (ADR 0072). Play the pattern N octaves higher (lower when N is negative), possibly on another instrument (see `pattern`). |
 
 Durations:
 - A part starts with a duration of 1 pulse, so its first note sets its
   pace: `a1:2 o1 e1 i1` is four notes of two pulses.
 - Every repetition of a `rep` is identical: its body is read once, with
   the duration in force before the `rep`. After it, the duration is the
-  body's last.
+  body's last. **Planned**: `(xN ...)` follows the same rules:
+  `(x2 o2:1/2)` is `o2:1/2 o2`, and a note after it is also half a
+  pulse. `_` at the start of its body holds the note before the form the
+  first time, and the body's last note after that.
 
 Rests (ADR 0028):
 - `_` sustains: Gold's `. 1 . 6 . 3 . 2` is `_ i2 _ a2 _ e2 _ o2`.
@@ -514,7 +602,9 @@ Rules:
 - **A pattern belongs to its instrument.** Its notes, key numbers and
   strokes are checked against that instrument's keys where the pattern
   is defined, even if it is never used. It can only be used in a part on
-  that instrument, or inside another pattern for it.
+  that instrument, or inside another pattern for it. (**Planned**, ADR
+  0072: inside `octave`, also on another instrument with the same
+  scale; see "Octaves".)
 - **A pattern means the same everywhere.** Its durations start at 1
   pulse unless its first token sets one, and after the pattern the
   part's duration is what it was before.
@@ -537,6 +627,90 @@ Errors where the pattern is used: an unknown pattern; a pattern that
 contains itself; a pattern used on another instrument; a moved note
 outside the instrument's range.
 
+#### Octaves
+
+**Planned** (ADR 0072). `(octave N SOURCE)` plays a pattern N octaves
+higher, or lower when N is negative:
+
+```scheme
+(octave 1 @polos)                     ; an octave up
+(octave -1 (@ polos-1 :step 1))       ; a moved figure, an octave down
+(octave 0 @pokok)                     ; unshifted, e.g. on another instrument
+
+(part :instrument kantilan :name kantilan-polos
+  o4:1/4 - o4 - || (x2 (octave 1 @polos)) ||)
+(part :instrument reyong :name polos-high  (octave 1 @polos))
+```
+
+- SOURCE is exactly one pattern use: `@NAME` or `(@ NAME :key value
+  ...)`. A list of tokens (`(octave 1 o3 i3 @polos-1)`), no source, or
+  several sources are errors.
+- N, a whole number that may be negative or 0, is added to every note's
+  octave number: `o3` becomes `o4`. This is not `:step 5N`, which would
+  differ on a seven-tone scale.
+- The pattern is resolved on its own instrument first, so key numbers
+  mean what they mean there, and then shifted.
+- Inside `octave` the pattern may be played on another instrument, if
+  that instrument has the same scale. This is the one exception to "a
+  pattern belongs to its instrument": outside `octave`, `@polos` still
+  works only on the pattern's instrument.
+- The notes are checked against the range of the instrument they land
+  on, where they are used.
+- Each use is recorded, as other pattern uses are, so a score can name
+  it in an annotation row.
+
+Errors: a pattern of strokes; an instrument with a different scale; a
+note outside the instrument's range, at the use, with the chain of
+patterns.
+
+### `(section NAME PART ...)`
+
+**Planned** (ADR 0073). A span of music for the whole ensemble, such as
+a gong cycle, written once and joined and repeated in a piece's body:
+
+```scheme
+(section A                                       ; norot
+  (part :instrument pemade :name polos    (x2 @polos))
+  (part :instrument pemade :name sangsih  (x2 @sangsih))
+  (part :instrument jublag                (x2 @pokok)))
+
+(section B                                       ; nyog-cag
+  (part :instrument pemade :name polos    (x2 @nyog-polos))
+  (part :instrument pemade :name sangsih  (x2 @nyog-sangsih))
+  (part :instrument jublag                (x2 @pokok))
+  (part :instrument kantilan :name kantilan-polos  (x2 (octave 1 @nyog-polos))))
+
+(piece jaya-semara "Jaya Semara: pangecet" :colotomy bapang-16 :pickup (from-end 1)
+  (x2 A) B A)
+```
+
+- A section holds only `part` forms, written as at the top level (see
+  `part`). Every part a section has is written in it; nothing is
+  inherited from another section.
+- All parts of a section have the same length. With a colotomy it is a
+  whole number of cycles; without one the parts only have to match. A
+  part that falls silent early writes `-:N`.
+- A piece's parts are the union of its sections' parts, matched by
+  name. A part is silent (no notes, as if `-`) in a section that lacks
+  it, and a note sounding at the end of the section before is damped at
+  the boundary.
+- One name, one instrument: a part name on different instruments in
+  different sections is an error naming both.
+- `_` at the start of a section holds the part's note from the section
+  before; after a section in which the part is silent it is an error,
+  as `_` after `-` is.
+- The piece's parts, and the default score's, are in the order in which
+  each part first appears, section by section.
+- `||` checks inside a section fall on cycles of the piece's time, as
+  elsewhere.
+- Sections are defined at the top level, shared by every piece in the
+  file, and named uniquely in it.
+
+The piece is written out in full: for `(x2 A) B A` with a one-pulse
+pickup, cycles 0 to 4, every note printed. A score names parts as
+before and can't tell how they were written; nothing on the page says
+"A" or "B".
+
 ### `(score NAME :key value ... GROUP ...)`
 
 How the music is printed (ADR 0031). A file may have several scores:
@@ -556,8 +730,14 @@ How the music is printed (ADR 0031). A file may have several scores:
   and may be empty (`""`).
 - A PART is a part name, or `(PART :label STRING)` to give it a row
   label (see `:rows`). The label defaults to the part's name.
+  **Planned** (ADR 0074): `(PART :label STRING :show-duration yes/no)`,
+  either key or both.
 - A part that is in no group of a score is not printed in that score.
   This is how a part is written but not printed.
+- **Planned** (ADR 0071): `:piece NAME`, on the score, names the piece
+  it prints. It may be left out when the file has one piece. An unknown
+  piece, and a score without `:piece` in a file with several pieces, are
+  errors. A score's parts are its piece's parts.
 
 #### Options
 
@@ -603,6 +783,7 @@ In the grid:
 | `:note-label-octave yes/no` | score, group | `yes` | (ADR 0054). With `pitch-name` or `pitch-display-name`, whether a note's label ends in its octave number (`o2`) or not (`o`). |
 | `:fill colour/none` | score, group | `colour` | `none` draws the labels alone, without a coloured box. |
 | `:holds none/dash` | score, group | `none` | `dash` writes "-" in every step a note is held, as in a sung line. |
+| `:show-duration yes/no` | score, group, part | `yes` for pitched notes, `no` for strokes | **Planned** (ADR 0074). `yes`: a note is drawn from its start for as long as it sounds. `no`: it is drawn one column wide, the score's step, where it starts. The music keeps its durations. See "Showing durations". |
 | `:rows notes/parts/compact` | score, group | `notes` | What a row stands for. `notes`: one row per key or stroke used. `parts`: one row per part, labelled. `compact` (ADR 0055): the group's parts merged into one line, with a row added where keys sound together. |
 | `:keys used/all/(LOW HIGH)` | score, group | `used` | With `:rows notes`, which rows a group has: the keys or strokes played in the score's range, every key or stroke of the instrument, or the keys from LOW up to HIGH, both included (`:keys (a1 u2)`). |
 | `:row-labels none/pitch-name/pitch-display-name` | score, group | `pitch-display-name` | (ADR 0054). The pitch column on `notes` rows: each row's pitch name (`dong2`) or pitch display name (`o2`); on `parts` rows the part's label, on `compact` rows nothing. `none` leaves the column out on every kind of row. |
@@ -697,6 +878,37 @@ still show `du` or `du'` as written.
   | Pitch column (`:row-labels`) | the pitch, in the chosen form | the part's label | blank |
   | Key-number column (`:key-numbers`) | the key | error on the group; ignored from the score | error on the group; ignored from the score |
 
+#### Showing durations
+
+**Planned** (ADR 0074). `:show-duration` says whether a note is drawn as
+long as it sounds (`yes`) or one column wide where it starts (`no`), as
+strokes are now (ADR 0042):
+
+```scheme
+(score pokok :show-duration no              ; a whole score
+  (group "Ugal"   ugal)
+  (group "Jublag" jublag))
+
+(group "Jublag" :show-duration no  jublag)   ; a group
+(group "Reyong" (sangsih :show-duration no) polos)          ; one part
+(group "Gong, kempli" :show-duration yes  gong kempli)    ; gongs at their durations
+```
+
+- It is set on a score, a group, or a part of a group. A part's setting
+  overrides its group's, and a group's its score's. The default is
+  `yes` for pitched notes and `no` for strokes, so every existing figure
+  is unchanged.
+- One column, not a fixed duration: it is always the smallest cell, so
+  a note reads as a point. In a score whose fastest note is a pulse, the
+  box is a pulse wide.
+- A note drawn with `no` adds only its start to the times that set the
+  step (04), not its end, so a held note doesn't force a finer grid.
+- Its label is chosen by its written duration, as for strokes: a
+  one-pulse `o2` drawn one column wide shows `o2`, not the damped form.
+- `:holds dash` writes no dashes after it.
+- Where notes may collide (see "Rules"), it counts for its one column.
+- A value other than `yes` or `no` is an error.
+
 #### Compact rows
 
 ADR 0055, since `feat/collapsed-compact`. `:rows compact` merges the
@@ -706,6 +918,8 @@ sound together:
 - Two notes sound together when their boxes, as drawn, would overlap:
   from a note's start to its start plus its drawn length. A held note
   counts for its whole length, a stroke for its one column (ADR 0042).
+  (**Planned**, ADR 0074: any note drawn with `:show-duration no`
+  counts for its one column.)
 - Each key or stroke keeps one row for the whole score. Rows are filled
   in the order of the group's keys (highest pitch first; strokes in
   instrument order), each key going to the first row where it never
@@ -781,7 +995,11 @@ pitched and stroke groups alike:
   key at once only as a unison: the same key, start and length, which
   is drawn once. On compact rows a stroke counts as its one drawn
   column, so two strokes on one key can't collide; on `notes` rows a
-  note counts for its written length, strokes too.
+  note counts for its written length, strokes too. **Planned** (ADR
+  0074): on both kinds of rows, a note drawn with `:show-duration no`
+  counts for its one column, so the error matches the page.
+- **Planned** (ADR 0071): score names are unique in the file, whatever
+  piece each prints.
 - (ADR 0056) `:part-marker` on a score, a part not in the
   group, an unknown key or symbol, a colour not `"#rrggbb"`, a size
   outside 0 to 1, or a width that isn't a LENGTH is an error.
@@ -801,6 +1019,11 @@ with every option at its default.
 `--score`, the first score in the file is printed. A file drawn from a
 chosen score is named `FILE_NAME.pdf` (ADR 0040). `--all` draws every
 score, and `--list` lists their names (05, ADR 0061).
+
+**Planned** (ADR 0071): each piece without a score gets its own default
+score, named after the piece. A file with a single unnamed piece keeps
+`default`, as now. Score names stay unique in the file, so `--score`,
+`--all`, `--list` and file names work as before.
 
 ## Reading Gold's cipher in this notation
 
@@ -831,6 +1054,9 @@ Later extensions of the notation are listed in the
 
 ## Open questions
 
+None for iteration 7: its design ideas' questions were settled before
+promotion, and Guile 3 reads `x2` and `x16` as ordinary symbols
+(checked 2026-11-29).
 None for iteration 5: its design ideas' questions were settled before
 promotion; the default `:symbol-size` and `:border-width` of
 `:part-marker` were chosen by eye in `feat/collapsed-markers` (0.3 and
