@@ -42,7 +42,7 @@
   (group "Reyong" :rows notes  
     chair1 chair2))
 
-;; Example 3: Display the key number for the benefit of musicians.  Also use a dot marker to show the notes played by the two players.
+;; Example 3: Display the key number for the benefit of musicians.  Also use a marker to show the notes played by the two players.
 (score two-players-keys
   :piece gambangan
   :show-duration no
