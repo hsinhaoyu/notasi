@@ -1,9 +1,9 @@
-# Your first piece
+# The piece line
 
 A notasi piece is a plain text file whose name ends in `.nts`, such as
 `gilak.nts`. You can write it in any text editor.
 
-Every piece starts with a title. Here is a whole file:
+Every piece has a `piece` line, with its title. Here is a whole file:
 
 ```scheme
 {{#include ../../../examples/manual/first-piece.nts}}

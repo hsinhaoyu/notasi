@@ -1,11 +1,11 @@
 # Tutorial
 
-A friendly way in: getting notasi running, then a worked piece, built
-up a step at a time. Start here if you are new to notasi.
+Start here if you are new to notasi.
 
-- [Your first piece](first-piece.md): a short piece, from the first line
-  to a drawn score.
+1. [Getting started](getting-started.md): installing notasi on a Mac or
+   on Linux, checking that it works, and a folder of your own for your
+   pieces.
+2. [Gambangan, step by step](tutorial-gambangan.md): a reyong kotekan,
+   from one part to a finished score.
 
-More is on the way: installing notasi on macOS and Linux, and the
-reyong kotekan of Gambangan, worked through from its first part to the
-drawings in the [Gallery](gallery.md).
+For every rule and setting, see the [Reference](reference.md).

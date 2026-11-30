@@ -2973,14 +2973,16 @@ Each key is a string like \"C-c C-c\"."
         (should (string-search (format "`%s`" key) page))))))
 
 (ert-deftest notasi-mode-test-manual-has-chapter ()
-  "SUMMARY.md has the part \"Writing in Emacs\" with its six pages."
+  "SUMMARY.md has the chapter \"Writing in Emacs\" with its six pages.
+The chapter is a top-level item, emacs.md, with its pages nested under
+it (ADR 0076)."
   (let ((summary (notasi-mode-tests--file-text
                   (expand-file-name "SUMMARY.md"
                                     notasi-mode-tests--manual-src))))
     (should summary)
-    (should (string-match "^# Writing in Emacs[ \t]*$" summary))
+    (should (string-match "^- \\[Writing in Emacs\\](emacs\\.md)[ \t]*$" summary))
     (let* ((start (match-end 0))
-           (end (and (string-match "^# " summary start) (match-beginning 0)))
+           (end (and (string-match "^- " summary start) (match-beginning 0)))
            (part (substring summary start end))
            (pos 0)
            links)
@@ -2993,13 +2995,14 @@ Each key is a string like \"C-c C-c\"."
         (should (file-exists-p
                  (expand-file-name page notasi-mode-tests--manual-src)))))))
 
-(ert-deftest notasi-mode-test-introduction-points-to-chapter ()
-  "The manual's Introduction links to the chapter's first page."
-  (let ((intro (notasi-mode-tests--file-text
-                (expand-file-name "introduction.md"
-                                  notasi-mode-tests--manual-src))))
-    (should intro)
-    (should (string-match-p "\\[[^]]+\\](emacs-installing\\.md)" intro))))
+(ert-deftest notasi-mode-test-landing-page-points-to-chapter ()
+  "The chapter's landing page, emacs.md, links to its first page.
+The manual has no introduction since ADR 0078."
+  (let ((landing (notasi-mode-tests--file-text
+                  (expand-file-name "emacs.md"
+                                    notasi-mode-tests--manual-src))))
+    (should landing)
+    (should (string-match-p "\\[[^]]+\\](emacs-installing\\.md)" landing))))
 
 (ert-deftest notasi-mode-test-docstring-describes-preview ()
   "The mode's docstring describes the preview and points to the manual.

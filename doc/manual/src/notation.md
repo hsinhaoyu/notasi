@@ -2,6 +2,7 @@
 
 How to write a piece: one page for each part of the notation.
 
+- [The piece line](first-piece.md): the title, and who made the music.
 - [Scales and stroke sets](scales-and-strokes.md) and
   [instruments](instruments.md): the notes an instrument can play.
 - [Pulses and durations](pulses-and-durations.md),

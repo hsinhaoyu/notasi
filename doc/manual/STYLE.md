@@ -63,13 +63,14 @@ show it, then show what comes out.
 
 ## Outline
 
-Four chapters after the introduction (ADR 0076), each with a landing
-page saying what it is for. Three levels: chapter, page, sub-page; the
+Four chapters (ADR 0076), each with a landing page saying what it is
+for; the manual opens on the Gallery, with no introduction (ADR 0078). Three levels: chapter, page, sub-page; the
 sidebar folds. Add a page to `src/SUMMARY.md` only when it is written.
 
 1. **Gallery**: drawings that show what notasi can do, from
-   `examples/gallery/`, one page per piece, each drawing with text and a
-   link to its `.nts` file. Changes only when the user asks.
+   `examples/gallery/`, on one page the reader scrolls through, each
+   drawing with text, and a link to its `.nts` file. Changes only when
+   the user asks.
 2. **Tutorial**: getting started (installing on macOS and Linux,
    checking it works, a folder of your own), then worked pieces, each
    built up page by page from files in `examples/manual/`. Changes only

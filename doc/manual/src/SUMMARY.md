@@ -1,13 +1,15 @@
 # Summary
 
-[Introduction](introduction.md)
-
 - [Gallery](gallery.md)
-  - [Onsets and durations](gallery-onsets-and-durations.md)
 - [Tutorial](tutorial.md)
-  - [Your first piece](first-piece.md)
+  - [Getting started](getting-started.md)
+  - [Gambangan, step by step](tutorial-gambangan.md)
+    - [One part](gambangan-one-part.md)
+    - [Two parts](gambangan-two-parts.md)
+    - [A score](gambangan-score.md)
 - [Reference](reference.md)
   - [The notation](notation.md)
+    - [The piece line](first-piece.md)
     - [Scales and stroke sets](scales-and-strokes.md)
     - [Instruments](instruments.md)
     - [Pulses and durations](pulses-and-durations.md)

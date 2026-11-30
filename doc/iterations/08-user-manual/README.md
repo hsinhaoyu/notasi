@@ -31,8 +31,8 @@ Agreed (2026-11-30):
    `examples/gallery/gambangan-excerpt.nts` (`two-players`,
    `two-players-show-duration`, `two-players-keys`,
    `two-players-parts-color`, `two-players-parts`, `four-players`), and
-   only those for now, on pages by idea, each drawing with text and a
-   link to the file on `dev`; `tests/manual.scm` checks that the images
+   only those for now, on a single page (ADR 0078), each drawing with
+   text, and a link to the file on `dev`; `tests/manual.scm` checks that the images
    and the links exist.
 4. The Tutorial opens with installing on macOS and on Linux, a check
    that notasi works straight after cloning, and setting up a folder
@@ -75,14 +75,20 @@ the design ideas:
   point to `dev` (ADR 0077); `-dev` tags go on as before.
 - **Gallery:** the six scores of `gambangan-excerpt.nts`, their
   captions drawn from the file's "Example 1-6" comments and shaped with
-  the user. One page per idea, not per piece, so a page can later mix
-  pieces: for now, for example, onsets and durations; key numbers and
-  markers; compact rows; four players.
+  the user. Changed while building the skeleton (2026-11-30): the
+  Gallery is a single page the reader scrolls through, drawings mixed
+  with commentary, and the manual has no introduction: it opens on the
+  Gallery (ADR 0078).
 - **Tutorial:** getting started and Gambangan in this iteration; Baris
   later. The tutorial has its own step-by-step files in
   `examples/manual/`, ending at a file that matches the gallery's
   two-player Gambangan, which its last step links to.
-- **Reference:** written page by page, after the skeleton.
+- **Reference:** written page by page, after the skeleton. "Your
+  first piece" moved into it, as "The piece line".
+- **Tutorial:** getting started (installing on a Mac and on Linux,
+  checking it works, a folder of your own, running from another folder,
+  templates of your own, updating) and the Gambangan steps came into
+  the skeleton PR, at the user's request.
 
 ## Work
 
