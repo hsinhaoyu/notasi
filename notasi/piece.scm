@@ -72,6 +72,8 @@ make-source-location source-location?
             score-font-size score-cell-width score-cell-height score-groups
             score-location
 
+            make-member member? member-part member-label member-show-duration?
+
             make-group group?
             group-label group-short group-subtitle group-labels group-rows
             group-members group-note-label group-note-label-octave?
@@ -261,8 +263,19 @@ make-source-location source-location?
   (groups         score-groups)
   (location       score-location))
 
+;;; One part of a group (ADR 0074): the part, its row label, and whether
+;;; its notes are drawn as long as they sound (#t) or one column wide
+;;; where they start (#f), its own setting, else its group's, else its
+;;; score's, else #t for a pitched part and #f for strokes.
+(define-record-type <member>
+  (make-member part label show-duration?)
+  member?
+  (part           member-part)
+  (label          member-label)
+  (show-duration? member-show-duration?))
+
 ;;; A block of rows in a score, with its effective settings filled in
-;;; (ADR 0033).  MEMBERS are (PART . ROW-LABEL).  LOCATION is #f for a
+;;; (ADR 0033).  MEMBERS are member records, in the order written.  LOCATION is #f for a
 ;;; group of the default score.
 (define-record-type <group>
   (make-group label short subtitle labels rows members note-label
@@ -307,7 +320,7 @@ make-source-location source-location?
 
 (define (group-parts group)
   "The parts of GROUP's members, in order."
-  (map car (group-members group)))
+  (map member-part (group-members group)))
 
 (define (piece-score piece name)
   "The score of PIECE called NAME, or #f."

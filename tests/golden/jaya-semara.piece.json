@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Jaya Semara: pangecet",
   "length": 17,
   "pickup": 1,
@@ -1476,11 +1476,13 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             },
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1512,7 +1514,8 @@
           "members": [
             {
               "part": "ugal",
-              "label": "ugal"
+              "label": "ugal",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1544,7 +1547,8 @@
           "members": [
             {
               "part": "panyacah",
-              "label": "panyacah"
+              "label": "panyacah",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1576,7 +1580,8 @@
           "members": [
             {
               "part": "jublag",
-              "label": "jublag"
+              "label": "jublag",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1608,7 +1613,8 @@
           "members": [
             {
               "part": "jegogan",
-              "label": "jegogan"
+              "label": "jegogan",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1640,11 +1646,13 @@
           "members": [
             {
               "part": "gong",
-              "label": "gong"
+              "label": "gong",
+              "show_duration": false
             },
             {
               "part": "kempli",
-              "label": "kempli"
+              "label": "kempli",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -1701,11 +1709,13 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             },
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1744,7 +1754,8 @@
           "members": [
             {
               "part": "jublag",
-              "label": "jublag"
+              "label": "jublag",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1801,7 +1812,8 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1833,7 +1845,8 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1872,7 +1885,8 @@
           "members": [
             {
               "part": "panyacah",
-              "label": "panyacah"
+              "label": "panyacah",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1904,7 +1918,8 @@
           "members": [
             {
               "part": "jublag",
-              "label": "jublag"
+              "label": "jublag",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1936,7 +1951,8 @@
           "members": [
             {
               "part": "jegogan",
-              "label": "jegogan"
+              "label": "jegogan",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1968,11 +1984,13 @@
           "members": [
             {
               "part": "gong",
-              "label": "gong"
+              "label": "gong",
+              "show_duration": false
             },
             {
               "part": "kempli",
-              "label": "kempli"
+              "label": "kempli",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",

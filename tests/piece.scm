@@ -181,7 +181,7 @@
   "A group of PARTS, each with its name as row label; every other
 setting at its default unless given."
   (make-group label short subtitle labels rows
-              (map (lambda (p) (cons p (symbol->string (part-name p)))) parts)
+              (map (lambda (p) (make-member p (symbol->string (part-name p)) (scale-pitched? (instrument-scale (part-instrument p))))) parts)
               note-label note-label-octave? fill holds annotation
               keys row-label-octave? key-numbers? row-labels
               display part-marker
@@ -298,7 +298,7 @@ one score holding GROUPS."
 (test-group "group record"
   (let* ((p (mk-part 'polos reyong))
          (s (mk-part 'sangsih reyong))
-         (members (list (cons p "polos") (cons s "S.")))
+         (members (list (make-member p "polos" #t) (make-member s "S." #t)))
          (g (make-group "Reyong" "Rey." "polos + sangsih" 'short 'parts
                         members 'pitch-display-name #t 'none 'dash
                         (make-annotation-row p 'above 'center 1 'long "Names")
@@ -312,11 +312,11 @@ one score holding GROUPS."
     (test-equal "subtitle" "polos + sangsih" (group-subtitle g))
     (test-eq "labels" 'short (group-labels g))
     (test-eq "rows" 'parts (group-rows g))
-    (test-equal "members: (part . row-label), in order" members
+    (test-equal "members: member records, in order" members
       (group-members g))
     (test-assert "members hold the part records themselves"
-      (and (eq? p (car (car (group-members g))))
-           (eq? s (car (cadr (group-members g))))))
+      (and (eq? p (member-part (car (group-members g))))
+           (eq? s (member-part (cadr (group-members g))))))
     (test-eq "note-label" 'pitch-display-name (group-note-label g))
     (test-eq "background" 'vertical (group-background g))
     (test-eq "fill" 'none (group-fill g))
@@ -332,7 +332,7 @@ one score holding GROUPS."
     (test-equal "colors" '((ding . "#000000")) (group-colors g))
     (test-eq "location" loc (group-location g))
     (test-equal "a default group: its settings"
-      (list "polos" "polos" #f 'first-long 'notes (list (cons p "polos"))
+      (list "polos" "polos" #f 'first-long 'notes (list (make-member p "polos" #t))
             'none 'colour 'none #f 'by-pitch 'pastel1 '() #f)
       (list (group-label d) (group-short d) (group-subtitle d)
             (group-labels d) (group-rows d) (group-members d)
@@ -633,7 +633,7 @@ constructor of another arity fails the tests instead of the file."
 
 (test-group "group record: keys, octave-numbers?, key-numbers?, row-labels?, display"
   (let* ((p (mk-part 'polos reyong))
-         (members (list (cons p "polos")))
+         (members (list (make-member p "polos" #t)))
          (low (inst-note reyong 1))
          (high (inst-note reyong 5))
          (g (rows3-group "Reyong" "Rey." #f 'first-long 'notes members
@@ -1119,7 +1119,7 @@ order (02), every other setting at its default; or the condition
 make-group raises."
   (labels-make-group
    label label #f 'first-long rows
-   (map (lambda (p) (cons p (symbol->string (part-name p)))) parts)
+   (map (lambda (p) (make-member p (symbol->string (part-name p)) (scale-pitched? (instrument-scale (part-instrument p))))) parts)
    note-label note-label-octave? fill 'none #f
    keys row-label-octave? key-numbers? row-labels display '()
    'by-pitch 'pastel1 '() 'grid location))
@@ -1130,7 +1130,7 @@ make-group raises."
 
 (test-group "[collapsed-labels] group record: the label fields"
   (let* ((p (mk-part 'polos reyong))
-         (members (list (cons p "Polos")))
+         (members (list (make-member p "Polos" #t)))
          (low (inst-note reyong 1))
          (high (inst-note reyong 5))
          (g (labels-make-group "Reyong" "Rey." "sub" 'short 'parts members
@@ -1293,7 +1293,7 @@ PART-MARKER, every other setting at its default; or the condition
 make-group raises."
   (markers-make-group
    label label #f 'first-long rows
-   (map (lambda (p) (cons p (symbol->string (part-name p)))) parts)
+   (map (lambda (p) (make-member p (symbol->string (part-name p)) (scale-pitched? (instrument-scale (part-instrument p))))) parts)
    'none #t 'colour 'none #f
    'used #t #f 'pitch-display-name display
    part-marker
@@ -1653,6 +1653,78 @@ make-group, every other setting at its default; or the condition."
      (test-assert (format #f "~a is no longer exported" name)
        (not (exported-by-piece? name))))
    '(group-pattern-names group-pattern-level)))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/show-duration (02, "Iteration 7",
+;;; "Showing durations"; ADR 0074): a group's members are `member`
+;;; records, (make-member part label show-duration?), with accessors
+;;; member-part, member-label and member-show-duration?, in place of
+;;; the (part . row-label) pair.
+;;; Choices made where the docs are not explicit:
+;;; - The record's predicate is `member?`, as every record of 02 has one.
+;;; - Constructors don't validate (as every record here): a member is
+;;;   built with any values, and the reader fills them in.
+;;; - `group-row-keys` reads the parts of a group whose members are
+;;;   member records, and gives what it gave for pairs.
+;;; The procedures are looked up with piece-proc, so while they don't
+;;; exist these tests fail and the rest of the file still runs.
+
+(define (sd-member part label show-duration?)
+  "(make-member PART LABEL SHOW-DURATION?), or the condition it raises."
+  (guard (c (#t c))
+    ((piece-proc 'make-member) part label show-duration?)))
+
+(define (sd-member-field name m)
+  "The accessor NAME on M, or the condition it raises."
+  (guard (c (#t c))
+    ((piece-proc name) m)))
+
+(define* (sd-group label members #:key (rows 'notes))
+  "A group with MEMBERS (member records), every other setting at its
+default, through make-group's order (02)."
+  (make-group label label #f 'first-long rows members
+              'none #t 'colour 'none #f
+              'used #t #f 'pitch-display-name '() '()
+              'by-pitch 'pastel1 '() 'grid #f))
+
+(test-group "iteration 7: show-duration: the member record"
+  (let* ((p (mk-part 'polos reyong (ev 0 1 3)))
+         (m (sd-member p "Polos" #f))
+         (n (sd-member p "polos" #t)))
+    (test-assert "make-member gives a member" (guard (c (#t #f)) ((piece-proc 'member?) m)))
+    (test-assert "member? is #f for a pair"
+      (not (guard (c (#t #t)) ((piece-proc 'member?) (cons p "polos")))))
+    (test-eq "member-part: the part record itself" p (sd-member-field 'member-part m))
+    (test-equal "member-label" "Polos" (sd-member-field 'member-label m))
+    (test-eq "member-show-duration? #f" #f (sd-member-field 'member-show-duration? m))
+    (test-eq "member-show-duration? #t" #t (sd-member-field 'member-show-duration? n))
+    (test-equal "the label may be \"\"" ""
+      (sd-member-field 'member-label (sd-member p "" #t)))))
+
+(test-group "iteration 7: show-duration: a group's members are member records"
+  (let* ((p (mk-part 'polos reyong (ev 0 1 3) (ev 1 1 4)))
+         (s (mk-part 'sangsih reyong (ev 0 1 6)))
+         (mp (sd-member p "polos" #t))
+         (ms (sd-member s "S." #f))
+         (g (sd-group "Reyong" (list mp ms))))
+    (test-equal "group-members: the member records, in the order written"
+      (list mp ms) (group-members g))
+    (test-equal "their parts, labels and settings"
+      (list (list p "polos" #t) (list s "S." #f))
+      (map (lambda (m)
+             (list (sd-member-field 'member-part m)
+                   (sd-member-field 'member-label m)
+                   (sd-member-field 'member-show-duration? m)))
+           (group-members g)))
+    (test-equal "group-row-keys reads the members' parts"
+      '(dung2 dong2 ding2)
+      (guard (c (#t c)) (map note-name (group-row-keys g))))))
+
+(test-group "iteration 7: show-duration: exports"
+  (for-each
+   (lambda (name)
+     (test-assert (format #f "~a is exported" name) (exported-by-piece? name)))
+   '(make-member member? member-part member-label member-show-duration?)))
 
 (define runner (test-runner-current))
 (test-end "piece")

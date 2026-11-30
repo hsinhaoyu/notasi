@@ -376,7 +376,7 @@ none (what v1 called piece-groups)."
 
 (define (member-parts g)
   "The part records of G's members, in order."
-  (map car (group-members g)))
+  (map member-part (group-members g)))
 
 ;;; ------------------------------------------------------------------
 ;;; The pieces tenzer1.nts and gilak.nts.  They were examples in
@@ -5109,7 +5109,7 @@ STR, or the raised object (or no-error) unchanged."
 
 (define (member-names g)
   "G's members as (PART-NAME ROW-LABEL)."
-  (map (match-lambda ((part . label) (list (part-name part) label)))
+  (map (lambda (m) (list (part-name (member-part m)) (member-label m)))
        (group-members g)))
 
 (define (score-settings sc)
@@ -5200,19 +5200,19 @@ STR, or the raised object (or no-error) unchanged."
       (list "" "" #f 'first-long 'notes 'pitch-display-name 'colour 'none #f
             'by-pitch 'set1 '((dong . "#ffffff")))
       (group-settings (caddr (score-groups (score-named pc 'full)))))
-    (test-equal "members: (part . row-label), the label the part's name"
+    (test-equal "members: the part and its row label, the label the part's name"
       '(((polos "polos") (sangsih "sangsih"))
         ((ugal "ugal"))
         ((gong "gong") (kempli "kempli")))
       (map member-names (score-groups (score-named pc 'full))))
     (test-assert "members hold the piece's part records"
       (every (lambda (g)
-               (every (lambda (m) (eq? (car m) (part-named pc (part-name (car m)))))
+               (every (lambda (m) (eq? (member-part m) (part-named pc (part-name (member-part m)))))
                       (group-members g)))
              (score-groups (score-named pc 'full))))
     (test-assert "the generated kempli may be in a group"
       (eq? (part-named pc 'kempli)
-           (car (cadr (group-members (caddr (score-groups (score-named pc 'full))))))))
+           (member-part (cadr (group-members (caddr (score-groups (score-named pc 'full))))))))
 
     (test-equal "parts: a member's :label is its row label"
       '(((polos "Pol.") (sangsih "sangsih")))
@@ -5222,7 +5222,7 @@ STR, or the raised object (or no-error) unchanged."
       (map group-settings (score-groups (score-named pc 'parts))))
     (test-equal "the same part in two scores: the same part record"
       (part-named pc 'polos)
-      (car (car (group-members (car (score-groups (score-named pc 'parts)))))))
+      (member-part (car (group-members (car (score-groups (score-named pc 'parts)))))))
     (test-equal "parts stay as they were" '(ugal polos sangsih gong kempli)
       (map part-name (piece-parts pc))))
 
@@ -5345,7 +5345,7 @@ STR, or the raised object (or no-error) unchanged."
     (test-equal "group locations #f" '(#f #f #f #f #f)
       (map group-location (score-groups (score-named pc 'default))))
     (test-assert "members are the piece's part records"
-      (every (lambda (g p) (eq? (car (car (group-members g))) p))
+      (every (lambda (g p) (eq? (member-part (car (group-members g))) p))
              (score-groups (score-named pc 'default))
              (piece-parts pc))))
 
@@ -7890,7 +7890,7 @@ polos and sangsih with OPTIONS (strings, joined by spaces)."
                     (entry (car ((labels-accessor 'group-part-marker) g))))
                (eq? (car entry)
                     (find (lambda (p) (eq? (part-name p) 'sangsih))
-                          (map car (group-members g))))))))
+                          (map member-part (group-members g))))))))
     (test-assert "the marker is a marker record"
       (and pc
            (guard (c (#t #f))
@@ -8373,7 +8373,7 @@ NAME, sorted by start then depth, or #f."
                (and ((labels-accessor 'annotation-row?) row)
                     (eq? ((labels-accessor 'annotation-row-part) row)
                          (find (lambda (p) (eq? (part-name p) 'sangsih))
-                               (map car (group-members g)))))))))
+                               (map member-part (group-members g)))))))))
     (test-equal "the members are unchanged" '((polos "polos") (sangsih "sangsih"))
       (and pc (member-names (car (score-groups (score-named pc 's))))))
     (test-equal "the label settings keep their defaults"
@@ -8812,6 +8812,327 @@ NAME, sorted by start then depth, or #f."
   (test-assert "the range is checked only where the pattern is used"
     (piece? (read-oct+ "(pattern far :instrument reyong (octave 3 @polos))"
                        (oct-part "pemade" "o3")))))
+
+;;; ==================================================================
+;;; Iteration 7, milestone feat/show-duration (01, the score's members,
+;;; the options table and "Showing durations", its Rules bullet on
+;;; notes-collide; 02, "Iteration 7", "Showing durations"; 03,
+;;; "Iteration 7", step 12 and the "Scores" error cases; ADR 0074)
+;;; ==================================================================
+;;;
+;;; `:show-duration yes/no` on a score, a group and a member
+;;; (`(PART :label STRING :show-duration yes/no)`, either key or both).
+;;; Each member's `show-duration?` is the member's, else the group's,
+;;; else the score's, else #t for a pitched part and #f for a stroke
+;;; part. `notes-collide` measures a note with `show-duration?` #f as
+;;; its one column, on `notes` and compact rows.
+;;; Choices made where the docs are not explicit:
+;;; - A member's bad `:show-duration` value is reported at the group's
+;;;   line; every member here is written on its group's line, so the
+;;;   member's own line isn't pinned.
+;;; - `(PART :show-duration)` (a key without a value) and `(PART no)`
+;;;   are not `(PART :key value ...)`: `bad-form`, at the group.
+;;; - A member's `:show-duration` given as a string (`"no"`) is a value
+;;;   other than yes or no: `bad-option`.
+;;; - One column is the score's step (01: "one column wide, the score's
+;;;   step"), the step being taken from the score's times as layout
+;;;   takes it, a note with show-duration #f adding only its start.
+;;; - Two notes on one key with the same start and different written
+;;;   lengths, both drawn one column wide, are `notes-collide`: not a
+;;;   unison as 03 words it (decided 2026-11-30).
+;;; The member accessors are looked up at run time, so while they don't
+;;; exist these tests fail and the rest of the file still runs.
+
+(define (sd-proc name)
+  "The procedure (notasi piece) exports as NAME, or one that raises."
+  (let* ((interface (resolve-interface '(notasi piece)))
+         (v (module-variable interface name)))
+    (cond ((not v)
+           (lambda args (error "not exported by (notasi piece):" name)))
+          ((macro? (variable-ref v)) (eval name (resolve-module '(notasi piece))))
+          (else (variable-ref v)))))
+
+(define (sd-member-fields m)
+  "(PART-NAME LABEL SHOW-DURATION?) of the member M."
+  (list (part-name ((sd-proc 'member-part) m))
+        ((sd-proc 'member-label) m)
+        ((sd-proc 'member-show-duration?) m)))
+
+(define (sd-settings pc name)
+  "For each group of PC's score NAME, its members as (PART-NAME
+SHOW-DURATION?); #f if PC is #f or a member isn't a member record."
+  (and pc
+       (guard (c (#t #f))
+         (map (lambda (g)
+                (map (lambda (m)
+                       (list (part-name ((sd-proc 'member-part) m))
+                             ((sd-proc 'member-show-duration?) m)))
+                     (group-members g)))
+              (score-groups (score-named pc name))))))
+
+(define (sd-members pc name)
+  "For each group of PC's score NAME, its members' sd-member-fields."
+  (and pc
+       (guard (c (#t #f))
+         (map (lambda (g) (map sd-member-fields (group-members g)))
+              (score-groups (score-named pc name))))))
+
+(define sd-all-groups
+  '("  (group \"U\" ugal)"
+    "  (group \"R\" polos sangsih)"
+    "  (group \"G\" gong kempli))"))
+
+(test-group "iteration 7: show-duration: the defaults"
+  (test-equal "the default score: #t for pitched parts, #f for strokes"
+    '(((ugal #t)) ((polos #t)) ((sangsih #t)) ((gong #f)) ((kempli #f)))
+    (sd-settings (read-scores+) 'default))
+  (test-equal "a score without :show-duration: the same"
+    '(((ugal #t)) ((polos #t) (sangsih #t)) ((gong #f) (kempli #f)))
+    (sd-settings (apply read-scores+ "(score s" sd-all-groups) 's))
+  (test-assert "the member is the piece's part record"
+    (let ((pc (apply read-scores+ "(score s" sd-all-groups)))
+      (and pc
+           (guard (c (#t #f))
+             (every (lambda (g)
+                      (every (lambda (m)
+                               (let ((part ((sd-proc 'member-part) m)))
+                                 (eq? part (part-named pc (part-name part)))))
+                             (group-members g)))
+                    (score-groups (score-named pc 's))))))))
+
+(test-group "iteration 7: show-duration: reading and inheritance"
+  (test-equal "the score's no: every member, pitched and strokes"
+    '(((ugal #f)) ((polos #f) (sangsih #f)) ((gong #f) (kempli #f)))
+    (sd-settings (apply read-scores+ "(score s :show-duration no" sd-all-groups) 's))
+  (test-equal "the score's yes: strokes too"
+    '(((ugal #t)) ((polos #t) (sangsih #t)) ((gong #t) (kempli #t)))
+    (sd-settings (apply read-scores+ "(score s :show-duration yes" sd-all-groups) 's))
+  (test-equal "a group's no; the other groups keep the defaults"
+    '(((ugal #t)) ((polos #f) (sangsih #f)) ((gong #f) (kempli #f)))
+    (sd-settings (read-scores+ "(score s"
+                               "  (group \"U\" ugal)"
+                               "  (group \"R\" :show-duration no polos sangsih)"
+                               "  (group \"G\" gong kempli))")
+                 's))
+  (test-equal "a group's yes: gongs at their durations"
+    '(((gong #t) (kempli #t)))
+    (sd-settings (read-scores+ "(score s (group \"G\" :show-duration yes gong kempli))") 's))
+  (test-equal "a group's setting overrides the score's"
+    '(((ugal #t)) ((polos #f) (sangsih #f)) ((gong #t) (kempli #t)))
+    (sd-settings (read-scores+ "(score s :show-duration no"
+                               "  (group \"U\" :show-duration yes ugal)"
+                               "  (group \"R\" polos sangsih)"
+                               "  (group \"G\" :show-duration yes gong kempli))")
+                 's))
+  (test-equal "a member's setting overrides its group's"
+    '(((polos #f) (sangsih #t)))
+    (sd-settings (read-scores+ "(score s (group \"R\" :show-duration yes"
+                               "  (polos :show-duration no) sangsih))")
+                 's))
+  (test-equal "a member's setting overrides the score's, the group silent"
+    '(((polos #t) (sangsih #f)) ((gong #t) (kempli #f)))
+    (sd-settings (read-scores+ "(score s :show-duration no"
+                               "  (group \"R\" (polos :show-duration yes) sangsih)"
+                               "  (group \"G\" (gong :show-duration yes) kempli))")
+                 's))
+  (test-equal "a member's no in a group without a setting: the others by default"
+    '(((polos #f) (sangsih #t)) ((gong #f) (kempli #f)))
+    (sd-settings (read-scores+ "(score s"
+                               "  (group \"R\" (polos :show-duration no) sangsih)"
+                               "  (group \"G\" (gong :show-duration no) kempli))")
+                 's))
+  (test-equal "a member's yes over a group's no over a score's yes"
+    '(((polos #t) (sangsih #f)))
+    (sd-settings (read-scores+ "(score s :show-duration yes"
+                               "  (group \"R\" :show-duration no (polos :show-duration yes) sangsih))")
+                 's))
+  (test-equal "labels and settings: :label and :show-duration in either order"
+    '((((polos "P" #f) (sangsih "S" #t))) (((ugal "ugal" #f))))
+    (let ((pc (read-scores+ "(score s (group \"R\" :rows parts"
+                            "  (polos :label \"P\" :show-duration no)"
+                            "  (sangsih :show-duration yes :label \"S\")))"
+                            "(score t (group \"U\" (ugal :show-duration no)))")))
+      (list (sd-members pc 's) (sd-members pc 't))))
+  (test-equal "a member with :show-duration alone: its label is the part's name"
+    '(((ugal "ugal" #f)))
+    (sd-members (read-scores+ "(score t (group \"U\" (ugal :show-duration no)))") 't))
+  (test-equal "a member with :label alone: the setting inherited"
+    '(((polos "Pol." #f) (sangsih "sangsih" #f)))
+    (sd-members (read-scores+ "(score s :show-duration no"
+                              "  (group \"R\" :rows parts (polos :label \"Pol.\") sangsih))")
+                's))
+  (let ((pc (read-scores+ "(score a (group \"U\" :show-duration no ugal))"
+                          "(score b (group \"U\" ugal))")))
+    (test-equal "the same part in two scores: each score's own setting"
+      '((((ugal #f))) (((ugal #t))))
+      (list (sd-settings pc 'a) (sd-settings pc 'b))))
+  (test-assert ":show-duration with the other options of a group"
+    (piece? (read-scores+ "(score s :show-duration no :holds dash :note-label pitch-display-name"
+                          "  (group \"R\" :rows compact :show-duration yes polos sangsih))"))))
+
+(test-group "iteration 7: show-duration: bad-option"
+  (for-each
+   (match-lambda
+     ((name line . more)
+      (test-equal name (list 'bad-option line) (apply score-error more))))
+   (list
+    (list "on a score: not yes or no" 14
+          "(score s :show-duration maybe (group \"U\" ugal))")
+    (list "on a score: a string" 14
+          "(score s :show-duration \"no\" (group \"U\" ugal))")
+    (list "on a score: a number" 14
+          "(score s :show-duration 1 (group \"U\" ugal))")
+    (list "on a score: #t" 14
+          "(score s :show-duration #t (group \"U\" ugal))")
+    (list "on a group: not yes or no" 15
+          "(score s" "  (group \"U\" :show-duration maybe ugal))")
+    (list "on a group of strokes: a string" 15
+          "(score s" "  (group \"G\" :show-duration \"yes\" gong))")
+    (list "on a member: not yes or no, at the group" 15
+          "(score s" "  (group \"U\" (ugal :show-duration maybe)))")
+    (list "on a member with a :label" 15
+          "(score s" "  (group \"R\" (polos :label \"P\" :show-duration none) sangsih))")
+    (list "on a member: a string" 15
+          "(score s" "  (group \"G\" (gong :show-duration \"no\")))")
+    (list "on a member of the second group: its group's line" 16
+          "(score s" "  (group \"U\" ugal)" "  (group \"G\" (gong :show-duration 0)))")))
+  (test-equal "an option error: no part, no time" '(bad-option 15 #f #f)
+    (error-fields (scores+ "(score s" "  (group \"U\" :show-duration maybe ugal))"))))
+
+(test-group "iteration 7: show-duration: bad-form of a member"
+  (for-each
+   (match-lambda
+     ((name line . more)
+      (test-equal name (list 'bad-form line) (apply score-error more))))
+   (list
+    (list "a member with another group option (:holds)" 15
+          "(score s" "  (group \"U\" (ugal :holds dash)))")
+    (list "a member with an unknown key" 15
+          "(score s" "  (group \"U\" (ugal :colour \"#000000\")))")
+    (list "a member with :rows" 15
+          "(score s" "  (group \"R\" (polos :rows parts) sangsih))")
+    (list "an unknown key after :show-duration" 15
+          "(score s" "  (group \"U\" (ugal :show-duration no :fill none)))")
+    (list "a key without a value" 15
+          "(score s" "  (group \"U\" (ugal :show-duration)))")
+    (list "a value without a key" 15
+          "(score s" "  (group \"U\" (ugal no)))")
+    (list "the second group's member" 16
+          "(score s" "  (group \"U\" ugal)" "  (group \"G\" (gong :keys all)))"))))
+
+(test-group "iteration 7: show-duration: notes-collide on notes rows"
+  (for-each
+   (match-lambda
+     ((name . more)
+      (test-assert name (piece? (apply read-scores+ more)))))
+   (list
+    (list "a held note drawn one column: the key free after it"
+          "(part :instrument reyong :name a 1 _ - -)"                         ; 14
+          "(part :instrument reyong :name b - 1 - -)"                         ; 15
+          "(score s" "  (group \"R\" (a :show-duration no) b))")              ; 16, 17
+    (list "the group's no"
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s" "  (group \"R\" :show-duration no a b))")
+    (list "the score's no"
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s :show-duration no" "  (group \"R\" a b))")
+    (list "two held notes drawn one column, a column apart"
+          "(part :instrument reyong :name a 1 _ _ -)"
+          "(part :instrument reyong :name b - 1 _ -)"
+          "(score s :show-duration no" "  (group \"R\" a b))")
+    (list "one column is the score's step: half a pulse"
+          "(part :instrument reyong :name a 1:1/2 _ - - - - - -)"
+          "(part :instrument reyong :name b -:1/2 1 - - - - - -)"
+          "(score s" "  (group \"R\" (a :show-duration no) b))")
+    (list "a unison drawn one column: the same key, start and length"
+          "(part :instrument reyong :name a 1 _ 2 -)"
+          "(part :instrument reyong :name b 1 _ - 3)"
+          "(score s :show-duration no" "  (group \"R\" a b))")
+    (list "strokes by default: a held stroke and the same stroke a column later"
+          "(part :instrument kempli :name a K _ - -)"
+          "(part :instrument kempli :name b - K - -)"
+          "(score s" "  (group \"K\" a b))")))
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (apply collide-error more))))
+   (list
+    (list "the later note drawn one column, inside the held one: still a collision"
+          '(notes-collide 17 b 1)
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s" "  (group \"R\" a (b :show-duration no)))")
+    (list "a member's yes over the group's no"
+          '(notes-collide 17 b 1)
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s" "  (group \"R\" :show-duration no (a :show-duration yes) b))")
+    (list "strokes drawn at their durations collide"
+          '(notes-collide 17 b 1)
+          "(part :instrument kempli :name a K _ - -)"
+          "(part :instrument kempli :name b - K - -)"
+          "(score s" "  (group \"K\" :show-duration yes a b))")
+    (list "half pulses, held at its duration: the shared column"
+          '(notes-collide 17 b 1/2)
+          "(part :instrument reyong :name a 1:1/2 _ - - - - - -)"
+          "(part :instrument reyong :name b -:1/2 1 - - - - - -)"
+          "(score s :show-duration no" "  (group \"R\" (a :show-duration yes) b))")
+    (list "one column each, together, written lengths differ: not a unison"
+          '(notes-collide 17 b 0)
+          "(part :instrument reyong :name a 1 _ 2 -)"
+          "(part :instrument reyong :name b 1 3 - -)"
+          "(score s :show-duration no" "  (group \"R\" a b))")
+    (list "strokes by default, together, written lengths differ"
+          '(notes-collide 17 b 0)
+          "(part :instrument kempli :name a K _ - -)"
+          "(part :instrument kempli :name b K - - -)"
+          "(score s" "  (group \"K\" a b))"))))
+
+(test-group "iteration 7: show-duration: notes-collide on compact rows"
+  (for-each
+   (match-lambda
+     ((name . more)
+      (test-assert name (piece? (apply read-scores+ more)))))
+   (list
+    (list "a held note drawn one column"
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s" "  (group \"R\" :rows compact (a :show-duration no) b))")
+    (list "the score's no, the score's compact"
+          "(part :instrument reyong :name a 1 _ _ -)"
+          "(part :instrument reyong :name b - 1 _ -)"
+          "(score s :rows compact :show-duration no" "  (group \"R\" a b))")
+    (list "a unison drawn one column"
+          "(part :instrument reyong :name a 1 2 - -)"
+          "(part :instrument reyong :name b 1 3 - -)"
+          "(score s" "  (group \"R\" :rows compact :show-duration no a b))")))
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (apply collide-error more))))
+   (list
+    (list "held at its duration, the later one drawn one column"
+          '(notes-collide 17 b 1)
+          "(part :instrument reyong :name a 1 _ - -)"
+          "(part :instrument reyong :name b - 1 - -)"
+          "(score s" "  (group \"R\" :rows compact a (b :show-duration no)))")
+    (list "strokes drawn at their durations collide"
+          '(notes-collide 17 b 1)
+          "(part :instrument kempli :name a K _ - -)"
+          "(part :instrument kempli :name b - K - -)"
+          "(score s" "  (group \"K\" :rows compact :show-duration yes a b))")
+    (list "a stroke at its duration from the score"
+          '(notes-collide 17 b 1)
+          "(part :instrument kempli :name a K _ - -)"
+          "(part :instrument kempli :name b - K - -)"
+          "(score s :show-duration yes" "  (group \"K\" :rows compact a b))")
+    (list "one column each, together, written lengths differ: not a unison"
+          '(notes-collide 17 b 0)
+          "(part :instrument reyong :name a 1 _ 2 -)"
+          "(part :instrument reyong :name b 1 3 - -)"
+          "(score s" "  (group \"R\" :rows compact :show-duration no a b))"))))
 
 (define runner (test-runner-current))
 (test-end "reader")

@@ -563,7 +563,11 @@ Saving the piece (ADR 0058):
   is 05's.
 - **Version 2.** The piece's JSON gains `name` (null for a single
   unnamed piece) after `version`; each group member gains
-  `show_duration` after `label`. The s-expression likewise.
+  `show_duration` after `label`. The s-expression likewise. Decided
+  for `feat/show-duration` (2026-11-30): that milestone sets `version`
+  to 2 and adds `show_duration`; `name` is added in
+  `feat/several-pieces`, with piece names, under the same version.
+  Nothing is released between the two.
 - **Golden files** end in `-piece.json`, not `.piece.json`:
   `tests/golden/NAME-piece.json` for a file with one piece, and
   `tests/golden/NAME_PIECE-piece.json` for each piece of a file with

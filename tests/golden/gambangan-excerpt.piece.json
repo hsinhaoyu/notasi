@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Gambangan (excerpt): reyong kotekan",
   "length": 8,
   "pickup": 0,
@@ -558,11 +558,13 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             },
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -619,11 +621,13 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "Sangsih"
+              "label": "Sangsih",
+              "show_duration": true
             },
             {
               "part": "polos",
-              "label": "Polos"
+              "label": "Polos",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -680,11 +684,13 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             },
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "none",

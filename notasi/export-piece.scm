@@ -16,7 +16,7 @@
   #:use-module (srfi srfi-1)
   #:export (piece->json piece->sexp save-piece))
 
-(define format-version 1)
+(define format-version 2)
 
 ;;; ------------------------------------------------------------------
 ;;; The description: (record TAG (FIELD . VALUE) ...)
@@ -134,11 +134,12 @@
           (cons 'labels (group-labels group))
           (cons 'rows (group-rows group))
           (cons 'members
-                (items-of (match-lambda
-                            ((part . label)
-                             (record 'member
-                                     (cons 'part (part-name part))
-                                     (cons 'label label))))
+                (items-of (lambda (m)
+                            (record 'member
+                                    (cons 'part (part-name (member-part m)))
+                                    (cons 'label (member-label m))
+                                    (cons 'show_duration
+                                          (bool (member-show-duration? m)))))
                           (group-members group)))
           (cons 'note_label (group-note-label group))
           (cons 'note_label_octave (bool (group-note-label-octave? group)))
@@ -296,7 +297,7 @@ as (notasi json-writer) writes it: alists, vectors and `null'."
     (other other)))
 
 (define (piece->sexp piece)
-  "PIECE as a saved piece in tagged lists: (piece (version 1) (title
+  "PIECE as a saved piece in tagged lists: (piece (version 2) (title
 \"...\") ... (parts (part (name polos) ...) ...) ...), times exact,
 readable with `read' (02, \"Saving the piece\")."
   (->sexp (describe-piece piece)))
