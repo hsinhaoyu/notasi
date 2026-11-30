@@ -504,7 +504,8 @@ All errors at a use carry the part, the time and the chain of uses.
 - [scores] A `score` form with no name or a name that is not a symbol,
   or a body item that is not a `group`: `bad-form`. A `group` whose
   label is not a string, with no parts, or a member that is not a part
-  name or `(PART :label STRING)`: `bad-form`, at the group's line.
+  name or `(PART :label STRING)` (since `feat/show-duration`, also
+  `:show-duration`; see "Iteration 7"): `bad-form`, at the group's line.
 - [scores] Duplicate score names: `duplicate-definition`.
 - [score-options] A score name containing `_` (ADR 0040): `bad-form`,
   at the score's line.

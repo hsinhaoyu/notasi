@@ -57,8 +57,9 @@ This is what you get:
   labels from the music. A score can choose which lines it draws (see
   `:background` in [Scores](scores.md)).
 - **Gongs and drums** are light grey squares, one column wide wherever
-  they fall: a stroke marks a moment. Their row labels say which
-  stroke each row is.
+  they fall: a stroke marks a moment (`:show-duration yes` draws them
+  as long as they last; see [Scores](scores.md#held-notes-or-strokes)).
+  Their row labels say which stroke each row is.
 - The **kempli** block is added by notasi, one stroke on every pulse
   (see [Gong cycles](gong-cycles.md)).
 
