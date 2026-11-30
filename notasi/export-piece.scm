@@ -223,6 +223,7 @@
 (define (describe-piece piece)
   (record 'piece
           (cons 'version format-version)
+          (cons 'name (maybe (piece-name piece)))   ; ADR 0071
           (cons 'title (piece-title piece))
           (cons 'length (time (piece-length piece)))
           (cons 'pickup (time (piece-pickup piece)))
@@ -297,7 +298,7 @@ as (notasi json-writer) writes it: alists, vectors and `null'."
     (other other)))
 
 (define (piece->sexp piece)
-  "PIECE as a saved piece in tagged lists: (piece (version 2) (title
+  "PIECE as a saved piece in tagged lists: (piece (version 2) (name NAME) (title
 \"...\") ... (parts (part (name polos) ...) ...) ...), times exact,
 readable with `read' (02, \"Saving the piece\")."
   (->sexp (describe-piece piece)))

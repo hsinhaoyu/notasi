@@ -818,7 +818,11 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   instruments → colotomies → patterns → sections → pieces, each with its
   parts and then its scores.
 - **Steps 9 to 13 run once per piece**, in file order. Definitions are
-  checked once, before the first piece.
+  checked once, before the first piece. Decided for
+  `feat/several-pieces` (2026-11-30): a piece with no body in a file
+  with several pieces has no written parts (length 0, its generated
+  parts and default score), as a one-piece file with no parts reads; and
+  `part-on-two-instruments` is checked within each piece.
 - **Step 9, tokens** (`(notasi expand)`), **implemented** since
   `feat/repeat-octave`:
   - `(xN TOKEN ...)` is read exactly as `(rep N TOKEN ...)`, N the

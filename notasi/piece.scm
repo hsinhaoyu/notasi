@@ -16,7 +16,7 @@
 make-source-location source-location?
             source-location-file source-location-line
 
-            make-piece piece? piece-info
+            make-piece piece? piece-info piece-name
             piece-title
             piece-length piece-pickup piece-colotomies
             piece-scales piece-instruments piece-patterns piece-parts
@@ -99,7 +99,7 @@ make-source-location source-location?
 ;;; A whole piece after reading, with templates merged.
 (define-record-type <piece>
   (make-piece title length pickup colotomies scales instruments patterns
-              parts scores info)
+              parts scores info name)
   piece?
   (title            piece-title)
   (length           piece-length)           ; pulses, an exact rational
@@ -110,7 +110,9 @@ make-source-location source-location?
   (patterns         piece-patterns)
   (parts            piece-parts)
   (scores           piece-scores)       ; at least one (the default score)
-  (info             piece-info))        ; ((KEY . STRING) ...), as written
+  (info             piece-info)         ; ((KEY . STRING) ...), as written
+  (name             piece-name))        ; symbol, or #f for a single
+                                        ; unnamed piece (ADR 0071)
 
 ;;; A scale (pitched? #t, pitches ascending within one octave) or a
 ;;; stroke set (pitched? #f, strokes unordered).
