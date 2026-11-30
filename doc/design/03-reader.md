@@ -846,7 +846,13 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   pulses are copied to the front, an event that starts before the last
   P pulses cut to start there, and every event is moved P pulses later.
   `||` checks are made against the cycles of the written music, before
-  the move. The piece's `pickup` is P.
+  the move. The piece's `pickup` is P. Decided for
+  `feat/pickup-from-end` (2026-11-30): only the notes are copied; a
+  part's pattern spans and free text move P pulses later with the
+  written music, and the pickup has none of its own. A part still can't
+  start with `_` (`hold-without-note`). An error in a part gives its
+  position in the piece, after the move, so it matches the score.
+  `(from-end 1.5)` is `bad-pickup`.
 - **Step 10, lengths**: in each section, every part has the length of
   the section's first part; with a colotomy, whole cycles. With
   `(from-end P)`, every part is whole cycles. The piece's length is its

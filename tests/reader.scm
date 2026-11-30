@@ -9134,6 +9134,278 @@ SHOW-DURATION?); #f if PC is #f or a member isn't a member record."
           "(part :instrument reyong :name b 1 3 - -)"
           "(score s" "  (group \"R\" :rows compact :show-duration no a b))"))))
 
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/pickup-from-end: `:pickup (from-end P)`
+;;; in a piece without sections. Written from 01-notation.md ("The
+;;; pickup taken from the end"), 02-piece.md (the piece's `pickup` and
+;;; `length`) and 03-reader.md ("Iteration 7": "Step 9, the pickup from
+;;; the end" and its bullet decided for feat/pickup-from-end, "Step 10,
+;;; lengths", and the error cases under "The pickup"); not from the
+;;; implementation. The fixtures are colo-lines (parts from line 12):
+;;; gilak (8 pulses), pair (4) and long (4, its P held 2 pulses).
+;;; Choices made where the docs are not explicit:
+;;; - P of a whole cycle is allowed (as for `:pickup P`): the whole last
+;;;   cycle is copied to the front.
+;;; - incomplete-cycle with from-end is at the part's line with `part`
+;;;   set; with several parts of one length, the first part. Its `time`
+;;;   is not fixed.
+;;; - misplaced-cycle-check and hold-without-note with from-end are
+;;;   checked for kind, line and part only: whether `time` is the time
+;;;   in the written music or after the move is not fixed.
+;;; - `(from-end 1.5)` (bad-option or bad-pickup), and the order of
+;;;   bad-pickup and no-colotomy when both apply, are not tested.
+;;; - bad-pickup is at the piece's line even when `(from-end ...)` is a
+;;;   list on a later line of the piece form ("At the `piece`").
+
+(define (piece-triples pc)
+  "Each part of PC as (NAME (START DURATION NOTES) ...), or #f."
+  (and pc
+       (map (lambda (p) (cons (part-name p) (map event-triple (part-events p))))
+            (piece-parts pc))))
+
+(define (from-end-ugal options tokens)
+  "Read colo+ with OPTIONS and (part :instrument ugal TOKENS) on line 12,
+and return ugal's events, or #f."
+  (and=> (read-colo+ options (string-append "(part :instrument ugal " tokens ")"))
+         (lambda (pc) (part-triples pc 'ugal))))
+
+(test-group "iteration 7: pickup from the end"
+  ;; The pickup and the length
+  (let ((pc (read-colo+ ":colotomy gilak :pickup (from-end 1)"
+                        "(part :instrument ugal 1 2 3 4 5 6 7 1)")))
+    (test-assert "reads" (piece? pc))
+    (test-equal "pickup P, length P plus the written length" '(1 9)
+      (and pc (list (piece-pickup pc) (piece-length pc))))
+    (test-equal "the pickup is cycle 0, pulse 8; the last pulse cycle 1, pulse 8"
+      '((0 8) (1 1) (1 8))
+      (and pc (map (lambda (t) (time->position pc t)) '(0 1 8))))
+    (test-equal "the last pulse copied to the front, every event a pulse later"
+      '((0 1 (0))
+        (1 1 (0)) (2 1 (1)) (3 1 (2)) (4 1 (3)) (5 1 (4)) (6 1 (5))
+        (7 1 (6)) (8 1 (0)))
+      (and pc (part-triples pc 'ugal))))
+  (for-each
+   (match-lambda
+     ((name options length . parts)
+      (test-equal name length
+        (and=> (apply read-colo+ options parts) piece-length))))
+   (list (list "two cycles, pickup 3" ":colotomy gilak :pickup (from-end 3)" 19
+               "(part :instrument ugal 1:16)")
+         (list "a cycle of 4, pickup 1" ":colotomy pair :pickup (from-end 1)" 9
+               "(part :instrument ugal 1:8)")
+         (list ":pickup before :colotomy" ":pickup (from-end 2) :colotomy gilak" 10
+               "(part :instrument ugal 1:8)")))
+
+  ;; Copying and cutting
+  (for-each
+   (match-lambda
+     ((name options tokens expected)
+      (test-equal name expected (from-end-ugal options tokens))))
+   (list
+    (list "a note sounding into the pickup is cut at the pickup's start"
+          ":colotomy gilak :pickup (from-end 1)" "1:6 2:2"
+          '((0 1 (1)) (1 6 (0)) (7 2 (1))))
+    (list "a note held with _ is cut the same way"
+          ":colotomy gilak :pickup (from-end 1)" "1:6 2:1 _"
+          '((0 1 (1)) (1 6 (0)) (7 2 (1))))
+    (list "several notes copied, the first cut"
+          ":colotomy gilak :pickup (from-end 3)" "1:6 2:2"
+          '((0 1 (0)) (1 2 (1)) (3 6 (0)) (9 2 (1))))
+    (list "a note longer than the pickup, cut to it"
+          ":colotomy gilak :pickup (from-end 2)" "1:8 2:8"
+          '((0 2 (1)) (2 8 (0)) (10 8 (1))))
+    (list "fractions of a pulse"
+          ":colotomy gilak :pickup (from-end 1)" "1:15/2 2:1/2"
+          '((0 1/2 (0)) (1/2 1/2 (1)) (1 15/2 (0)) (17/2 1/2 (1))))
+    (list "chords keep their notes"
+          ":colotomy gilak :pickup (from-end 1)" "1:1 _ _ _ _ _ _ (1 3)"
+          '((0 1 (0 2)) (1 7 (0)) (8 1 (0 2))))
+    (list "silent in the last P pulses: a silent pickup"
+          ":colotomy gilak :pickup (from-end 2)" "1:6 -:2"
+          '((2 6 (0))))
+    (list "a note damped before the last pulse is not copied"
+          ":colotomy gilak :pickup (from-end 1)" "1:7 -:1"
+          '((1 7 (0))))
+    (list "P = 0: nothing copied, nothing moved"
+          ":colotomy gilak :pickup (from-end 0)" "1:6 2:2"
+          '((0 6 (0)) (6 2 (1))))
+    (list "P of a whole cycle: the last cycle copied"
+          ":colotomy gilak :pickup (from-end 8)" "1:4 2:4 3:8"
+          '((0 8 (2)) (8 4 (0)) (12 4 (1)) (16 8 (2))))
+    (list "P of a whole cycle of 4"
+          ":colotomy pair :pickup (from-end 4)" "1:2 2:2"
+          '((0 2 (0)) (2 2 (1)) (4 2 (0)) (6 2 (1))))))
+  (for-each
+   (match-lambda
+     ((name options expected)
+      (test-equal name expected
+        (and=> (read-colo+ options "(part :instrument ugal 1:6 2:2)")
+               (lambda (pc) (list (piece-pickup pc) (piece-length pc)))))))
+   (list (list "P = 0: pickup 0, the written length" ":colotomy gilak :pickup (from-end 0)" '(0 8))
+         (list "P of a whole cycle: pickup 8, length 16" ":colotomy gilak :pickup (from-end 8)" '(8 16))))
+  (let ((pc (read-colo+ ":colotomy gilak :pickup (from-end 2)"
+                        "(part :instrument ugal :name a 1:8)"          ; 12
+                        "(part :instrument ugal :name b 1:6 2:2)"      ; 13
+                        "(part :instrument ugal :name c 1:6 -:2)")))   ; 14
+    (test-equal "each part's pickup is the end of its own music"
+      '((a (0 2 (0)) (2 8 (0)))
+        (b (0 2 (1)) (2 6 (0)) (8 2 (1)))
+        (c (2 6 (0))))
+      (and pc (map (lambda (name) (cons name (part-triples pc name))) '(a b c)))))
+
+  ;; `||` against the written music's cycles
+  (test-equal "|| after each written cycle is valid"
+    '((0 1 (1)) (1 8 (0)) (9 7 (0)) (16 1 (1)))
+    (from-end-ugal ":colotomy gilak :pickup (from-end 1)" "1:8 || 1:7 2:1 ||"))
+  (test-assert "|| at the start of the written music is valid"
+    (piece? (read-colo+ ":colotomy gilak :pickup (from-end 1)"
+                        "(part :instrument ugal || 1:8 ||)")))
+  (test-equal "the same tokens under a plain :pickup 1 are misplaced"
+    '(misplaced-cycle-check 12)
+    (string-error (colo+ ":colotomy gilak :pickup 1"
+                         "(part :instrument ugal 1:8 || 1:7 2:1 ||)")))
+  (test-equal "|| not at the end of a written cycle: misplaced-cycle-check at the part"
+    '(misplaced-cycle-check 12 p)
+    (error-kind+line+part
+     (colo+ ":colotomy gilak :pickup (from-end 1)"
+            "(part :instrument ugal :name p 1:3 || 2:5)")))
+  (test-equal "|| a pickup's length into the written music is misplaced"
+    '(misplaced-cycle-check 12 p)
+    (error-kind+line+part
+     (colo+ ":colotomy gilak :pickup (from-end 1)"
+            "(part :instrument ugal :name p 1:1 || 2:7)")))
+
+  ;; Pattern spans and free text: moved, not copied
+  (let ((pc (read-colo+ ":colotomy gilak :pickup (from-end 1)"
+                        "(pattern two :instrument ugal 1:1 2:1)"                   ; 12
+                        "(part :instrument ugal (text \"a\") 1:6 (text \"z\" 2) @two)")))  ; 13
+    (test-assert "reads" (piece? pc))
+    (test-equal "the notes are copied from the pattern's last pulse"
+      '((0 1 (1)) (1 6 (0)) (7 1 (0)) (8 1 (1)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "the span is moved P later, with none in the pickup"
+      '((two "two" "two" 7 9 0))
+      (and pc (part-span-rows pc 'ugal)))
+    (test-equal "free texts are moved P later, with none in the pickup"
+      '((1 #f "a") (7 2 "z"))
+      (part-texts-of pc 'ugal)))
+  (let ((pc (read-colo+ ":colotomy gilak :pickup (from-end 1)"
+                        "(part :instrument ugal 1:7 (text \"end\") 2:1)")))
+    (test-equal "a text in the last P pulses: only at the end"
+      '((8 #f "end"))
+      (part-texts-of pc 'ugal)))
+
+  ;; The same piece as with a written pickup
+  (for-each
+   (match-lambda
+     ((name from-end-options from-end-part written-options written-part)
+      (let ((fe (read-colo+ from-end-options from-end-part))
+            (wr (read-colo+ written-options written-part)))
+        (test-assert (string-append name ": the written pickup reads") (piece? wr))
+        (test-assert (string-append name ": from-end reads") (piece? fe))
+        (test-equal (string-append name ": pickup and length")
+          (and wr (list (piece-pickup wr) (piece-length wr)))
+          (and fe (list (piece-pickup fe) (piece-length fe))))
+        (test-equal (string-append name ": every part's events")
+          (piece-triples wr) (piece-triples fe)))))
+   (list
+    (list "gilak, pickup 1"
+          ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal 1:6 2:2)"
+          ":colotomy gilak :pickup 1" "(part :instrument ugal 2:1 1:6 2:2)")
+    (list "gilak, pickup 3, two cycles"
+          ":colotomy gilak :pickup (from-end 3)" "(part :instrument ugal 1:8 3:5 4:3)"
+          ":colotomy gilak :pickup 3" "(part :instrument ugal 4:3 1:8 3:5 4:3)")
+    (list "pair, two colotomy parts"
+          ":colotomy pair :pickup (from-end 1)" "(part :instrument ugal 1 2 3 4)"
+          ":colotomy pair :pickup 1" "(part :instrument ugal 4 1 2 3 4)")
+    (list "long: a generated stroke cut at 0"
+          ":colotomy long :pickup (from-end 1)" "(part :instrument ugal 1:8)"
+          ":colotomy long :pickup 1" "(part :instrument ugal 1:1 1:8)")
+    (list "a pickup of a whole cycle"
+          ":colotomy gilak :pickup (from-end 8)" "(part :instrument ugal 1:8)"
+          ":colotomy gilak :pickup 8" "(part :instrument ugal 1:8 1:8)")))
+  (let ((fe (try-read-string "(piece \"J\" :colotomy bapang-16 :pickup (from-end 1))"
+                             "(use gong-kebyar)"
+                             "(part :instrument jublag (x2 1:4 2:4 3:4 4:4))"))
+        (wr (try-read-string "(piece \"J\" :colotomy bapang-16 :pickup 1)"
+                             "(use gong-kebyar)"
+                             "(part :instrument jublag 4:1 (x2 1:4 2:4 3:4 4:4))")))
+    (test-assert "gong-kebyar: the written pickup reads" (piece? wr))
+    (test-equal "gong-kebyar's bapang-16: the same parts, gong and kempli included"
+      (piece-triples wr) (piece-triples fe))
+    (test-equal "gong-kebyar: pickup and length" '(1 33)
+      (and fe (list (piece-pickup fe) (piece-length fe)))))
+
+  ;; A plain :pickup P works as before
+  (test-equal "a plain :pickup: parts write their own pickups"
+    '((0 1 (1)) (1 6 (0)) (7 2 (1)))
+    (from-end-ugal ":colotomy gilak :pickup 1" "2:1 1:6 2:2"))
+
+  ;; Errors
+  (for-each
+   (match-lambda
+     ((name options)
+      (test-equal name '(bad-pickup 1)
+        (string-error (colo+ options "(part :instrument ugal 1:8)")))))
+   (list (list "negative" ":colotomy gilak :pickup (from-end -1)")
+         (list "a fraction of a pulse" ":colotomy gilak :pickup (from-end 1/2)")
+         (list "a whole number and a fraction" ":colotomy gilak :pickup (from-end 3/2)")
+         (list "more than a cycle" ":colotomy gilak :pickup (from-end 9)")
+         (list "more than a cycle of 4" ":colotomy pair :pickup (from-end 5)")
+         (list "a symbol" ":colotomy gilak :pickup (from-end x)")
+         (list "a string" ":colotomy gilak :pickup (from-end \"1\")")
+         (list "(from-end) with no P" ":colotomy gilak :pickup (from-end)")
+         (list "(from-end 1 2)" ":colotomy gilak :pickup (from-end 1 2)")
+         (list "another head: (from-start 1)" ":colotomy gilak :pickup (from-start 1)")
+         (list "a list of a number" ":colotomy gilak :pickup (1)")
+         (list "the key order does not matter" ":pickup (from-end 9) :colotomy gilak")))
+  (test-equal "bad-pickup at the piece, the list on a later line"
+    '(bad-pickup 1)
+    (string-error (apply lines "(piece \"C\" :colotomy gilak"
+                         "  :pickup (from-end 9))"
+                         (append colo-lines (list "(part :instrument ugal 1:8)")))))
+  (for-each
+   (match-lambda
+     ((name text)
+      (test-equal name '(no-colotomy 1) (string-error text))))
+   (list (list "alone" "(piece \"P\" :pickup (from-end 1))")
+         (list "P = 0" "(piece \"P\" :pickup (from-end 0))")
+         (list "colotomies defined, none named"
+               (colo+ ":pickup (from-end 1)" "(part :instrument ugal 1:8)"))))
+  (for-each
+   (match-lambda
+     ((name expected text)
+      (test-equal name expected (string-error text))))
+   (list (list "undefined-colotomy before bad-pickup" '(undefined-colotomy 1)
+               (colo+ ":colotomy nowhere :pickup (from-end 99)" "(part :instrument ugal 1:8)"))
+         (list "bad-pickup before a part" '(bad-pickup 1)
+               (colo+ ":colotomy gilak :pickup (from-end 9)" "(part :instrument nowhere 1)"))
+         (list "no-colotomy before a part" '(no-colotomy 1)
+               (colo+ ":pickup (from-end 1)" "(part :instrument ugal 99)"))))
+  (for-each
+   (match-lambda
+     ((name expected options . parts)
+      (test-equal name expected
+        (error-kind+line+part (apply colo+ options parts)))))
+   (list (list "the written pickup's length: not whole cycles" '(incomplete-cycle 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:9)")
+         (list "a pulse short of a cycle" '(incomplete-cycle 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:7)")
+         (list "two cycles less the pickup" '(incomplete-cycle 12 p)
+               ":colotomy gilak :pickup (from-end 3)" "(part :instrument ugal :name p 1:13)")
+         (list "a cycle of 4" '(incomplete-cycle 12 p)
+               ":colotomy pair :pickup (from-end 1)" "(part :instrument ugal :name p 1:5)")
+         (list "parts of one length: the first" '(incomplete-cycle 12 a)
+               ":colotomy gilak :pickup (from-end 1)"
+               "(part :instrument ugal :name a 1:9)" "(part :instrument ugal :name b 1:9)")
+         (list "unequal-length still comes first" '(unequal-length 13 b)
+               ":colotomy gilak :pickup (from-end 1)"
+               "(part :instrument ugal :name a 1:8)" "(part :instrument ugal :name b 1:9)")
+         (list "a part can't start with _" '(hold-without-note 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p _ 1:7)")
+         (list "_ after - is still an error" '(hold-without-note 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:6 - _)"))))
+
 (define runner (test-runner-current))
 (test-end "reader")
 
