@@ -41,12 +41,15 @@ built; see "Iteration 5". Since iteration 7's `feat/repeat-octave`:
 `(xN ...)` and `(octave N ...)` in step 9, with the shift applied as
 each note is struck, so a range error has the note's time and the full
 chain of uses; the reserved names; and the error cases under "`xN`" and
-"Octaves".
+"Octaves". Since `feat/pickup-from-end`: `:pickup (from-end P)` in a
+piece without sections (step 9's pickup from the end, step 10's
+from-end lengths), with `bad-pickup`, `no-colotomy` and
+`incomplete-cycle` for it.
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
 several pieces in a file and `read-pieces-file` (ADR 0071), sections and
-the piece's body (ADR 0073) and
-`:pickup (from-end P)`, with the error
+the piece's body (ADR 0073), with the pickup taken from the last
+section and `pickup-needs-from-end`, with the error
 cases tagged **[iteration 7]**.
 
 ## Responsibility
@@ -841,12 +844,19 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   and `|` and `||` are checked against the piece's time. An error's line
   is the line of the `part` form whose tokens hold it, in the first use
   of its section.
-- **Step 9, the pickup from the end**: with `(from-end P)`, each part is
+- **Step 9, the pickup from the end** (**implemented** since
+  `feat/pickup-from-end`, without sections): with `(from-end P)`, each part is
   expanded as written, with no pickup; then its events in the last P
   pulses are copied to the front, an event that starts before the last
   P pulses cut to start there, and every event is moved P pulses later.
   `||` checks are made against the cycles of the written music, before
-  the move. The piece's `pickup` is P.
+  the move. The piece's `pickup` is P. Decided for
+  `feat/pickup-from-end` (2026-11-30): only the notes are copied; a
+  part's pattern spans and free text move P pulses later with the
+  written music, and the pickup has none of its own. A part still can't
+  start with `_` (`hold-without-note`). An error in a part gives its
+  position in the piece, after the move, so it matches the score.
+  `(from-end 1.5)` is `bad-pickup`.
 - **Step 10, lengths**: in each section, every part has the length of
   the section's first part; with a colotomy, whole cycles. With
   `(from-end P)`, every part is whole cycles. The piece's length is its
@@ -925,13 +935,14 @@ Sections:
 
 The pickup:
 
-- `:pickup (from-end P)` with P not a whole number of pulses from 0 to
-  one cycle, or any other list: `bad-pickup`; without a colotomy:
-  `no-colotomy`. At the `piece`.
+- **Implemented** since `feat/pickup-from-end`: `:pickup (from-end P)`
+  with P not a whole number of pulses from 0 to one cycle, or any other
+  list: `bad-pickup`; without a colotomy: `no-colotomy`. At the
+  `piece`.
 - A plain `:pickup P` in a piece with a body: `pickup-needs-from-end`,
   at the `piece`, the message showing `(from-end P)`.
-- With `(from-end P)`, a part that is not whole cycles:
-  `incomplete-cycle`, at the part.
+- **Implemented** since `feat/pickup-from-end`: with `(from-end P)`, a
+  part that is not whole cycles: `incomplete-cycle`, at the part.
 
 `xN` (**implemented** since `feat/repeat-octave`):
 

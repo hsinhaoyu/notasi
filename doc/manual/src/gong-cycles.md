@@ -74,6 +74,30 @@ then plays one cycle.
 A piece is its pickup plus whole cycles: here 1 + 8 = 9 pulses. Every
 part you write must last that long.
 
+## A pickup from the end
+
+Most pieces go round and round, so the pickup is the end of the music,
+played once more before it starts. `:pickup (from-end 1)` says so: you
+write whole cycles, with no pickup, and notasi puts the last pulse in
+front.
+
+```scheme
+{{#include ../../../examples/manual/pickup-from-end.nts}}
+```
+
+![The last pulse played again as the pickup](figures/pickup-from-end.png)
+
+- Each part's pickup is the end of its own music: here the ugal's
+  `a1`, on the gong. A part that is silent at the end is silent in the
+  pickup.
+- A note that starts before the pickup and is still sounding is cut at
+  the pickup's start.
+- `||` is checked against the cycles you wrote. When notasi points to a
+  mistake, the cycle and pulse are those of the score, the pickup
+  being cycle 0.
+- Every part you write must be whole cycles: here 16 pulses. The piece
+  is 1 + 16 = 17 pulses.
+
 ## Checking the cycle with `||`
 
 `||` marks the end of a cycle, as `|` marks a pulse. It takes no time,
@@ -99,7 +123,7 @@ gong-first`; see [Scores](scores.md)).
   times: a two-pulse kempur part plays four times in an eight-pulse
   cycle.
 - `:pickup` is a whole number of pulses, at most one cycle, and needs a
-  `:colotomy`.
+  `:colotomy`. So does P in `:pickup (from-end P)`.
 - A part you write can't be called `kempli`, or have the name of a part
   of the colotomy: notasi makes those.
 - Inside a `colotomy`, every part is a `part` form.

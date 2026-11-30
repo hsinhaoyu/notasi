@@ -1,7 +1,8 @@
 # 01 — Notation language
 
 Status: implemented (iterations 2, 3 and 5; iteration 7 in part:
-`(xN ...)`, `(octave N ...)` and `:show-duration`).
+`(xN ...)`, `(octave N ...)`, `:show-duration` and `:pickup (from-end
+P)` without sections).
 The music below is read since milestone 1 (`feat/music`): options,
 `part`, pitches, strokes and instruments, durations, `rep`, colotomies
 and patterns; scores, groups and every printing option since
@@ -27,12 +28,13 @@ and `(text ...)`, in place of `:pattern-names` and `:pattern-level`
 no migration: they are unknown keys or values, errors like any other.
 `(xN ...)` and `(octave N ...)` (ADR 0072), with their reserved names,
 since iteration 7's `feat/repeat-octave`. `:show-duration` on a score,
-group or member (ADR 0074) since `feat/show-duration`.
+group or member (ADR 0074) since `feat/show-duration`. `:pickup
+(from-end P)` in a piece without sections since `feat/pickup-from-end`.
 
 **Planned** for iteration 7, agreed and not built: several pieces in a
 file, with piece names and `:piece` on scores (ADR 0071); `section` and
-the piece's body (ADR 0073); and
-`:pickup (from-end P)`. Every file
+the piece's body (ADR 0073), with the pickup taken from the last
+section. Every file
 written so far reads as before and gives the same figures.
 
 Everything in this document is **Implemented** unless it says otherwise.
@@ -188,7 +190,9 @@ sections in order:
 - A piece with a body takes its parts from its sections (see `section`).
   A piece with no body takes the parts written at the top level.
 
-The pickup taken from the end, `:pickup (from-end P)`:
+The pickup taken from the end, `:pickup (from-end P)`, **implemented**
+since `feat/pickup-from-end` for a piece without sections (the bullet
+about sections is **Planned**, with `section`):
 
 | Option | Default | Meaning |
 |---|---|---|

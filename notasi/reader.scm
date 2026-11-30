@@ -17,6 +17,7 @@
   #:use-module (ice-9 match)
   #:use-module (ice-9 regex)
   #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-11)
   #:export (read-piece-file
             read-piece-port
             read-piece-string
@@ -287,7 +288,9 @@ BAD, when given, is called instead of `bad-option' for a wrong value."
 
 (define piece-options
   `((colotomy ,(lambda (v) (and (symbol? v) (not (key? v)))) . "a colotomy's name")
-    (pickup ,(lambda (v) (and (number? v) (exact? v))) . "a whole number of pulses")
+    ;; A list is checked as (from-end P) by `piece-meter' (`bad-pickup').
+    (pickup ,(lambda (v) (or (and (number? v) (exact? v)) (list? v)))
+            . "a whole number of pulses, or (from-end P)")
     ,@(map (lambda (key) `(,key ,string? . "a string")) piece-info-keys)))
 
 (define (information options)
@@ -931,20 +934,62 @@ scale record."
 ;;; ------------------------------------------------------------------
 ;;; Item 10: parts
 
-(define (call-with-expansion thunk line name)
+(define* (call-with-expansion thunk line name #:key (offset 0))
   "Call THUNK, which expands the music of part NAME at LINE, turning an
-&expansion-error into a &notasi-syntax-error."
+&expansion-error into a &notasi-syntax-error.  OFFSET is added to the
+error's time: the pulses the music is moved by in the piece."
   (guard (e ((expansion-error? e)
-             (raise-syntax-error
-              (expansion-error-kind e)
-              (or (expansion-error-line e) line) name
-              (expansion-error-time e) (expansion-error-uses e)
-              (string-append "part `~a'~@[, ~a~]: ~a")
-              (list name
-                    (and (expansion-error-time e)
-                         (time->text (expansion-error-time e)))
-                    (exception-message e)))))
+             (let ((time (and=> (expansion-error-time e)
+                                (lambda (t) (+ t offset)))))
+               (raise-syntax-error
+                (expansion-error-kind e)
+                (or (expansion-error-line e) line) name
+                time (expansion-error-uses e)
+                (string-append "part `~a'~@[, ~a~]: ~a")
+                (list name (and time (time->text time))
+                      (exception-message e))))))
     (thunk)))
+
+;;; The pickup taken from the end, P, while a piece's parts are read, or
+;;; #f (03, step 9).
+(define current-from-end (make-parameter #f))
+
+(define (take-pickup-from-end p length events spans texts)
+  "A part written as LENGTH pulses of whole cycles, with its pickup of P
+pulses taken from its end (03, step 9): its EVENTS in the last P pulses
+copied to the front, one still sounding there cut to start at the
+pickup's start, and every event, pattern span and free text moved P
+pulses later.  Spans and texts aren't copied.  Return (values EVENTS
+SPANS TEXTS)."
+  (let* ((from (- length p))
+         (copies (filter-map
+                  (lambda (e)
+                    (let ((start (event-start e))
+                          (end (+ (event-start e) (event-duration e))))
+                      (and (> end from)
+                           (let ((cut (max start from)))
+                             (make-event (- cut from) (- end cut)
+                                         (event-notes e))))))
+                  events))
+         (later (lambda (t) (+ t p))))
+    (values
+     (append copies
+             (map (lambda (e)
+                    (make-event (later (event-start e)) (event-duration e)
+                                (event-notes e)))
+                  events))
+     (map (lambda (s)
+            (make-pattern-span (pattern-span-pattern s) (pattern-span-short s)
+                               (pattern-span-long s)
+                               (pattern-span-annotation s)
+                               (later (pattern-span-start s))
+                               (later (pattern-span-end s))
+                               (pattern-span-depth s)))
+          spans)
+     (map (lambda (t)
+            (make-free-text (later (free-text-start t)) (free-text-length t)
+                            (free-text-text t)))
+          texts))))
 
 (define current-patterns (make-parameter '()))
 
@@ -972,14 +1017,22 @@ before it, after its instrument and before its tokens.  Return
                   (#f (expand-part tokens instrument
                                    #:patterns (current-patterns)))
                   ((cycle . pickup)
+                   ;; With (from-end P), `||' is checked against the
+                   ;; written cycles, before the pickup is taken.
                    (expand-part tokens instrument
-                                #:cycle cycle #:pickup pickup
+                                #:cycle cycle
+                                #:pickup (if (current-from-end) 0 pickup)
                                 #:patterns (current-patterns)))))
-              line name))
+              line name #:offset (or (current-from-end) 0)))
          (lambda (events written spans texts)
-           (cons (make-part name instrument events 'written spans texts
-                            (location line))
-                 written)))))))
+           (let-values (((events spans texts)
+                         (match (current-from-end)
+                           (#f (values events spans texts))
+                           (p (take-pickup-from-end p written events
+                                                    spans texts)))))
+             (cons (make-part name instrument events 'written spans texts
+                              (location line))
+                   written))))))))
 
 ;;; ------------------------------------------------------------------
 ;;; Item 11: patterns, checked where they are defined
@@ -1082,8 +1135,9 @@ cycle.  INSTRUMENTS is an alist from name to instrument record."
       (location line)))))
 
 (define (piece-meter title+options colotomies line)
-  "Item 12: the piece's colotomy and pickup, as (COLOTOMY . PICKUP),
-COLOTOMY #f without one."
+  "Item 12: the piece's colotomy and pickup, as (COLOTOMY PICKUP
+FROM-END?), COLOTOMY #f without one, FROM-END? true when the pickup is
+taken from the end of the music, `(from-end P)' (03, step 9)."
   (let* ((options (cdr title+options))
          (name (assq-ref options 'colotomy))
          (pickup (assq-ref options 'pickup))
@@ -1094,13 +1148,19 @@ COLOTOMY #f without one."
     (when (and pickup (not colotomy))
       (syntax-error 'no-colotomy line
                     ":pickup counts pulses before a gong cycle, but the piece has no :colotomy"))
-    (when (and pickup
-               (not (and (exact-integer? pickup)
-                         (<= 0 pickup (colotomy-length colotomy)))))
-      (syntax-error 'bad-pickup line
-                    ":pickup must be a whole number of pulses from 0 to ~a (one cycle), not ~a"
-                    (colotomy-length colotomy) pickup))
-    (cons colotomy (or pickup 0))))
+    (define (in-cycle? p)
+      (and (exact-integer? p) (<= 0 p (colotomy-length colotomy))))
+    (match pickup
+      (#f (list colotomy 0 #f))
+      (('from-end (? in-cycle? p)) (list colotomy p #t))
+      ((? list?)
+       (syntax-error 'bad-pickup line
+                     ":pickup (from-end P) needs P, a whole number of pulses from 0 to ~a (one cycle), not ~s"
+                     (colotomy-length colotomy) pickup))
+      ((? in-cycle?) (list colotomy pickup #f))
+      (_ (syntax-error 'bad-pickup line
+                       ":pickup must be a whole number of pulses from 0 to ~a (one cycle), not ~a"
+                       (colotomy-length colotomy) pickup)))))
 
 ;;; ------------------------------------------------------------------
 ;;; Item 11: parts have equal length
@@ -1936,12 +1996,14 @@ so a file with several problems always reports the same one."
            (meter (piece-meter piece (named colotomies colotomy-name)
                                (cdr piece-form)))
            (colotomy (car meter))
-           (pickup (cdr meter))
+           (pickup (cadr meter))
+           (from-end? (caddr meter))
            (part-forms (forms-with-heads forms '(part)))
            (parts+lengths
             (parameterize ((current-meter
                             (and colotomy
                                  (cons (colotomy-length colotomy) pickup)))
+                           (current-from-end (and from-end? pickup))
                            (current-patterns
                             (map (lambda (entry)
                                    (cons (pattern-name (car entry)) entry))
@@ -1954,9 +2016,13 @@ so a file with several problems always reports the same one."
                           (build-part form (named instruments instrument-name)
                                       (lambda () (check-part-names form done)))))
                      (loop rest (cons form done) (cons part+length built))))))))
-           (length (check-equal-lengths parts+lengths))
+           ;; With (from-end P), the parts are written as whole cycles
+           ;; and the piece is P pulses longer.
+           (written-length (check-equal-lengths parts+lengths))
            (written (map car parts+lengths))
-           (_ (check-whole-cycles written length colotomy pickup))
+           (_ (check-whole-cycles written written-length colotomy
+                                  (if from-end? 0 pickup)))
+           (length (if from-end? (+ written-length pickup) written-length))
            (generated (generated-parts (named instruments instrument-name)
                                        colotomy pickup length))
            (_ (check-generated-names written generated))

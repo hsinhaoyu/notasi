@@ -1,0 +1,7 @@
+(piece "Gilak, round and round" :colotomy gilak :pickup (from-end 1))
+
+(use gong-kebyar)
+
+;; Two whole cycles, with no pickup written: the last pulse, a1 on the
+;; gong, is played again in front of the first cycle.
+(part :instrument ugal  o2 i2 e2 o2 | a1 o2 i2 a1 || o2 i2 e2 o2 | a1 o2 i2 a1 ||)
