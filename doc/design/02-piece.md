@@ -412,7 +412,8 @@ annotation-row
 ## Saving the piece
 
 **Implemented** (ADR 0058) since `feat/save-piece`, in `(notasi
-export-piece)`, with golden files `tests/golden/NAME.piece.json`. `notasi
+export-piece)`, with golden files `tests/golden/NAME-piece.json`
+(`NAME.piece.json` before `feat/several-pieces`). `notasi
 render PIECE.nts --save-piece FILE`
 (05) writes the piece record, after reading, to FILE: JSON for
 `.json`, an s-expression for `.scm`, JSON on standard output for `-`.
@@ -489,12 +490,13 @@ The format, decided for `feat/save-piece`:
     `symbol`, `symbol_size`, `symbol_color`, `border`, `border_width`),
     `scheme`, `palette` (a name, or a list of colours), `colors` (each
     `pitch`, `color`), `background`, `source`.
-  The s-expression is `(piece (version 2) (title "...") ...)`, each
+  The s-expression is `(piece (version 2) (name ...) (title "...") ...)`, each
   list of records a list of tagged records (`(parts (part (name polos)
   ...) ...)`), each record `(TAG (FIELD VALUE) ...)`.
-- **Golden files**: `tests/golden/NAME.piece.json`, one per example in
-  `examples/gallery/` and `examples/demos/`, written by `make golden`
-  with the figures and compared by `make check`.
+- **Golden files**: `tests/golden/NAME-piece.json`, one per example in
+  `examples/gallery/` and `examples/demos/` (`NAME_PIECE-piece.json`
+  for each piece of a file with several; see "Iteration 7"), written by
+  `make golden` with the figures and compared by `make check`.
 
 ## Iteration 7
 

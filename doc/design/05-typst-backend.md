@@ -638,10 +638,14 @@ notasi render PIECE.nts --list [--save-piece FILE]
   the piece, or `-o FILE.pdf`.
 - **`--list`** prints the file's score names, one per line, in the
   order written, to standard output, and draws nothing, so it needs no
-  Typst. A file with no `score` form prints nothing. It reads the
+  Typst. A file with no `score` form prints nothing. With several
+  pieces, the default scores of pieces without a score follow (see
+  "Iteration 7"). It reads the
   piece, so a notation mistake is reported as when drawing (status
   1); otherwise the status is 0.
-- **`--save-piece FILE`** (ADR 0058) saves the piece (02, "Saving the piece"):
+- **`--save-piece FILE`** (ADR 0058) saves the piece (02, "Saving the piece";
+  a file with several pieces saves each to `FILE_PIECE.EXT`, ADR 0075,
+  see "Iteration 7"):
   JSON for `.json`, an s-expression for `.scm`, JSON to standard
   output for `-`. The piece is saved once, after it is read and before
   anything is drawn, so it is saved even when a drawing fails. Saving

@@ -44,9 +44,10 @@ notasi keeps them with the piece but doesn't print them in the score.
 
 ## The rules
 
-- The `piece` line comes first, before anything else except comments
-  and blank lines.
-- A file has exactly one `piece` line.
+- A file has a `piece` line. It usually comes first; it may come after
+  `use` lines and definitions.
+- A file can hold several pieces, each with a name (see [Several pieces
+  in a file](several-pieces.md)); a file with one piece needs no name.
 - Spaces and line breaks don't matter, so you can spread a line over
   several lines when it gets long.
 
