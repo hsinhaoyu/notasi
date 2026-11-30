@@ -1,14 +1,14 @@
 name: Manual
 
 # Builds the user manual (doc/manual/) on every PR, so a broken manual
-# can't be merged, and publishes it to GitHub Pages whenever main
-# changes. See ADR 0014.
+# can't be merged, and publishes it to GitHub Pages whenever dev
+# changes. See ADRs 0014 and 0077.
 
 on:
   pull_request:
     branches: [dev, main]
   push:
-    branches: [main]
+    branches: [dev]
   workflow_dispatch:
 
 env:

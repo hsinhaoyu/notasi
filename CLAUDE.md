@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-GNU Guile 3.0 project for notating and visualizing Balinese gamelan music. `(notasi piece)`, `(notasi reader)`, `(notasi expand)`, `(notasi json-writer)`, `(notasi style)` and `(notasi layout)` are implemented (iteration 7, sections and octaves, is done, tagged v0.7.0-dev; the next iteration is still to be started), `(notasi typst)` writes figure files and draws them with Typst (`render-piece`), `(notasi export-piece)` saves the piece as JSON or an s-expression, and `scripts/notasi render` draws a piece from the command line (and saves it with `--save-piece`); `editors/emacs/notasi-mode.el` is the Emacs package (08): the major mode, the preview, and its chapter in the manual; the rest of the Typst backend and the later milestones are built in the order given under "Build order" in `doc/design/README.md`.
+GNU Guile 3.0 project for notating and visualizing Balinese gamelan music. `(notasi piece)`, `(notasi reader)`, `(notasi expand)`, `(notasi json-writer)`, `(notasi style)` and `(notasi layout)` are implemented (iteration 7, sections and octaves, is done, tagged v0.7.0-dev; iteration 8, the user manual, is building, in small `doc/manual-…` PRs (ADR 0076)), `(notasi typst)` writes figure files and draws them with Typst (`render-piece`), `(notasi export-piece)` saves the piece as JSON or an s-expression, and `scripts/notasi render` draws a piece from the command line (and saves it with `--save-piece`); `editors/emacs/notasi-mode.el` is the Emacs package (08): the major mode, the preview, and its chapter in the manual; the rest of the Typst backend and the later milestones are built in the order given under "Build order" in `doc/design/README.md`.
 
 ## Commands
 
@@ -84,16 +84,20 @@ Versions: one minor version per iteration (iteration N is v0.N.0), with v0.N.x f
 
 Deferred work is in `doc/iterations/backlog.md`.
 
+Iteration 8 (the user manual) is the exception (ADR 0076): no design-doc promotion and no `/start-milestone` milestones, but small `doc/manual-…` PRs, a page or a few at a time; Claude drafts, the user reads the built manual (`mdbook serve`, or CI's), then it is merged.
+
 ## User manual
 
 `doc/manual/` is the user manual, for users rather than developers (ADR 0070), built with mdBook (ADR 0014). Claude writes it, as part of the work rather than at the end:
 
-- Any change a user can see (notation, error messages, commands, output) updates the manual in the same PR. Behaviour that isn't implemented yet is never documented there.
+- The manual has four chapters (ADR 0076): Gallery, Tutorial, Reference, Writing in Emacs. It never links to `doc/design/` or other developer documents.
+- **Reference follows the code.** Any change a user can see (notation, error messages, commands, output) updates its Reference page, and the error-message page for any new mistake, in the same PR. Behaviour that isn't implemented yet is never documented there.
+- **Gallery and Tutorial change only when the user asks.** "Add X to the gallery" is one PR: the `.nts` file, its golden files and images, and the page. Gallery pages link to the piece's file on `dev` (ADR 0077).
 - Read `doc/manual/STYLE.md` before writing a page. It sets the reader, the tone and the outline.
 - Examples are files in `examples/manual/`, shown with `{{#include ../../../examples/manual/NAME.nts}}`. `tests/manual.scm` (under `make check`) checks that each one reads and is used by a page.
 - Mistakes shown on a page are files in `examples/manual/mistakes/`: `NAME.nts` and the exact error message in `NAME.txt`. `tests/manual.scm` checks that each fails with that message, so a changed error message means updating its `.txt`.
 - A page can show a drawn score as `![…](figures/NAME.png)`, or another score of the example as `figures/NAME_SCORE.png`. `make images` draws it into `examples/manual/images/`, where it is committed (the CI-drawn copy; see "Commands"), and `make manual` copies it into `figures/`, which is generated. `tests/manual.scm` checks each figure has its example, and `tests/examples.scm` that each has its image.
-- `make manual` builds it (needs only `mdbook`); CI builds it on every PR and deploys it to GitHub Pages when `main` changes.
+- `make manual` builds it (needs only `mdbook`); CI builds it on every PR and deploys it to GitHub Pages when `dev` changes (ADR 0077). `/doc-audit` checks Reference against the code.
 
 ## Git workflow
 
