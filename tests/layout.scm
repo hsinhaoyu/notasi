@@ -288,7 +288,7 @@ NAMES? (the group's note-names?), else null."
 PARTS with their names as row labels, every other setting at its
 default unless given."
   (make-group label short subtitle labels 'notes
-              (map (lambda (p) (cons p (symbol->string (part-name p)))) parts)
+              (map (lambda (p) (make-member p (symbol->string (part-name p)) (scale-pitched? (instrument-scale (part-instrument p))))) parts)
               note-label note-label-octave? 'colour 'none #f 'used #t #f
               'pitch-display-name '() '()
               scheme palette colors background #f))
@@ -1198,7 +1198,7 @@ at its default: font_size null, cells \"2em\"."
     (map (lambda (g)
            (list->vector
             (map (lambda (note)
-                   (note-row-label (part-instrument (car (car (group-members g))))
+                   (note-row-label (part-instrument (member-part (car (group-members g))))
                                note))
                  (group-row-keys g))))
          (filter (lambda (g) (not (equal? (group-label g) "Colotomic")))
@@ -4381,7 +4381,7 @@ null or one string per lane, and `sizes` this slice's keys?"
                         piece
                         (list (apply make-group
                                      (list "U" "U" #f 'first-long 'notes
-                                           (list (cons p "p") (cons q "q"))
+                                           (list (make-member p "p" #t) (make-member q "q" #t))
                                            'none #t 'colour 'none #f
                                            'used #t #f 'pitch-display-name '()
                                            (list (cons q ((piece-proc* 'make-marker)
@@ -4822,7 +4822,7 @@ an annotation row from PART with OPTIONS, or #f."
                         piece
                         (list (apply make-group
                                      (list "U" "U" #f 'first-long 'notes
-                                           (list (cons p "p"))
+                                           (list (make-member p "p" #t))
                                            'none #t 'colour 'none
                                            ((ann-piece-proc 'make-annotation-row)
                                             p 'above 'center 0 'long "Pola")
@@ -4833,6 +4833,263 @@ an annotation row from PART with OPTIONS, or #f."
         (items . ,(vector (it 0 4 "Pair" "center" #f) (it 4 2 "Up" "center" #f)
                           (it 6 2 "Down" "center" #f))))
       (and fig (annotation-of fig 0 0)))))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/show-duration (04, "Iteration 7",
+;;; "Showing durations", "The step", "What a note shows", "Compact
+;;; rows"; 01, "Showing durations"; ADRs 0042, 0074)
+;;;
+;;; Each member's `show-duration?` replaces "is it a stroke?": with #f
+;;; an event is one column wide (`dur` 1) where its note starts, its
+;;; note adds only its start to the step, its label is chosen by its
+;;; written duration, `:holds dash` writes no dashes after it, and on
+;;; compact rows it counts for its one column. With #t it is as wide as
+;;; it sounds; a stroke drawn so still gets no dashes. By default strokes
+;;; are #f and pitched notes #t, so every figure is as before.
+;;; Choices made where the docs are not explicit:
+;;; - "Shows the label its written duration chooses": the damped form
+;;;   only when the written duration is no longer than one column, as
+;;;   for strokes and pitched notes now; a note written two columns long
+;;;   and drawn one shows its open form.
+;;; - A note drawn one column wide is never cut by a system break and
+;;;   leaves nothing in the next system, as a stroke now.
+;;; - Most fixtures are read with `:show-duration`, so they fail while
+;;;   the reader lacks it; one group is built by hand with member
+;;;   records, so layout is also tested on its own.
+
+(define (sd-piece-proc name)
+  "The procedure (notasi piece) exports as NAME, or one that raises."
+  (let* ((interface (resolve-interface '(notasi piece)))
+         (v (module-variable interface name)))
+    (cond ((not v)
+           (lambda args (error "not exported by (notasi piece):" name)))
+          ((macro? (variable-ref v)) (eval name (resolve-module '(notasi piece))))
+          (else (variable-ref v)))))
+
+(define (sd-hand-group label members)
+  "A notes-rows group of MEMBERS, a list of (PART LABEL SHOW-DURATION?)
+made into member records, every other setting at its default, with
+note labels pitch-display-name without the octave."
+  (make-group label label #f 'first-long 'notes
+              (map (match-lambda
+                     ((part label sd) ((sd-piece-proc 'make-member) part label sd)))
+                   members)
+              'pitch-display-name #f 'colour 'none #f 'used #t #f
+              'pitch-display-name '() '()
+              'by-pitch 'pastel1 '() 'grid #f))
+
+(define (sd-fig . lines)
+  "The figure of compact-head (rows-lines' scale, u and kendang, no
+parts) plus LINES, laid out with its first score, or #f."
+  (layout-or-false (layout (apply piece-of (append compact-head lines)))))
+
+(define (sd-steps fig) (and fig (field fig 'steps_per_pulse)))
+
+(test-group "iteration 7: show-duration: width and what a note shows"
+  ;; p: i2 (0, two pulses), o2 (2), e2 (3); rows e2 o2 i2.
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no"
+                       "  (group \"U\" :show-duration no p))")))
+    (test-equal "a group's no: one column each; i2, written two columns, open"
+      (list (ev 0 1 2 "i" ding-fill dark #f)
+            (ev 2 1 1 "o'" dong-fill dark #f)
+            (ev 3 1 0 "e" deng-fill dark #f))
+      (and fig (events-of fig 0 0 0)))
+    (test-assert "well-formed" (and fig (well-formed? fig))))
+  (let ((fig (rows-fig "(score s :show-duration no :note-label pitch-display-name :note-label-octave no"
+                       "  (group \"Q\" :rows parts q))")))
+    (test-equal "the score's no on parts rows: a held note and a chord"
+      (list (ev 1 1 0 "nang" dang-fill dark #f)
+            (ev 3 1 0 "i' o'" ding-fill dark #f))
+      (and fig (events-of fig 0 0 0))))
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no"
+                       "  (group \"U\" :rows parts (p :show-duration no) q))")))
+    (test-equal "a member's no: that part one column wide"
+      '((0 1 0 "i") (2 1 0 "o'") (3 1 0 "e"))
+      (and fig (map (lambda (e) (list (field e 'start) (field e 'dur)
+                                      (field e 'row) (field e 'text)))
+                    (events-of fig 0 0 0))))
+    (test-equal "the other member as wide as it sounds"
+      '((1 2 1 "nang") (3 1 1 "i' o'"))
+      (and fig (map (lambda (e) (list (field e 'start) (field e 'dur)
+                                      (field e 'row) (field e 'text)))
+                    (events-of fig 0 0 1)))))
+  ;; d: dag (0, one pulse; damped d), dug (1, two pulses); rows dag dug.
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no"
+                       "  (group \"K\" :show-duration yes d))")))
+    (test-equal "strokes with yes: as wide as they sound, text as before"
+      (list (ev 0 1 0 "d" grey dark #f) (ev 1 2 1 "dug" grey dark #f))
+      (and fig (events-of fig 0 0 0))))
+  (let ((fig (rows-fig "(score s :show-duration yes :note-label pitch-display-name :note-label-octave no"
+                       "  (group \"K\" :rows parts d))")))
+    (test-equal "the score's yes, strokes on a parts row"
+      '((0 1 0 "d") (1 2 0 "dug"))
+      (and fig (map (lambda (e) (list (field e 'start) (field e 'dur)
+                                      (field e 'row) (field e 'text)))
+                    (events-of fig 0 0 0)))))
+  (let ((fig (sd-fig "(part :instrument u :name f o2:1/2 i2:1 - -)"
+                     "(score s :note-label pitch-display-name :note-label-octave no"
+                     "  (group \"F\" :show-duration no f))")))
+    (test-equal "half-pulse columns: a one-pulse i2 drawn one column shows i, not i'"
+      '((0 1 "o'") (1 1 "i"))
+      (and fig (map (lambda (e) (list (field e 'start) (field e 'dur) (field e 'text)))
+                    (events-of fig 0 0 0))))
+    (test-equal "half-pulse columns: the step from the starts" 2 (sd-steps fig)))
+  (let ((fig (sd-fig "(part :instrument u :name h i2:2 - - -)"
+                     "(score s :system-length 1 (group \"H\" :show-duration no h))")))
+    (test-equal "across system breaks: never cut, nothing continued"
+      '(((0 1 0 #f)) () () ())
+      (and fig (map (lambda (s) (timing (events-of fig s 0 0))) '(0 1 2 3))))))
+
+(test-group "iteration 7: show-duration: the defaults draw as before"
+  (for-each
+   (match-lambda
+     ((name default explicit)
+      (test-assert name
+        (let ((a (layout-or-false (layout (apply rows-piece default))))
+              (b (layout-or-false (layout (apply rows-piece explicit)))))
+          (and a b (equal? (json-string a) (json-string b)))))))
+   (list
+    (list "pitched yes and strokes no, on notes rows"
+          '("(score s :note-label pitch-display-name (group \"U\" p q) (group \"K\" d))")
+          '("(score s :note-label pitch-display-name"
+            "  (group \"U\" :show-duration yes p q) (group \"K\" :show-duration no d))"))
+    (list "on members, parts rows, with holds"
+          '("(score s :holds dash :note-label pitch-display-name"
+            "  (group \"U\" :rows parts p q) (group \"K\" :rows parts d))")
+          '("(score s :holds dash :note-label pitch-display-name"
+            "  (group \"U\" :rows parts (p :show-duration yes) (q :show-duration yes))"
+            "  (group \"K\" :rows parts (d :show-duration no)))"))
+    (list "compact rows"
+          '("(score s (group \"U\" :rows compact p q s) (group \"K\" :rows compact d))")
+          '("(score s (group \"U\" :rows compact :show-duration yes p q s)"
+            "  (group \"K\" :rows compact :show-duration no d))")))))
+
+(test-group "iteration 7: show-duration: the step"
+  (let ((no (sd-fig "(part :instrument u :name p i2:3/2 -:1/2 o2:1 e2)"
+                    "(score s (group \"U\" :show-duration no p))"))
+        (yes (sd-fig "(part :instrument u :name p i2:3/2 -:1/2 o2:1 e2)"
+                     "(score s (group \"U\" p))")))
+    (test-equal "a note drawn one column adds only its start: whole pulses" 1
+      (sd-steps no))
+    (test-equal "the same note as wide as it sounds adds its end: halves" 2
+      (sd-steps yes))
+    (test-equal "one column each, in whole-pulse columns"
+      '((0 1 2 #f) (2 1 1 #f) (3 1 0 #f))
+      (and no (timing (events-of no 0 0 0)))))
+  (let ((no (sd-fig "(part :instrument kendang :name d dag:3/2 -:1/2 dug:1 dag)"
+                    "(score s (group \"K\" d))"))
+        (yes (sd-fig "(part :instrument kendang :name d dag:3/2 -:1/2 dug:1 dag)"
+                     "(score s (group \"K\" :show-duration yes d))")))
+    (test-equal "strokes by default add only their starts" 1 (sd-steps no))
+    (test-equal "strokes drawn at their durations add their ends" 2 (sd-steps yes))
+    (test-equal "the held stroke three columns wide"
+      '((0 3 0 #f) (4 2 1 #f) (6 2 0 #f))
+      (and yes (timing (events-of yes 0 0 0)))))
+  (test-equal "a start off the pulse still counts" 2
+    (sd-steps (sd-fig "(part :instrument u :name p -:1/2 i2:3/2 o2:1 e2)"
+                      "(score s (group \"U\" :show-duration no p))")))
+  (test-equal "another part as wide as it sounds still sets it" 2
+    (sd-steps (sd-fig "(part :instrument u :name p i2:3/2 -:1/2 o2:1 e2)"
+                      "(part :instrument u :name r o2:3/2 -:1/2 i2:1 e2)"
+                      "(score s (group \"U\" :rows parts (p :show-duration no) r))")))
+  (test-equal "a member's no: only that part's ends left out" 1
+    (sd-steps (sd-fig "(part :instrument u :name p i2:3/2 -:1/2 o2:1 e2)"
+                      "(part :instrument u :name r o2 i2 i2 e2)"
+                      "(score s (group \"U\" :rows parts (p :show-duration no) r))"))))
+
+(test-group "iteration 7: show-duration: holds"
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no :holds dash"
+                       "  (group \"U\" :show-duration no p))")))
+    (test-equal "a pitched note drawn one column: no dashes"
+      (list (list 0 1 2 "i" ding-fill #f) (list 2 1 1 "o'" dong-fill #f)
+            (list 3 1 0 "e" deng-fill #f))
+      (and fig (shapes fig 0 0 0))))
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no :holds dash"
+                       "  (group \"U\" :rows parts (p :show-duration no) q))")))
+    (test-equal "a member's no: no dashes after its notes"
+      (list (list 0 1 0 "i" ding-fill #f) (list 2 1 0 "o'" dong-fill #f)
+            (list 3 1 0 "e" deng-fill #f))
+      (and fig (shapes fig 0 0 0)))
+    (test-equal "the other member is still held"
+      (list (list 1 1 1 "nang" dang-fill #f) (dash 2 1) (list 3 1 1 "i' o'" ding-fill #f))
+      (and fig (shapes fig 0 0 1))))
+  (let ((fig (rows-fig "(score s :note-label pitch-display-name :note-label-octave no :holds dash"
+                       "  (group \"K\" :show-duration yes d))")))
+    (test-equal "a stroke drawn as long as it sounds: no dashes either"
+      (list (list 0 1 0 "d" grey #f) (list 1 2 1 "dug" grey #f))
+      (and fig (shapes fig 0 0 0)))))
+
+(test-group "iteration 7: show-duration: compact rows"
+  (let ((fig (compact-fig "(part :instrument u :name a i2 _ - -)"
+                          "(part :instrument u :name b - o2 - -)"
+                          "(score s (group \"U\" :rows compact (a :show-duration no) b))")))
+    (test-equal "a held note drawn one column: no overlap, one row"
+      (list #("") '((0) (0)))
+      (and fig (list (rows-of* fig 0 0) (rows-by-voice fig 0 0))))
+    (test-equal "it is drawn one column wide"
+      '((0 1 0 #f))
+      (and fig (timing (events-of fig 0 0 0)))))
+  (let ((fig (compact-fig "(part :instrument u :name a i2 _ - -)"
+                          "(part :instrument u :name b - o2 - -)"
+                          "(score s :show-duration no (group \"U\" :rows compact a b))")))
+    (test-equal "the score's no: one row" #("")
+      (and fig (rows-of* fig 0 0))))
+  (let ((fig (compact-fig "(part :instrument kendang :name x dag _ - -)"
+                          "(part :instrument kendang :name y - dug - -)"
+                          "(score s (group \"K\" :rows compact :show-duration yes x y))")))
+    (test-equal "strokes at their durations overlap: two rows, in instrument order"
+      (list #("" "") '((0) (1)))
+      (and fig (list (rows-of* fig 0 0) (rows-by-voice fig 0 0))))
+    (test-equal "the held stroke two columns wide"
+      '(((0 2 0 #f)) ((1 1 1 #f)))
+      (and fig (list (timing (events-of fig 0 0 0))
+                     (timing (events-of fig 0 0 1)))))))
+
+(test-group "iteration 7: show-duration: unisons"
+  (let ((fig (layout-or-false
+              (layout (piece-of "(piece \"P\")" "(scale s a b c)"
+                                "(instrument u s a1 b1 c1)"
+                                "(part :instrument u :name p 1 2 _ -)"
+                                "(part :instrument u :name q 1 3 _ -)"
+                                "(score s :show-duration no (group \"G\" p q))")))))
+    (test-equal "notes rows: the unison under the first part, one column each"
+      '(((0 1 2 #f) (1 1 1 #f)) ((1 1 0 #f)))
+      (and fig (list (timing (events-of fig 0 0 0)) (timing (events-of fig 0 0 1))))))
+  (let ((fig (layout-or-false
+              (layout (piece-of "(piece \"P\")" "(scale s a b c)"
+                                "(instrument u s a1 b1 c1)"
+                                "(part :instrument u :name p 1 _ 2 -)"
+                                "(part :instrument u :name q 1 _ - 3)"
+                                "(score s :show-duration no (group \"G\" p q))")))))
+    (test-equal "a held unison drawn one column: once, under the first part"
+      '(((0 1 2 #f) (2 1 1 #f)) ((3 1 0 #f)))
+      (and fig (list (timing (events-of fig 0 0 0)) (timing (events-of fig 0 0 1))))))
+  (let ((fig (compact-fig "(part :instrument u :name a i2 _ o2 -)"
+                          "(part :instrument u :name b i2 _ e2 -)"
+                          "(score s :show-duration no (group \"U\" :rows compact a b))")))
+    ;; e2 → 0; o2 (with e2) → 1; i2 never with e2 → 0.
+    (test-equal "compact rows: the held unison drawn once, one column"
+      '(((0 1 0 #f) (2 1 1 #f)) ((2 1 0 #f)))
+      (and fig (list (timing (events-of fig 0 0 0))
+                     (timing (events-of fig 0 0 1)))))))
+
+(test-group "iteration 7: show-duration: members built by hand"
+  (let* ((pc (rows-piece))
+         (fig (and pc
+                   (layout-or-false
+                    (layout-score
+                     pc
+                     (hand-score pc
+                                 (list (sd-hand-group "U" (list (list (part-named pc 'p) "p" #f)))
+                                       (sd-hand-group "K" (list (list (part-named pc 'd) "d" #t))))))))))
+    (test-equal "a pitched member with #f: one column each"
+      '((0 1 2 #f) (2 1 1 #f) (3 1 0 #f))
+      (and fig (timing (events-of fig 0 0 0))))
+    (test-equal "a stroke member with #t: as wide as it sounds"
+      '((0 1 0 #f) (1 2 1 #f))
+      (and fig (timing (events-of fig 0 1 0))))
+    (test-equal "the texts by written duration" '(("i" "o'" "e") ("d" "dug"))
+      (and fig (list (texts fig 0 0 0) (texts fig 0 1 0))))))
 
 (test-end "layout")
 

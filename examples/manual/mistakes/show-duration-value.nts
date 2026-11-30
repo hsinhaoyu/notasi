@@ -1,0 +1,5 @@
+(piece "Held notes")
+(use gong-kebyar)
+(part :instrument jublag  i2:2 o2 e2 u2)
+(score struck
+  (group "Jublag" (jublag :show-duration short)))

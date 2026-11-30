@@ -420,6 +420,18 @@ instrument.
 `octave` plays a pattern on another instrument only if both use the
 same scale. Write the figure again for this instrument.
 
+### A setting that is neither yes nor no
+
+```scheme
+{{#include ../../../examples/manual/mistakes/show-duration-value.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/show-duration-value.txt}}
+```
+
+`:show-duration` takes `yes` or `no` (see [Scores](scores.md#held-notes-or-strokes)).
+
 ### A pulse check out of place
 
 ```scheme

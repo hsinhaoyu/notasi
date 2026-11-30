@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Baris",
   "length": 9,
   "pickup": 1,
@@ -1405,11 +1405,13 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             },
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1441,7 +1443,8 @@
           "members": [
             {
               "part": "ugal",
-              "label": "ugal"
+              "label": "ugal",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1473,7 +1476,8 @@
           "members": [
             {
               "part": "calung",
-              "label": "calung"
+              "label": "calung",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1505,11 +1509,13 @@
           "members": [
             {
               "part": "kempli",
-              "label": "Kempli"
+              "label": "Kempli",
+              "show_duration": false
             },
             {
               "part": "gong",
-              "label": "Gong & Kempur"
+              "label": "Gong & Kempur",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -1546,11 +1552,13 @@
           "members": [
             {
               "part": "lanang-lh",
-              "label": "LH"
+              "label": "LH",
+              "show_duration": false
             },
             {
               "part": "lanang-rh",
-              "label": "RH"
+              "label": "RH",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -1582,11 +1590,13 @@
           "members": [
             {
               "part": "wadon-lh",
-              "label": "LH"
+              "label": "LH",
+              "show_duration": false
             },
             {
               "part": "wadon-rh",
-              "label": "RH"
+              "label": "RH",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -1643,7 +1653,8 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1700,7 +1711,8 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -1757,19 +1769,23 @@
           "members": [
             {
               "part": "lanang-lh",
-              "label": "lanang-lh"
+              "label": "lanang-lh",
+              "show_duration": false
             },
             {
               "part": "lanang-rh",
-              "label": "lanang-rh"
+              "label": "lanang-rh",
+              "show_duration": false
             },
             {
               "part": "wadon-lh",
-              "label": "wadon-lh"
+              "label": "wadon-lh",
+              "show_duration": false
             },
             {
               "part": "wadon-rh",
-              "label": "wadon-rh"
+              "label": "wadon-rh",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -1826,11 +1842,13 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             },
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1862,7 +1880,8 @@
           "members": [
             {
               "part": "pemade-1",
-              "label": "pemade-1"
+              "label": "pemade-1",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1894,7 +1913,8 @@
           "members": [
             {
               "part": "pemade-2",
-              "label": "pemade-2"
+              "label": "pemade-2",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1926,7 +1946,8 @@
           "members": [
             {
               "part": "ugal",
-              "label": "ugal"
+              "label": "ugal",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1958,7 +1979,8 @@
           "members": [
             {
               "part": "calung",
-              "label": "calung"
+              "label": "calung",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -1990,7 +2012,8 @@
           "members": [
             {
               "part": "jegogan",
-              "label": "jegogan"
+              "label": "jegogan",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -2022,11 +2045,13 @@
           "members": [
             {
               "part": "gong",
-              "label": "gong"
+              "label": "gong",
+              "show_duration": false
             },
             {
               "part": "kempli",
-              "label": "kempli"
+              "label": "kempli",
+              "show_duration": false
             }
           ],
           "note_label": "none",
@@ -2058,11 +2083,13 @@
           "members": [
             {
               "part": "lanang-lh",
-              "label": "lanang-lh"
+              "label": "lanang-lh",
+              "show_duration": false
             },
             {
               "part": "lanang-rh",
-              "label": "lanang-rh"
+              "label": "lanang-rh",
+              "show_duration": false
             }
           ],
           "note_label": "none",
@@ -2094,11 +2121,13 @@
           "members": [
             {
               "part": "wadon-lh",
-              "label": "wadon-lh"
+              "label": "wadon-lh",
+              "show_duration": false
             },
             {
               "part": "wadon-rh",
-              "label": "wadon-rh"
+              "label": "wadon-rh",
+              "show_duration": false
             }
           ],
           "note_label": "none",
@@ -2155,11 +2184,13 @@
           "members": [
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             },
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             }
           ],
           "note_label": "none",
@@ -2198,7 +2229,8 @@
           "members": [
             {
               "part": "pemade-1",
-              "label": "pemade-1"
+              "label": "pemade-1",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -2230,7 +2262,8 @@
           "members": [
             {
               "part": "pemade-2",
-              "label": "pemade-2"
+              "label": "pemade-2",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -2262,7 +2295,8 @@
           "members": [
             {
               "part": "ugal",
-              "label": "ugal"
+              "label": "ugal",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -2294,7 +2328,8 @@
           "members": [
             {
               "part": "calung",
-              "label": "calung"
+              "label": "calung",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -2326,7 +2361,8 @@
           "members": [
             {
               "part": "jegogan",
-              "label": "jegogan"
+              "label": "jegogan",
+              "show_duration": true
             }
           ],
           "note_label": "pitch-display-name",
@@ -2358,11 +2394,13 @@
           "members": [
             {
               "part": "gong",
-              "label": "gong"
+              "label": "gong",
+              "show_duration": false
             },
             {
               "part": "kempli",
-              "label": "kempli"
+              "label": "kempli",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -2394,11 +2432,13 @@
           "members": [
             {
               "part": "lanang-lh",
-              "label": "lanang-lh"
+              "label": "lanang-lh",
+              "show_duration": false
             },
             {
               "part": "lanang-rh",
-              "label": "lanang-rh"
+              "label": "lanang-rh",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -2430,11 +2470,13 @@
           "members": [
             {
               "part": "wadon-lh",
-              "label": "wadon-lh"
+              "label": "wadon-lh",
+              "show_duration": false
             },
             {
               "part": "wadon-rh",
-              "label": "wadon-rh"
+              "label": "wadon-rh",
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",

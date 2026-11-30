@@ -1,7 +1,7 @@
 # 01 — Notation language
 
 Status: implemented (iterations 2, 3 and 5; iteration 7 in part:
-`(xN ...)` and `(octave N ...)`).
+`(xN ...)`, `(octave N ...)` and `:show-duration`).
 The music below is read since milestone 1 (`feat/music`): options,
 `part`, pitches, strokes and instruments, durations, `rep`, colotomies
 and patterns; scores, groups and every printing option since
@@ -26,12 +26,13 @@ and `(text ...)`, in place of `:pattern-names` and `:pattern-level`
 (ADR 0057), since `feat/collapsed-annotation`. The removed options got
 no migration: they are unknown keys or values, errors like any other.
 `(xN ...)` and `(octave N ...)` (ADR 0072), with their reserved names,
-since iteration 7's `feat/repeat-octave`.
+since iteration 7's `feat/repeat-octave`. `:show-duration` on a score,
+group or member (ADR 0074) since `feat/show-duration`.
 
 **Planned** for iteration 7, agreed and not built: several pieces in a
 file, with piece names and `:piece` on scores (ADR 0071); `section` and
-the piece's body (ADR 0073);
-`:pickup (from-end P)`; and `:show-duration` (ADR 0074). Every file
+the piece's body (ADR 0073); and
+`:pickup (from-end P)`. Every file
 written so far reads as before and gives the same figures.
 
 Everything in this document is **Implemented** unless it says otherwise.
@@ -733,8 +734,8 @@ How the music is printed (ADR 0031). A file may have several scores:
   and may be empty (`""`).
 - A PART is a part name, or `(PART :label STRING)` to give it a row
   label (see `:rows`). The label defaults to the part's name.
-  **Planned** (ADR 0074): `(PART :label STRING :show-duration yes/no)`,
-  either key or both.
+  (ADR 0074) `(PART :label STRING :show-duration yes/no)`, either key
+  or both, in either order.
 - A part that is in no group of a score is not printed in that score.
   This is how a part is written but not printed.
 - **Planned** (ADR 0071): `:piece NAME`, on the score, names the piece
@@ -786,7 +787,7 @@ In the grid:
 | `:note-label-octave yes/no` | score, group | `yes` | (ADR 0054). With `pitch-name` or `pitch-display-name`, whether a note's label ends in its octave number (`o2`) or not (`o`). |
 | `:fill colour/none` | score, group | `colour` | `none` draws the labels alone, without a coloured box. |
 | `:holds none/dash` | score, group | `none` | `dash` writes "-" in every step a note is held, as in a sung line. |
-| `:show-duration yes/no` | score, group, part | `yes` for pitched notes, `no` for strokes | **Planned** (ADR 0074). `yes`: a note is drawn from its start for as long as it sounds. `no`: it is drawn one column wide, the score's step, where it starts. The music keeps its durations. See "Showing durations". |
+| `:show-duration yes/no` | score, group, part | `yes` for pitched notes, `no` for strokes | (ADR 0074). `yes`: a note is drawn from its start for as long as it sounds. `no`: it is drawn one column wide, the score's step, where it starts. The music keeps its durations. See "Showing durations". |
 | `:rows notes/parts/compact` | score, group | `notes` | What a row stands for. `notes`: one row per key or stroke used. `parts`: one row per part, labelled. `compact` (ADR 0055): the group's parts merged into one line, with a row added where keys sound together. |
 | `:keys used/all/(LOW HIGH)` | score, group | `used` | With `:rows notes`, which rows a group has: the keys or strokes played in the score's range, every key or stroke of the instrument, or the keys from LOW up to HIGH, both included (`:keys (a1 u2)`). |
 | `:row-labels none/pitch-name/pitch-display-name` | score, group | `pitch-display-name` | (ADR 0054). The pitch column on `notes` rows: each row's pitch name (`dong2`) or pitch display name (`o2`); on `parts` rows the part's label, on `compact` rows nothing. `none` leaves the column out on every kind of row. |
@@ -883,7 +884,7 @@ still show `du` or `du'` as written.
 
 #### Showing durations
 
-**Planned** (ADR 0074). `:show-duration` says whether a note is drawn as
+(ADR 0074.) `:show-duration` says whether a note is drawn as
 long as it sounds (`yes`) or one column wide where it starts (`no`), as
 strokes are now (ADR 0042):
 
@@ -920,9 +921,8 @@ sound together:
 
 - Two notes sound together when their boxes, as drawn, would overlap:
   from a note's start to its start plus its drawn length. A held note
-  counts for its whole length, a stroke for its one column (ADR 0042).
-  (**Planned**, ADR 0074: any note drawn with `:show-duration no`
-  counts for its one column.)
+  counts for its whole length, and any note drawn with `:show-duration
+  no`, strokes by default, for its one column (ADRs 0042, 0074).
 - Each key or stroke keeps one row for the whole score. Rows are filled
   in the order of the group's keys (highest pitch first; strokes in
   instrument order), each key going to the first row where it never
@@ -996,11 +996,10 @@ pitched and stroke groups alike:
   changes only how the stroke is shown in that score.
 - With `:rows notes` and `compact` (ADR 0060), two parts may play one
   key at once only as a unison: the same key, start and length, which
-  is drawn once. On compact rows a stroke counts as its one drawn
-  column, so two strokes on one key can't collide; on `notes` rows a
-  note counts for its written length, strokes too. **Planned** (ADR
-  0074): on both kinds of rows, a note drawn with `:show-duration no`
-  counts for its one column, so the error matches the page.
+  is drawn once. On both kinds of rows a note drawn with
+  `:show-duration no` (strokes by default) counts for its one column,
+  so the error matches the page (ADR 0074); two such notes starting
+  together on one key with different written lengths are not a unison.
 - **Planned** (ADR 0071): score names are unique in the file, whatever
   piece each prints.
 - (ADR 0056) `:part-marker` on a score, a part not in the

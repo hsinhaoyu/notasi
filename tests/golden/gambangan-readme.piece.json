@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Gambangan excerpt: Reyong kotekan",
   "length": 8,
   "pickup": 0,
@@ -558,11 +558,13 @@
           "members": [
             {
               "part": "sangsih",
-              "label": "sangsih"
+              "label": "sangsih",
+              "show_duration": true
             },
             {
               "part": "polos",
-              "label": "polos"
+              "label": "polos",
+              "show_duration": true
             }
           ],
           "note_label": "none",

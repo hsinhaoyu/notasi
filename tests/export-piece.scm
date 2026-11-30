@@ -22,7 +22,7 @@
 ;;; - In the s-expression, field names are the JSON names with `-' for
 ;;;   `_' (so an event's duration is `dur', as in JSON); a name (a
 ;;;   symbol in the records) stays a symbol; `#f' for a missing value.
-;;;   Only the shape 02 gives is checked: (piece (version 1) ...),
+;;;   Only the shape 02 gives is checked: (piece (version 2) ...),
 ;;;   (TAG (FIELD VALUE) ...) records, lists of records as (parts (part
 ;;;   ...) ...).  How a list of plain values or `source' is written in
 ;;;   the s-expression isn't checked.
@@ -172,7 +172,7 @@ the symbol absent if a step doesn't exist."
     '("version" "title" "length" "pickup" "info" "colotomies" "scales"
       "instruments" "patterns" "parts" "scores")
     (keys small-json))
-  (test-equal "version is 1" 1 (ref small-json "version"))
+  (test-equal "version is 2" 2 (ref small-json "version"))
   (test-equal "title" "Small" (ref small-json "title"))
   (test-equal "length, a whole number" 4 (ref small-json "length"))
   (test-equal "pickup 0 without a colotomy" 0 (ref small-json "pickup"))
@@ -305,7 +305,7 @@ the symbol absent if a step doesn't exist."
     (test-assert "\"start\": \"5/4\"" (and (string? text) (string-contains text "\"start\": \"5/4\"")))
     (test-assert "\"dur\": \"1/4\"" (and (string? text) (string-contains text "\"dur\": \"1/4\"")))
     (test-assert "\"start\": 2" (and (string? text) (string-contains text "\"start\": 2,")))
-    (test-assert "\"version\": 1" (and (string? text) (string-contains text "\"version\": 1,")))))
+    (test-assert "\"version\": 2" (and (string? text) (string-contains text "\"version\": 2,")))))
 
 ;;; ------------------------------------------------------------------
 ;;; Colotomies and generated parts (the template piece)
@@ -403,7 +403,7 @@ the symbol absent if a step doesn't exist."
     (test-equal "subtitle: none is null" 'null (ref ugal "subtitle"))
     (test-equal "labels, rows: strings" '("first-long" "notes")
       (list (ref ugal "labels") (ref ugal "rows")))
-    (test-equal "member keys" '("part" "label") (keys (ref ugal "members" 0)))
+    (test-equal "member keys" '("part" "label" "show_duration") (keys (ref ugal "members" 0)))
     (test-equal "members: part by name, row label" '("melody" "Mel")
       (list (ref ugal "members" 0 "part") (ref ugal "members" 0 "label")))
     (test-equal "a member's label is the part's name unless given" "gong"
@@ -508,7 +508,7 @@ the symbol absent if a step doesn't exist."
 (test-group "piece->sexp"
   (test-assert "a tagged list: (piece ...)"
     (and (pair? small-sexp) (eq? 'piece (car small-sexp))))
-  (test-equal "(version 1) first" '(version 1)
+  (test-equal "(version 2) first" '(version 2)
     (and (pair? small-sexp) (pair? (cdr small-sexp)) (cadr small-sexp)))
   (test-equal "the piece's fields, in order"
     '(version title length pickup info colotomies scales instruments patterns
@@ -628,6 +628,97 @@ the symbol absent if a step doesn't exist."
   (test-assert "the same each time"
     (and (pair? small-json)
          (equal? small-json (try (lambda () (piece->json small)))))))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/show-duration (02, "Iteration 7",
+;;; "Saving the piece": version 2, each group member gains
+;;; `show_duration` after `label`, the s-expression likewise; ADR 0074)
+;;;
+;;; This milestone sets `version` to 2 and adds `show_duration`; the
+;;; piece's `name` comes in a later milestone, so the piece's keys are
+;;; not tested here.
+;;; Choices made where the docs are not explicit:
+;;; - `show_duration` is a JSON boolean, as the other boolean settings
+;;;   are; in the s-expression the field is `show-duration` (no `?`),
+;;;   #t or #f, and a member is `(member (part NAME) (label "...")
+;;;   (show-duration B))`.
+
+;;; A score whose settings come from a member, a group and the score.
+(define sd-text
+  "(piece \"Durations\")
+(scale sel ding dong)
+(strokes gs G P)
+(instrument ugal sel ding1 dong1)
+(instrument gong gs G P)
+(part :instrument ugal :name melody ding1 dong1)
+(part :instrument gong :name gong G P)
+(part :instrument gong :name low P G)
+(score s :show-duration no
+  (group \"U\" (melody :label \"Mel\" :show-duration yes))
+  (group \"G\" :show-duration yes gong)
+  (group \"L\" low))
+")
+
+(define sd-piece (try (lambda () (read-piece-string sd-text))))
+(define sd-json (try (lambda () (piece->json sd-piece))))
+(define sd-sexp (try (lambda () (piece->sexp sd-piece))))
+
+(define (sd-members-of json score group)
+  "The members of GROUP (an index) of the score named SCORE in JSON."
+  (ref (find-named (ref json "scores") score) "groups" group "members"))
+
+(test-group "iteration 7: show-duration: version 2"
+  (test-equal "version is 2" 2 (ref small-json "version"))
+  (test-assert "\"version\": 2 in the text"
+    (let ((text (try (lambda () (json-string small-json)))))
+      (and (string? text) (string-contains text "\"version\": 2,"))))
+  (test-equal "the s-expression: (version 2) first" '(version 2)
+    (and (pair? small-sexp) (pair? (cdr small-sexp)) (cadr small-sexp)))
+  (test-equal "the template piece: version 2" 2 (ref gilak-json "version")))
+
+(test-group "iteration 7: show-duration: members in JSON"
+  (test-equal "member keys: show_duration after label"
+    '("part" "label" "show_duration")
+    (keys (ref (sd-members-of small-json "full" 0) 0)))
+  (test-equal "the defaults: true for a pitched part, false for a stroke part"
+    '(#t #f)
+    (list (ref (sd-members-of small-json "full" 0) 0 "show_duration")
+          (ref (sd-members-of small-json "full" 1) 0 "show_duration")))
+  (test-equal "the default score: ugal true, the generated gong and kempli false"
+    '(#t #f #f)
+    (map (lambda (g) (ref (find-named (ref gilak-json "scores") "default")
+                          "groups" g "members" 0 "show_duration"))
+         '(0 1 2)))
+  (test-assert "the reader read the settings" (piece? sd-piece))
+  (test-equal "each member's own, else its group's, else the score's"
+    '(("melody" "Mel" #t) ("gong" "gong" #t) ("low" "low" #f))
+    (map (lambda (g)
+           (let ((m (ref (sd-members-of sd-json "s" g) 0)))
+             (list (ref m "part") (ref m "label") (ref m "show_duration"))))
+         '(0 1 2)))
+  (test-assert "show_duration in the text, a JSON boolean"
+    (let ((text (try (lambda () (json-string sd-json)))))
+      (and (string? text) (string-contains text "\"show_duration\": true")
+           (string-contains text "\"show_duration\": false")))))
+
+(test-group "iteration 7: show-duration: members in the s-expression"
+  (let* ((full (record-named (records small-sexp 'scores) 'full))
+         (ugal (and full (match (field full 'groups)
+                           ((_ g . _) g)
+                           (_ #f))))
+         (members (and ugal (records ugal 'members))))
+    (test-equal "a member: part, label, show-duration"
+      '(member (part melody) (label "Mel") (show-duration #t))
+      (and (pair? members) (car members))))
+  (let* ((s (record-named (records sd-sexp 'scores) 's))
+         (groups (and s (records s 'groups))))
+    (test-equal "the settings read: #t, #t, #f"
+      '((show-duration #t) (show-duration #t) (show-duration #f))
+      (map (lambda (g)
+             (match (records g 'members)
+               ((m . _) (field m 'show-duration))
+               (_ #f)))
+           groups))))
 
 (define runner (test-runner-current))
 (test-end "save")

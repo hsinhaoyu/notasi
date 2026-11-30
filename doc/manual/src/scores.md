@@ -87,6 +87,7 @@ colours:
 | `:rows compact` | score or group | The group's parts merged into as few rows as they need, such as the strokes of two drums played by one person, or a gong and the kempli. Each key or stroke keeps one row for the whole score; keys that never sound at the same time share one, and a row is added where they do (the gong's strokes on one row, the kempli on another). The rows have no labels. |
 | `:fill none` | score or group | Names only, without coloured squares. |
 | `:holds dash` | score or group | A `-` in every column a note is held, as in a sung line. |
+| `:show-duration yes` / `no` | score, group or part | Draw each note as long as it sounds (`yes`), or one column wide where it is struck (`no`). See [below](#held-notes-or-strokes). |
 
 On rows of parts or compact rows, the squares keep their colours, so a
 `:note-label` is your choice. With `:fill none` there are no squares,
@@ -96,6 +97,28 @@ A note that lasts one column shows its **damped** name, if its pitch
 has one (`:damped "na'"`; see [Scales and stroke sets](scales-and-strokes.md));
 a longer note shows its usual name. In the drawing above, `nang` rings
 and `na'` is cut short.
+
+## Held notes, or strokes
+
+A note is drawn as long as it sounds, and a gong or drum stroke one
+column wide, where it is struck. `:show-duration` changes that:
+
+```scheme
+{{#include ../../../examples/manual/show-duration.nts}}
+```
+
+![The jublag's notes as long as they ring](figures/show-duration_held.png)
+
+![The same notes, one column each](figures/show-duration_struck.png)
+
+- `:show-duration no` draws each note one column wide, where it is
+  struck, as gongs are drawn. The music doesn't change: only the
+  drawing. A note drawn this way gets no `-` from `:holds dash`.
+- `:show-duration yes` draws gongs and drums as long as each stroke
+  lasts.
+- Set it on the score, on a group, or on one part of a group:
+  `(group "Reyong" (sangsih :show-duration no) polos)`. A part's
+  setting wins over its group's, and a group's over the score's.
 
 ## Telling parts apart
 

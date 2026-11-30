@@ -318,7 +318,7 @@ missing."
 
 (define (member-names group)
   "The names of the parts in GROUP, in order."
-  (map (lambda (m) (part-name (car m))) (group-members group)))
+  (map (lambda (m) (part-name (member-part m))) (group-members group)))
 
 (define (group-index score pred)
   "The index of the first group of SCORE whose member names satisfy

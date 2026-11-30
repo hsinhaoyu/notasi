@@ -911,7 +911,7 @@ tenzer1.nts (no score form)."
 ;;;   command (so the source file names match): the file's text, or
 ;;;   stdout for `-', must be exactly what save-piece writes.  The
 ;;;   shape is also checked on its own: JSON starts with "{" and ends
-;;;   with "}\n"; the .scm file holds (piece (version 1) ...).
+;;;   with "}\n"; the .scm file holds (piece (version 2) ...).
 ;;; - "Saving prints nothing": with a file, stdout is exactly the lines
 ;;;   it has without --save-piece, and stderr is empty.
 ;;; - With `-', stdout is the JSON alone: no path, no score name, though
@@ -985,11 +985,11 @@ while (notasi export-piece) doesn't exist."
     (let ((datum (and (file-exists? saved)
                       (guard (e (#t 'unreadable))
                         (call-with-input-file saved read)))))
-      (test-assert "FILE is an s-expression: (piece (version 1) ...)"
+      (test-assert "FILE is an s-expression: (piece (version 2) ...)"
         (and (pair? datum)
              (eq? 'piece (car datum))
              (pair? (cdr datum))
-             (equal? '(version 1) (cadr datum)))))))
+             (equal? '(version 2) (cadr datum)))))))
 
 (test-group "render --save-piece -"
   (let* ((nts (make-piece-dir "save-stdout" 'three))

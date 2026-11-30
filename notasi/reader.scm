@@ -484,11 +484,19 @@ its parts, each a `part' form (ADR 0038)."
     (_ #f)))
 
 (define (split-member-options items)
-  "A member's options, `:label STRING', as an alist, or #f."
-  (match items
-    (() '())
-    ((':label (? string? label)) `((label . ,label)))
-    (_ #f)))
+  "A member's options, `:label STRING' and `:show-duration VALUE', each
+at most once and in any order, as an alist, or #f.  The value of
+:show-duration is checked when the score is built (`bad-option')."
+  (let loop ((items items) (seen '()))
+    (match items
+      (() (reverse seen))
+      ((':label (? string? label) . rest)
+       (and (not (assq 'label seen))
+            (loop rest (acons 'label label seen))))
+      ((':show-duration (? (negate key?) value) . rest)
+       (and (not (assq 'show-duration seen))
+            (loop rest (acons 'show-duration value seen))))
+      (_ #f))))
 
 (define (group-form? x)
   "Is X the shape of a group?  Its options are checked with the score's
@@ -1221,7 +1229,8 @@ cut at the piece's end, on the piece's kempli or a built-in one."
 (define (yes-no? v) (memq v '(yes no)))
 
 (define style-options
-  `((note-label ,(lambda (v) (memq v '(none pitch-name pitch-display-name key-number)))
+  `((show-duration ,yes-no? . "yes or no")
+    (note-label ,(lambda (v) (memq v '(none pitch-name pitch-display-name key-number)))
                 . "none, pitch-name, pitch-display-name or key-number")
     (note-label-octave ,yes-no? . "yes or no")
     (scheme ,(lambda (v) (eq? v 'by-pitch)) . "a colour scheme: by-pitch")
@@ -1310,12 +1319,12 @@ their defaults (01)."
   (match (assq-ref own 'annotation-part)
     (#f #f)
     (name
-     (let ((member (find (lambda (m) (eq? (part-name (car m)) name)) members)))
+     (let ((member (find (lambda (m) (eq? (part-name (member-part m)) name)) members)))
        (unless member
          (part-error 'bad-option line name #f
                      ":annotation-part: `~a' is not a part of this group" name))
        (make-annotation-row
-        (car member)
+        (member-part member)
         (or (assq-ref own 'annotation-position) 'below)
         (or (assq-ref own 'annotation-align) 'left)
         (or (assq-ref own 'annotation-level) 0)
@@ -1378,14 +1387,14 @@ are checked already.  A missing :symbol is none, other missing keys #f."
     (match entries
       (() (reverse out))
       (((name . items) . rest)
-       (let ((member (find (lambda (m) (eq? (part-name (car m)) name)) members)))
+       (let ((member (find (lambda (m) (eq? (part-name (member-part m)) name)) members)))
          (unless member
            (bad name ":part-marker: `~a' is not a part of this group" name))
          (when (memq name done)
            (bad name ":part-marker: `~a' is marked twice" name))
          (let ((values (marker-entry-values name items line)))
            (loop rest (cons name done)
-                 (cons (cons (car member)
+                 (cons (cons (member-part member)
                              (make-marker (or (assq-ref values 'symbol) 'none)
                                           (assq-ref values 'symbol-size)
                                           (assq-ref values 'symbol-color)
@@ -1527,7 +1536,7 @@ A group's own strokes must be strokes of its instruments."
          (rows (setting 'rows own score-opts 'notes))
          (line (source-location-line location))
          (instruments (delete-duplicates
-                       (map (compose part-instrument car) members) eq?))
+                       (map (compose part-instrument member-part) members) eq?))
          (pitched? (any (compose scale-pitched? instrument-scale) instruments))
          (key-rows? (and pitched? (eq? rows 'notes))))
     (make-group label (or (assq-ref own 'short) label) subtitle
@@ -1561,14 +1570,13 @@ A group's own strokes must be strokes of its instruments."
 (define (check-group-instruments members line)
   "ADRs 0011 and 0034: one pitched instrument, or only stroke
 instruments."
-  (match members
+  (match (map member-part members)
     (() #t)
-    (((first . _) . others)
+    ((first . others)
      (let ((pitched? (lambda (part)
                        (scale-pitched? (instrument-scale (part-instrument part))))))
        (for-each
-        (match-lambda
-          ((part . _)
+        (lambda (part)
            (cond
             ((not (eq? (pitched? part) (pitched? first)))
              (part-error 'pitched-with-strokes line (part-name part) #f
@@ -1579,7 +1587,7 @@ instruments."
              (part-error 'mixed-pitched-group line (part-name part) #f
                          "a group can hold one pitched instrument, but this one has `~a' and `~a'; put them in separate groups"
                          (instrument-name (part-instrument first))
-                         (instrument-name (part-instrument part)))))))
+                         (instrument-name (part-instrument part))))))
         others)))))
 
 (define (check-group-names group line)
@@ -1591,60 +1599,68 @@ with :fill none and :note-label none, nothing would be drawn."
                   "group `~a' draws no boxes (:fill none), so its notes need a label: give it a :note-label, such as pitch-display-name"
                   (group-label group))))
 
-(define (part-cells group part)
-  "Where PART's notes sit in GROUP: (START END KEY) for each note, KEY
-being (INSTRUMENT . INDEX).  On `notes' rows, each note of an event.
-On compact rows (ADRs 0055, 0060), a pitched event is one cell, a chord
-counting as its lowest key; strokes are drawn one column wide, so two on
-one key overlap only when they start together, drawn alike, and are
-left out."
-  (let ((instrument (part-instrument part)))
+(define (part-cells group member)
+  "Where the notes of MEMBER's part sit in GROUP: (START END POINT? KEY)
+for each note, KEY being (INSTRUMENT . INDEX) and END the written end.
+On `notes' rows, each note of an event; on compact rows (ADRs 0055,
+0060), each event, a chord counting as its lowest key.  A note drawn
+one column wide (`show-duration?' #f, ADR 0074) is a POINT? at its
+start: every start lies on the score's columns, so its one column
+meets only the notes sounding at its start."
+  (let ((instrument (part-instrument (member-part member)))
+        (point? (not (member-show-duration? member))))
     (append-map
      (lambda (e)
        (let ((start (event-start e))
              (end (+ (event-start e) (event-duration e))))
-         (match (group-rows group)
-           ('compact
-            (if (scale-pitched? (instrument-scale instrument))
-                (list (list start end
-                            (cons instrument (apply min (event-notes e)))))
-                '()))
-           (_
-            (map (lambda (index) (list start end (cons instrument index)))
-                 (event-notes e))))))
-     (part-events part))))
+         (map (lambda (index) (list start end point? (cons instrument index)))
+              (match (group-rows group)
+                ('compact (list (apply min (event-notes e))))
+                (_ (event-notes e))))))
+     (part-events (member-part member)))))
+
+(define (cells-overlap? a b)
+  "Do the drawn cells A and B, (START END POINT? KEY), share a column?"
+  (match (list a b)
+    (((s1 e1 #f _) (s2 e2 #f _)) (< (max s1 s2) (min e1 e2)))
+    (((s1 _ #t _) (s2 e2 #f _)) (and (<= s2 s1) (< s1 e2)))
+    (((s1 e1 #f _) (s2 _ #t _)) (and (<= s1 s2) (< s2 e1)))
+    (((s1 _ #t _) (s2 _ #t _)) (= s1 s2))))
 
 (define (same-key? a b)
   (match (list a b)
     (((i1 . n1) (i2 . n2)) (and (eq? i1 i2) (= n1 n2)))))
 
 (define (check-collisions group line)
-  "No two notes on one key may share a cell, on `notes' and compact rows,
-unless they are a unison (the same key, start and length), which is
-drawn once (ADR 0060).  The earliest shared time is reported, against
+  "No two notes on one key may share a cell, as drawn, on `notes' and
+compact rows, unless they are a unison (the same key, start and written
+length), which is drawn once (ADRs 0060, 0074).  The earliest shared time is reported, against
 the later of the two parts."
   (unless (eq? (group-rows group) 'parts)
-    (let loop ((parts (group-parts group)) (earlier '()) (found #f))
-      (match parts
+    (let loop ((members (group-members group)) (earlier '()) (found #f))
+      (match members
         (()
          (match found
            (#f #t)
            ((time . part)
             (part-error 'notes-collide line (part-name part) time
                         "two parts play this key at once without striking it together; give them groups of their own"))))
-        ((part . rest)
-         (let* ((cells (part-cells group part))
+        ((member . rest)
+         (let* ((part (member-part member))
+                (cells (part-cells group member))
                 (times (append-map
-                        (match-lambda
-                          ((s1 e1 k1)
-                           (filter-map
-                            (match-lambda
-                              ((s2 e2 k2)
-                               (and (same-key? k1 k2)
-                                    (< (max s1 s2) (min e1 e2))
-                                    (not (and (= s1 s2) (= e1 e2)))
-                                    (max s1 s2))))
-                            earlier)))
+                        (lambda (a)
+                          (filter-map
+                           (lambda (b)
+                             (match (list a b)
+                               (((s1 e1 _ k1) (s2 e2 _ k2))
+                                (and (same-key? k1 k2)
+                                     (cells-overlap? a b)
+                                     ;; A unison: the same key, start
+                                     ;; and written length (ADR 0060).
+                                     (not (and (= s1 s2) (= e1 e2)))
+                                     (max s1 s2)))))
+                           earlier))
                         cells))
                 (found (if (null? times)
                            found
@@ -1775,10 +1791,11 @@ print."
                                               (let* ((name (if (pair? member)
                                                                (car member)
                                                                member))
-                                                     (label (or (and (pair? member)
-                                                                     (assq-ref (split-member-options
-                                                                                (cdr member))
-                                                                               'label))
+                                                     (member-opts (if (pair? member)
+                                                                      (split-member-options
+                                                                       (cdr member))
+                                                                      '()))
+                                                     (label (or (assq-ref member-opts 'label)
                                                                 (symbol->string name)))
                                                      (part (or (find (lambda (p)
                                                                        (eq? (part-name p) name))
@@ -1789,7 +1806,10 @@ print."
                                                   (part-error 'part-in-two-groups gline name #f
                                                               "is already in a group of this score; a part can be in only one"))
                                                 (set! used (cons name used))
-                                                (cons part label)))
+                                                (make-member
+                                                 part label
+                                                 (member-show-duration
+                                                  member-opts own opts part gline))))
                                             member-forms)))
                                  (check-group-instruments members gline)
                                  (let ((group (make-score-group
@@ -1833,6 +1853,24 @@ print."
     ("" #f)
     (label label)))
 
+(define (default-show-duration part)
+  "Whether PART's notes are drawn as long as they sound when nothing
+says otherwise: yes for a pitched part, no for strokes (ADR 0074)."
+  (scale-pitched? (instrument-scale (part-instrument part))))
+
+(define (member-show-duration member-opts own score-opts part line)
+  "A member's effective :show-duration (03, step 12): its own, else its
+group's, else its score's, else PART's default.  A member's value
+other than yes or no is a `bad-option' at the group's LINE."
+  (match (setting 'show-duration member-opts
+                  (if (assq 'show-duration own) own score-opts)
+                  'default)
+    ('default (default-show-duration part))
+    ('yes #t)
+    ('no #f)
+    (value (syntax-error 'bad-option line
+                         "`:show-duration' must be yes or no, not ~s" value))))
+
 (define (default-score parts title length colotomy)
   "A file with no score gets this one: every part in its own group."
   (make-score 'default title #f #f 0 length #f '() (and colotomy #t) #t
@@ -1840,7 +1878,8 @@ print."
               (map (lambda (part)
                      (let ((name (symbol->string (part-name part))))
                        (make-group name name #f 'first-long 'notes
-                                   (list (cons part name))
+                                   (list (make-member part name
+                                                      (default-show-duration part)))
                                    'none #t 'colour 'none #f
                                    'used #t #f 'pitch-display-name '() '()
                                    'by-pitch 'pastel1 '() 'grid #f)))

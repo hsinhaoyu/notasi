@@ -131,12 +131,20 @@ compact rows, its names joined and the look of its lowest note."
                                   (string-join (map name (sort indices <))
                                                " "))))))))
 
-(define (with-holds group instrument events)
+(define (shows-duration? group part)
+  "Is PART, a member of GROUP, drawn as long as its notes sound (ADR
+0074)?  Otherwise each note is one column wide where it starts."
+  (member-show-duration?
+   (find (lambda (m) (eq? (member-part m) part)) (group-members group))))
+
+(define (with-holds group part events)
   "With `holds' `dash', each event takes its first column only, and
 every later column it was held for gets a one-column \"-\" event.
-Strokes are not held (ADR 0042): they get no dashes."
+Only pitched notes drawn as long as they sound are held (ADRs 0042,
+0074): strokes, and notes drawn one column wide, get no dashes."
   (if (and (eq? (group-holds group) 'dash)
-           (not (stroke-instrument? instrument)))
+           (shows-duration? group part)
+           (not (stroke-instrument? (part-instrument part))))
       (append-map
        (match-lambda
          ((start duration key-row look)
@@ -153,13 +161,14 @@ Strokes are not held (ADR 0042): they get no dashes."
 of 1/K pulse.  ROW-OF gives a note's key-row from its index."
   (let ((instrument (part-instrument part)))
     (with-holds
-     group instrument
+     group part
      (append-map
       (lambda (event)
         (let* ((columns (* k (event-duration event)))
-               ;; A stroke is drawn one column wide (ADR 0042); its
-               ;; name still follows its written length.
-               (drawn (if (stroke-instrument? instrument) 1 columns)))
+               ;; A note with show-duration? #f is drawn one column wide
+               ;; (ADRs 0042, 0074); its label still follows its
+               ;; written length.
+               (drawn (if (shows-duration? group part) columns 1)))
           (map (match-lambda
                  ((index . look)
                   (list (* k (event-start event)) drawn
@@ -359,10 +368,12 @@ which the reader allows on `notes' rows) left out, so it is drawn once."
                     (map row-key-number key-rows)))))
       ('parts
        (list group (map (lambda (m)
-                          (if (eq? (group-row-labels group) 'none) "" (cdr m)))
+                          (if (eq? (group-row-labels group) 'none)
+                              ""
+                              (member-label m)))
                         (group-members group))
              (voices (lambda (part)
-                       (let ((row (list-index (match-lambda ((p . _) (eq? p part)))
+                       (let ((row (list-index (lambda (m) (eq? (member-part m) part))
                                               (group-members group))))
                          (const row))))
              #f))
@@ -385,21 +396,22 @@ which the reader allows on `notes' rows) left out, so it is drawn once."
 alist from each note record played in [FROM, TO) to its row.  Keys are
 taken in row order, each going to the first row where none of its boxes
 overlaps a box of a key already there, or to a new row.  A box, in
-columns of 1/K pulse, is a pitched note from its start to its end, or a
-stroke's one column; a chord counts as its lowest key."
+columns of 1/K pulse, is a note from its start to its end, or its one
+column when drawn so (`show-duration?' #f, ADR 0074); a chord counts as
+its lowest key."
   (define (boxes-of note)
     (append-map
      (lambda (part)
        (let* ((instrument (part-instrument part))
               (notes (instrument-notes instrument))
-              (stroke? (stroke-instrument? instrument)))
+              (one-column? (not (shows-duration? group part))))
          (filter-map
           (lambda (event)
             (and (sounds-in? event from to)
                  (eq? note (vector-ref notes (apply min (event-notes event))))
                  (let ((start (* k (event-start event))))
                    (cons start
-                         (if stroke?
+                         (if one-column?
                              (1+ start)
                              (* k (+ (event-start event)
                                      (event-duration event))))))))
@@ -531,8 +543,9 @@ null where the template's default is used (ADR 0056)."
 (define (step-columns piece score)
   "K, the number of columns in a pulse: the step is the largest duration
 1/K that divides 1 pulse, the range's ends, the breaks, the system
-length, and every start and end, within the range, of the events and the
-annotation rows' pattern names and free text the score prints."
+length, every start and end, within the range, of the events (only the
+start of a note drawn one column wide), and the annotation rows'
+pattern names and free text the score prints."
   (let* ((from (score-from score))
          (to (score-to score))
          (edges (lambda (start end)
@@ -544,13 +557,20 @@ annotation rows' pattern names and free text the score prints."
           (append
            (list from to (or (score-system-length score) 1))
            (score-breaks score)
-           (append-map (lambda (part)
+           ;; A note drawn one column wide adds only its start (ADR
+           ;; 0074), so a held note doesn't force a finer grid.
+           (append-map (lambda (m)
                          (append-map (lambda (e)
-                                       (edges (event-start e)
-                                              (+ (event-start e)
-                                                 (event-duration e))))
-                                     (part-events part)))
-                       (append-map group-parts (score-groups score)))
+                                       (let ((start (event-start e)))
+                                         (if (member-show-duration? m)
+                                             (edges start
+                                                    (+ start (event-duration e)))
+                                             (if (and (<= from start)
+                                                      (< start to))
+                                                 (list start)
+                                                 '()))))
+                                     (part-events (member-part m))))
+                       (append-map group-members (score-groups score)))
            ;; The annotation row's pattern spans and free text (ADR 0057).
            (append-map (lambda (group)
                          (append-map (match-lambda

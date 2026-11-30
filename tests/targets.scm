@@ -219,7 +219,7 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
 (define (instrument-named pc name)
   (find (lambda (i) (eq? (instrument-name i) name)) (piece-instruments pc)))
 
-(define (group-parts group) (map car (group-members group)))
+(define (group-parts group) (map member-part (group-members group)))
 
 (define (group-on-instrument? group name)
   (any (lambda (p) (eq? name (instrument-name (part-instrument p))))
