@@ -2880,11 +2880,12 @@ A form that can't be read signals an error."
                    (list key (plist-get notasi-mode-tests--vc-plist key))))))
 
 (ert-deftest notasi-mode-test-readme-has-emacs-section ()
-  "README has a section \"Using notasi in Emacs\" linking to the chapter."
+  "README has a section \"Using notasi in Emacs\" linking to the chapter.
+The link is to the chapter's landing page, emacs.html (ADR 0076)."
   (let ((section (notasi-mode-tests--readme-section "Using notasi in Emacs")))
     (should section)
     (should (string-match-p
-             (regexp-quote "https://hsinhaoyu.github.io/notasi/emacs-installing.html")
+             (regexp-quote "https://hsinhaoyu.github.io/notasi/emacs.html")
              section))))
 
 (ert-deftest notasi-mode-test-install-page-code-reads ()
