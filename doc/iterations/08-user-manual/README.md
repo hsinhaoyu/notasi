@@ -1,0 +1,105 @@
+# Iteration 8: the user manual
+
+Status: building
+
+## Goal
+
+A manual that a user can find their way around: four chapters, each
+with one job, built in small steps.
+
+1. **Gallery**: drawings that show what notasi is good for, with text
+   that explains what each one shows.
+2. **Tutorial**: a friendly introduction through two worked pieces, a
+   simple kotekan (Gambangan) and a fuller piece (Baris).
+3. **Reference**: the full rules a user needs (notation, score settings,
+   the `notasi` command, templates, error messages), so the manual no
+   longer sends readers to the design docs.
+4. **Writing in Emacs**: the existing chapter, moved.
+
+The iteration starts small: the skeleton first, then content added in
+small PRs, page by page. After it, Reference follows the code, and
+Gallery and Tutorial grow when the user asks.
+
+## Acceptance test
+
+Agreed (2026-11-30):
+
+1. The manual has the four chapters, each with a landing page, in
+   three levels (chapter, page, sub-page), with folding in the sidebar.
+2. No page links to `doc/design/` or other developer documents.
+3. The Gallery shows the six scores of
+   `examples/gallery/gambangan-excerpt.nts` (`two-players`,
+   `two-players-show-duration`, `two-players-keys`,
+   `two-players-parts-color`, `two-players-parts`, `four-players`), and
+   only those for now, on pages by idea, each drawing with text and a
+   link to the file on `dev`; `tests/manual.scm` checks that the images
+   and the links exist.
+4. The Tutorial opens with installing on macOS and on Linux, a check
+   that notasi works straight after cloning, and setting up a folder
+   of your own with a `notasi` command that works anywhere; a new user
+   can follow it on a Mac, or a Linux machine, with nothing installed.
+5. The Tutorial takes the reader through Gambangan, from the first part
+   to a drawn score, with its own files in `examples/manual/`. Baris is
+   later.
+6. Every form, score setting and command option that works now has a
+   Reference page, and the error messages are split into pages by
+   topic.
+7. `make check` and `make manual` pass, in CI too, and the manual is
+   published from `dev` (ADR 0077).
+
+## Design ideas
+
+Thinking, not the design (ADRs 0023, 0024). From the discussion of
+2026-11-30, in [`design_ideas/`](design_ideas/):
+
+- [The structure](design_ideas/2026-11-30-structure.md): chapters,
+  levels, names, Reference and Emacs, no links to the design docs.
+- [The gallery](design_ideas/2026-11-30-gallery.md): images with
+  text, and links to the `.nts` files.
+- [The tutorial](design_ideas/2026-11-30-tutorial.md): two worked
+  pieces.
+- [Getting started](design_ideas/2026-11-30-getting-started.md):
+  installing on macOS and Linux, checking it works, and a folder of your own.
+- [The process](design_ideas/2026-11-30-process.md): how the manual
+  is built, and kept up, without much ceremony.
+
+## Decided
+
+The manual isn't in `doc/design/`, so there is no promotion: ADR 0076
+(the structure, and building without milestones), ADR 0077 (published
+from `dev`), the outline in `doc/manual/STYLE.md` and the manual rules
+in CLAUDE.md, in one PR. Settled with the user (2026-11-30), beyond
+the design ideas:
+
+- **Publishing:** the manual is deployed from `dev`, and gallery links
+  point to `dev` (ADR 0077); `-dev` tags go on as before.
+- **Gallery:** the six scores of `gambangan-excerpt.nts`, their
+  captions drawn from the file's "Example 1-6" comments and shaped with
+  the user. One page per idea, not per piece, so a page can later mix
+  pieces: for now, for example, onsets and durations; key numbers and
+  markers; compact rows; four players.
+- **Tutorial:** getting started and Gambangan in this iteration; Baris
+  later. The tutorial has its own step-by-step files in
+  `examples/manual/`, ending at a file that matches the gallery's
+  two-player Gambangan, which its last step links to.
+- **Reference:** written page by page, after the skeleton.
+
+## Work
+
+No milestones (ADR 0076): small `doc/manual-…` PRs, each read by the
+user in the built manual before it is merged.
+
+1. `doc/manual-plan`: this README, ADRs 0076 and 0077, `STYLE.md`,
+   CLAUDE.md, the manual published from `dev`.
+2. `doc/manual-skeleton`: the four chapters with landing pages and
+   folding; today's pages moved into Reference and Writing in Emacs;
+   the links to the design docs removed; `make manual` copying the
+   gallery's images and `tests/manual.scm` checking them and the
+   gallery's links; the first gallery page; the first tutorial page.
+3. Getting started: installing on macOS and Linux, checking it works,
+   a folder of your own.
+4. The Gambangan tutorial.
+5. Reference, an area at a time: notation, score settings, the
+   command, templates, error messages by topic.
+
+Then Verify: the acceptance test, and `/doc-audit`.

@@ -51,22 +51,33 @@ show it, then show what comes out.
   committed ones; see CLAUDE.md), and `make manual` copies them.
 - **No internals.** Don't mention Guile, modules, records or the JSON
   file, except on pages about installing or running notasi.
-- **Link to the full rules** in the notation reference
-  (`https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md`)
-  rather than repeating every detail.
+- **No links to developer documents** (ADR 0076): never to
+  `doc/design/`, the ADRs or `CONTRIBUTING.md`. A teaching page links
+  to its Reference page for the full rules.
+- **Gallery links** point to the piece's file on `dev` (ADR 0077):
+  `https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/NAME.nts`.
+- **Chapter**, not part or section, for the manual's own divisions:
+  part and section are notasi's terms (glossary).
 - British spelling (colour, centre), matching the rest of the repository.
 - Manual typography follows Hugo Book: system font stack, no web fonts; see `theme/custom.css`.
 
 ## Outline
 
-Where pages go as features arrive. Add a page to `src/SUMMARY.md` only
-when it is written.
+Four chapters after the introduction (ADR 0076), each with a landing
+page saying what it is for. Three levels: chapter, page, sub-page; the
+sidebar folds. Add a page to `src/SUMMARY.md` only when it is written.
 
-1. Introduction
-2. Getting started: installing, your first piece
-3. Scales, strokes and instruments
-4. Writing music: steps and pulses, notes and octaves, rests and holds,
-   chords, several parts on one instrument
-5. Templates: using `(use gong-kebyar)`, writing your own
-6. Drawing a score (once rendering exists)
-7. When something goes wrong: common error messages
+1. **Gallery**: drawings that show what notasi can do, from
+   `examples/gallery/`, one page per piece, each drawing with text and a
+   link to its `.nts` file. Changes only when the user asks.
+2. **Tutorial**: getting started (installing on macOS and Linux,
+   checking it works, a folder of your own), then worked pieces, each
+   built up page by page from files in `examples/manual/`. Changes only
+   when the user asks.
+3. **Reference**: the full rules a user needs: the notation, one page
+   or sub-page per form; score settings; the `notasi` command and its
+   options; the templates; error messages, one sub-page per topic.
+   Follows the code: a change users can see updates its Reference page
+   in the same PR.
+4. **Writing in Emacs**: installing the package, the mode and the
+   preview.
