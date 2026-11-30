@@ -111,7 +111,7 @@ See [its README](../iterations/06-readme-workflow/README.md).
 `feat/readme-sync`, the `/readme-sync` skill and a README step in
 `/doc-audit`, was dropped (ADR 0068).
 
-### Iteration 7: sections and octaves
+### Iteration 7: sections and octaves (done, tagged v0.7.0-dev)
 
 See [its README](../iterations/07-sections-and-octaves/README.md).
 
