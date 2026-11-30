@@ -1,6 +1,6 @@
 # 05 — Typst backend and JSON contract
 
-Status: implemented (iterations 2 to 5). Implemented (v1, all three
+Status: implemented (iterations 2 to 5, and 7). Implemented (v1, all three
 slices, see "Slices"): the JSON writer, figure files, the entry file,
 running Typst, `render-piece`, the template and the `notasi render`
 command; contract version 2 (ADR 0036) with the template's header rows
@@ -33,12 +33,11 @@ template's annotation row (ADRs 0057, 0059), without overlays, since
 `feat/save-piece`. The template's look reviewed in `feat/gallery`: no
 bold but the standalone title, a line between an annotation row and
 its group's rows, the last pulse closed on its right, and subtler
-part-marker defaults: iteration 5's backend is built.
-
-**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-the command line and `render-piece` for files with several pieces
-(ADR 0071), and `--save-piece` writing one file per piece (ADR 0075).
-The JSON contract stays version 4 and the template doesn't change.
+part-marker defaults: iteration 5's backend is built. The command line
+and `render-piece` for files with several pieces (ADR 0071), and
+`--save-piece` writing one file per piece (ADR 0075), since iteration
+7's `feat/several-pieces`. The JSON contract stays version 4 and the
+template doesn't change.
 
 ## Responsibility
 
@@ -728,9 +727,17 @@ that it has its image.
 
 ## Iteration 7
 
-**Planned** (ADRs 0071, 0075), agreed and not built. The figure, the
-JSON contract (version 4) and the template don't change: sections and
-`:show-duration` are the reader's and layout's (03, 04).
+**Implemented** (ADRs 0071, 0075) since `feat/several-pieces`. The
+figure, the JSON contract (version 4) and the template don't change:
+sections and `:show-duration` are the reader's and layout's (03, 04).
+
+- **`file-scores`** (exported by `(notasi typst)`) gives a file's
+  scores, as (PIECE . SCORE), in the order below; the command and
+  `render-piece` use it. Decided for `feat/several-pieces`
+  (2026-11-30): **`--one-file`** draws every score of the file into the
+  one PDF, each with its piece, through `(render-scores-one-file
+  pieces+scores out-path #:key keep-in)`; `render-one-file` keeps its
+  interface.
 
 - **Reading.** `render-piece`, `notasi render` and `--list` read a file
   with `read-pieces-file` (03), and draw each score with the piece that

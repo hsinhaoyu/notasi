@@ -1,6 +1,6 @@
 # 04 — Layout
 
-Status: implemented (iterations 2, 3 and 5): iteration 2's milestone 2, all five slices
+Status: implemented (iterations 2, 3, 5 and 7): iteration 2's milestone 2, all five slices
 (`feat/scores-form`, `feat/scores-contract`, `feat/scores-rows`,
 `feat/scores-overlays`, `feat/scores-range`, see "Slices (iteration
 2)"). `layout-score` lays out a score as contract version 4. "Note
@@ -23,11 +23,9 @@ the overlays (ADR 0057), completing contract version 4 (ADR 0059),
 since `feat/collapsed-annotation`: iteration 5's layout is
 implemented. Text colour at 4.5:1 contrast, since note text stopped
 being bold, in `feat/gallery`. `:show-duration` (ADR 0074), drawn
-from each member's setting, since iteration 7's `feat/show-duration`.
-
-**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-the golden figures of files with several pieces (ADR 0071). The contract
-stays version 4.
+from each member's setting, since iteration 7's `feat/show-duration`;
+the golden figures of files with several pieces (ADR 0071) since
+`feat/several-pieces`. The contract stays version 4.
 
 Everything in this document is **Implemented** unless it says otherwise.
 
@@ -533,8 +531,8 @@ row, pulse lines don't, and the group's frame encloses it (05).
 
 ## Iteration 7
 
-**Planned** (ADRs 0071, 0073, 0074), agreed and not built. The records
-are 02's ("Iteration 7"). The contract doesn't change: it stays version
+**Implemented** (ADRs 0071, 0073, 0074), in iteration 7's milestones.
+The records are 02's ("Iteration 7"). The contract doesn't change: it stays version
 4, since layout already writes one-column events for strokes. Every
 existing figure is unchanged: the defaults draw as today, and no
 existing score's step changes when strokes add only their starts to it
