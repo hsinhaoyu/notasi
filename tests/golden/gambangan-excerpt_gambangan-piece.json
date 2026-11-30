@@ -245,7 +245,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 33
+        "line": 35
       }
     },
     {
@@ -256,7 +256,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 39
+        "line": 41
       }
     }
   ],
@@ -268,7 +268,7 @@
       "events": [
         {
           "start": 0,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -288,7 +288,7 @@
         },
         {
           "start": "3/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -298,7 +298,7 @@
         },
         {
           "start": "9/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -313,12 +313,12 @@
         },
         {
           "start": "13/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
@@ -343,38 +343,38 @@
         },
         {
           "start": "11/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
           "start": 6,
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": "25/4",
-          "dur": "1/4",
-          "notes": ["deng3"]
+          "dur": "1/2",
+          "notes": ["ding3"]
         },
         {
           "start": "27/4",
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": 7,
-          "dur": "1/4",
-          "notes": ["deng3"]
+          "dur": "1/2",
+          "notes": ["ding3"]
         },
         {
           "start": "15/2",
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": "31/4",
           "dur": "1/4",
-          "notes": ["deng3"]
+          "notes": ["ding3"]
         }
       ],
       "spans": [
@@ -391,7 +391,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 46
+        "line": 48
       }
     },
     {
@@ -406,7 +406,7 @@
         },
         {
           "start": "1/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -416,7 +416,7 @@
         },
         {
           "start": "5/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -426,7 +426,7 @@
         },
         {
           "start": 2,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -451,7 +451,7 @@
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -461,7 +461,7 @@
         },
         {
           "start": "9/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -471,7 +471,7 @@
         },
         {
           "start": "21/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -481,7 +481,7 @@
         },
         {
           "start": 6,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -501,7 +501,7 @@
         },
         {
           "start": "15/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         }
       ],
@@ -519,7 +519,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 47
+        "line": 49
       }
     },
     {
@@ -603,12 +603,12 @@
             {
               "part": "sangsih",
               "label": "sangsih",
-              "show_duration": true
+              "show_duration": false
             },
             {
               "part": "polos",
               "label": "polos",
-              "show_duration": true
+              "show_duration": false
             }
           ],
           "note_label": "none",
@@ -666,12 +666,12 @@
             {
               "part": "sangsih",
               "label": "Sangsih",
-              "show_duration": true
+              "show_duration": false
             },
             {
               "part": "polos",
               "label": "Polos",
-              "show_duration": true
+              "show_duration": false
             }
           ],
           "note_label": "pitch-display-name",
@@ -729,12 +729,12 @@
             {
               "part": "sangsih",
               "label": "sangsih",
-              "show_duration": true
+              "show_duration": false
             },
             {
               "part": "polos",
               "label": "polos",
-              "show_duration": true
+              "show_duration": false
             }
           ],
           "note_label": "none",

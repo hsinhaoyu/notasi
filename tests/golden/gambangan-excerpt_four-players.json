@@ -25,224 +25,9 @@
       "lines": ["none", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none"],
       "groups": [
         {
-          "label": "sangsih",
-          "subtitle": null,
-          "rows": ["e3", "o3", "i3"],
-          "key_numbers": null,
-          "voices": [
-            {
-              "name": "sangsih",
-              "marker": null,
-              "events": [
-                {
-                  "start": 0,
-                  "dur": 1,
-                  "row": 1,
-                  "text": null,
-                  "fill": "#b3cde3",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 2,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 3,
-                  "dur": 1,
-                  "row": 1,
-                  "text": null,
-                  "fill": "#b3cde3",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 5,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 6,
-                  "dur": 1,
-                  "row": 1,
-                  "text": null,
-                  "fill": "#b3cde3",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 8,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 9,
-                  "dur": 1,
-                  "row": 1,
-                  "text": null,
-                  "fill": "#b3cde3",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 11,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 12,
-                  "dur": 1,
-                  "row": 1,
-                  "text": null,
-                  "fill": "#b3cde3",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 13,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 15,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 17,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 18,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 19,
-                  "dur": 1,
-                  "row": 2,
-                  "text": null,
-                  "fill": "#fbb4ae",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 21,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 22,
-                  "dur": 1,
-                  "row": 2,
-                  "text": null,
-                  "fill": "#fbb4ae",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 24,
-                  "dur": 1,
-                  "row": 2,
-                  "text": null,
-                  "fill": "#fbb4ae",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 25,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 27,
-                  "dur": 1,
-                  "row": 2,
-                  "text": null,
-                  "fill": "#fbb4ae",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 28,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 30,
-                  "dur": 1,
-                  "row": 2,
-                  "text": null,
-                  "fill": "#fbb4ae",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 31,
-                  "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                }
-              ]
-            }
-          ],
-          "annotation": null,
-          "pulse_lines": true,
-          "row_lines": true
-        },
-        {
-          "label": "polos",
-          "subtitle": null,
-          "rows": ["i3", "a2", "u2"],
+          "label": "Reyong",
+          "subtitle": "four players",
+          "rows": ["u4", "e4", "o4", "i4", "a3", "u3", "e3", "o3", "i3", "a2", "u2", "e2"],
           "key_numbers": null,
           "voices": [
             {
@@ -252,7 +37,7 @@
                 {
                   "start": 1,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -261,7 +46,7 @@
                 {
                   "start": 2,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -270,7 +55,7 @@
                 {
                   "start": 4,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -279,7 +64,7 @@
                 {
                   "start": 5,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -288,7 +73,7 @@
                 {
                   "start": 7,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -297,7 +82,7 @@
                 {
                   "start": 8,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -306,7 +91,7 @@
                 {
                   "start": 10,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -315,7 +100,7 @@
                 {
                   "start": 11,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -324,7 +109,7 @@
                 {
                   "start": 13,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -333,7 +118,7 @@
                 {
                   "start": 14,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -342,7 +127,7 @@
                 {
                   "start": 15,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -351,7 +136,7 @@
                 {
                   "start": 17,
                   "dur": 1,
-                  "row": 2,
+                  "row": 10,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -360,7 +145,7 @@
                 {
                   "start": 18,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -369,7 +154,7 @@
                 {
                   "start": 20,
                   "dur": 1,
-                  "row": 2,
+                  "row": 10,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -378,7 +163,7 @@
                 {
                   "start": 21,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -387,7 +172,7 @@
                 {
                   "start": 23,
                   "dur": 1,
-                  "row": 2,
+                  "row": 10,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -396,7 +181,7 @@
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -405,7 +190,7 @@
                 {
                   "start": 26,
                   "dur": 1,
-                  "row": 2,
+                  "row": 10,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -414,7 +199,7 @@
                 {
                   "start": 27,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -423,7 +208,7 @@
                 {
                   "start": 29,
                   "dur": 1,
-                  "row": 2,
+                  "row": 10,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -432,33 +217,28 @@
                 {
                   "start": 30,
                   "dur": 1,
-                  "row": 1,
+                  "row": 9,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 }
               ]
-            }
-          ],
-          "annotation": null,
-          "pulse_lines": true,
-          "row_lines": true
-        },
-        {
-          "label": "sangsih-high",
-          "subtitle": null,
-          "rows": ["e4", "o4", "i4"],
-          "key_numbers": null,
-          "voices": [
+            },
             {
-              "name": "sangsih-high",
-              "marker": null,
+              "name": "sangsih",
+              "marker": {
+                "symbol": "dot",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": null,
+                "border_width": null
+              },
               "events": [
                 {
                   "start": 0,
                   "dur": 1,
-                  "row": 1,
+                  "row": 7,
                   "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
@@ -467,7 +247,7 @@
                 {
                   "start": 2,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -476,7 +256,7 @@
                 {
                   "start": 3,
                   "dur": 1,
-                  "row": 1,
+                  "row": 7,
                   "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
@@ -485,7 +265,7 @@
                 {
                   "start": 5,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -494,7 +274,7 @@
                 {
                   "start": 6,
                   "dur": 1,
-                  "row": 1,
+                  "row": 7,
                   "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
@@ -503,7 +283,7 @@
                 {
                   "start": 8,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -512,7 +292,7 @@
                 {
                   "start": 9,
                   "dur": 1,
-                  "row": 1,
+                  "row": 7,
                   "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
@@ -521,7 +301,7 @@
                 {
                   "start": 11,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -530,7 +310,7 @@
                 {
                   "start": 12,
                   "dur": 1,
-                  "row": 1,
+                  "row": 7,
                   "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
@@ -539,7 +319,7 @@
                 {
                   "start": 13,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -548,7 +328,7 @@
                 {
                   "start": 15,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -557,7 +337,7 @@
                 {
                   "start": 17,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -566,7 +346,7 @@
                 {
                   "start": 18,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -575,7 +355,7 @@
                 {
                   "start": 19,
                   "dur": 1,
-                  "row": 2,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -584,7 +364,7 @@
                 {
                   "start": 21,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
@@ -593,7 +373,7 @@
                 {
                   "start": 22,
                   "dur": 1,
-                  "row": 2,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -602,70 +382,59 @@
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 2,
+                  "row": 6,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 25,
                   "dur": 1,
-                  "row": 0,
+                  "row": 8,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 27,
                   "dur": 1,
-                  "row": 2,
+                  "row": 6,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 28,
                   "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 30,
-                  "dur": 1,
-                  "row": 2,
+                  "row": 8,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 31,
+                  "start": 30,
                   "dur": 1,
-                  "row": 0,
+                  "row": 6,
                   "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
+                },
+                {
+                  "start": 31,
+                  "dur": 1,
+                  "row": 8,
+                  "text": null,
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
                 }
               ]
-            }
-          ],
-          "annotation": null,
-          "pulse_lines": true,
-          "row_lines": true
-        },
-        {
-          "label": "polos-high",
-          "subtitle": null,
-          "rows": ["i4", "a3", "u3"],
-          "key_numbers": null,
-          "voices": [
+            },
             {
               "name": "polos-high",
               "marker": null,
@@ -673,7 +442,7 @@
                 {
                   "start": 1,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -682,7 +451,7 @@
                 {
                   "start": 2,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -691,7 +460,7 @@
                 {
                   "start": 4,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -700,7 +469,7 @@
                 {
                   "start": 5,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -709,7 +478,7 @@
                 {
                   "start": 7,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -718,7 +487,7 @@
                 {
                   "start": 8,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -727,7 +496,7 @@
                 {
                   "start": 10,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -736,7 +505,7 @@
                 {
                   "start": 11,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -745,7 +514,7 @@
                 {
                   "start": 13,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -754,7 +523,7 @@
                 {
                   "start": 14,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -763,7 +532,7 @@
                 {
                   "start": 15,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
@@ -772,7 +541,7 @@
                 {
                   "start": 17,
                   "dur": 1,
-                  "row": 2,
+                  "row": 5,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -781,7 +550,7 @@
                 {
                   "start": 18,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -790,7 +559,7 @@
                 {
                   "start": 20,
                   "dur": 1,
-                  "row": 2,
+                  "row": 5,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -799,7 +568,7 @@
                 {
                   "start": 21,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -808,7 +577,7 @@
                 {
                   "start": 23,
                   "dur": 1,
-                  "row": 2,
+                  "row": 5,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -817,7 +586,7 @@
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -826,7 +595,7 @@
                 {
                   "start": 26,
                   "dur": 1,
-                  "row": 2,
+                  "row": 5,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -835,7 +604,7 @@
                 {
                   "start": 27,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
@@ -844,7 +613,7 @@
                 {
                   "start": 29,
                   "dur": 1,
-                  "row": 2,
+                  "row": 5,
                   "text": null,
                   "fill": "#decbe4",
                   "text_color": "#222222",
@@ -853,98 +622,219 @@
                 {
                   "start": 30,
                   "dur": 1,
-                  "row": 1,
+                  "row": 4,
                   "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 }
               ]
-            }
-          ],
-          "annotation": null,
-          "pulse_lines": true,
-          "row_lines": true
-        },
-        {
-          "label": "kempli",
-          "subtitle": null,
-          "rows": ["K"],
-          "key_numbers": null,
-          "voices": [
+            },
             {
-              "name": "kempli",
-              "marker": null,
+              "name": "sangsih-high",
+              "marker": {
+                "symbol": "dot",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": null,
+                "border_width": null
+              },
               "events": [
                 {
                   "start": 0,
                   "dur": 1,
-                  "row": 0,
+                  "row": 2,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 4,
+                  "start": 2,
                   "dur": 1,
-                  "row": 0,
+                  "row": 1,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 3,
+                  "dur": 1,
+                  "row": 2,
+                  "text": null,
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 5,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 6,
+                  "dur": 1,
+                  "row": 2,
+                  "text": null,
+                  "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 8,
                   "dur": 1,
-                  "row": 0,
+                  "row": 1,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 9,
+                  "dur": 1,
+                  "row": 2,
+                  "text": null,
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 11,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 12,
                   "dur": 1,
-                  "row": 0,
+                  "row": 2,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 16,
+                  "start": 13,
                   "dur": 1,
-                  "row": 0,
+                  "row": 1,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 20,
+                  "start": 15,
                   "dur": 1,
-                  "row": 0,
+                  "row": 1,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 17,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 18,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 19,
+                  "dur": 1,
+                  "row": 3,
+                  "text": null,
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 21,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 22,
+                  "dur": 1,
+                  "row": 3,
+                  "text": null,
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 0,
+                  "row": 1,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 25,
+                  "dur": 1,
+                  "row": 3,
+                  "text": null,
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 27,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 28,
                   "dur": 1,
-                  "row": 0,
+                  "row": 3,
                   "text": null,
-                  "fill": "#e6e6e6",
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 30,
+                  "dur": 1,
+                  "row": 1,
+                  "text": null,
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 31,
+                  "dur": 1,
+                  "row": 3,
+                  "text": null,
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 }
@@ -958,5 +848,5 @@
       ]
     }
   ],
-  "caption": null
+  "caption": "Source: Colin McPhee (1940), doubled an octave higher."
 }

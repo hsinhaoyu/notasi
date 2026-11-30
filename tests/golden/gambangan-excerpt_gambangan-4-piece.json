@@ -245,7 +245,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 33
+        "line": 35
       }
     },
     {
@@ -256,7 +256,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 39
+        "line": 41
       }
     }
   ],
@@ -268,7 +268,7 @@
       "events": [
         {
           "start": 0,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -288,7 +288,7 @@
         },
         {
           "start": "3/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -298,7 +298,7 @@
         },
         {
           "start": "9/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -313,12 +313,12 @@
         },
         {
           "start": "13/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
@@ -343,299 +343,38 @@
         },
         {
           "start": "11/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
           "start": 6,
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": "25/4",
-          "dur": "1/4",
-          "notes": ["deng3"]
+          "dur": "1/2",
+          "notes": ["ding3"]
         },
         {
           "start": "27/4",
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": 7,
-          "dur": "1/4",
-          "notes": ["deng3"]
+          "dur": "1/2",
+          "notes": ["ding3"]
         },
         {
           "start": "15/2",
           "dur": "1/4",
-          "notes": ["ding3"]
+          "notes": ["deng3"]
         },
         {
           "start": "31/4",
           "dur": "1/4",
-          "notes": ["deng3"]
-        }
-      ],
-      "spans": [
-        {
-          "pattern": "sangsih",
-          "short": "sangsih",
-          "long": "sangsih",
-          "annotation": null,
-          "start": 0,
-          "end": 8,
-          "depth": 0
-        }
-      ],
-      "texts": [],
-      "source": {
-        "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 51
-      }
-    },
-    {
-      "name": "polos",
-      "instrument": "reyong",
-      "origin": "written",
-      "events": [
-        {
-          "start": "1/4",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "1/2",
-          "dur": "1/4",
           "notes": ["ding3"]
-        },
-        {
-          "start": 1,
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "5/4",
-          "dur": "1/4",
-          "notes": ["ding3"]
-        },
-        {
-          "start": "7/4",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": 2,
-          "dur": "1/4",
-          "notes": ["ding3"]
-        },
-        {
-          "start": "5/2",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "11/4",
-          "dur": "1/4",
-          "notes": ["ding3"]
-        },
-        {
-          "start": "13/4",
-          "dur": "1/4",
-          "notes": ["ding3"]
-        },
-        {
-          "start": "7/2",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "15/4",
-          "dur": "1/4",
-          "notes": ["ding3"]
-        },
-        {
-          "start": "17/4",
-          "dur": "1/4",
-          "notes": ["dung2"]
-        },
-        {
-          "start": "9/2",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": 5,
-          "dur": "1/4",
-          "notes": ["dung2"]
-        },
-        {
-          "start": "21/4",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "23/4",
-          "dur": "1/4",
-          "notes": ["dung2"]
-        },
-        {
-          "start": 6,
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "13/2",
-          "dur": "1/4",
-          "notes": ["dung2"]
-        },
-        {
-          "start": "27/4",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        },
-        {
-          "start": "29/4",
-          "dur": "1/4",
-          "notes": ["dung2"]
-        },
-        {
-          "start": "15/2",
-          "dur": "1/4",
-          "notes": ["dang2"]
-        }
-      ],
-      "spans": [
-        {
-          "pattern": "polos",
-          "short": "polos",
-          "long": "polos",
-          "annotation": null,
-          "start": 0,
-          "end": 8,
-          "depth": 0
-        }
-      ],
-      "texts": [],
-      "source": {
-        "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 52
-      }
-    },
-    {
-      "name": "sangsih-high",
-      "instrument": "reyong",
-      "origin": "written",
-      "events": [
-        {
-          "start": 0,
-          "dur": "1/4",
-          "notes": ["dong4"]
-        },
-        {
-          "start": "1/2",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "3/4",
-          "dur": "1/4",
-          "notes": ["dong4"]
-        },
-        {
-          "start": "5/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "3/2",
-          "dur": "1/4",
-          "notes": ["dong4"]
-        },
-        {
-          "start": 2,
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "9/4",
-          "dur": "1/4",
-          "notes": ["dong4"]
-        },
-        {
-          "start": "11/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": 3,
-          "dur": "1/4",
-          "notes": ["dong4"]
-        },
-        {
-          "start": "13/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "15/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "17/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "9/2",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "19/4",
-          "dur": "1/4",
-          "notes": ["ding4"]
-        },
-        {
-          "start": "21/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "11/2",
-          "dur": "1/4",
-          "notes": ["ding4"]
-        },
-        {
-          "start": 6,
-          "dur": "1/4",
-          "notes": ["ding4"]
-        },
-        {
-          "start": "25/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "27/4",
-          "dur": "1/4",
-          "notes": ["ding4"]
-        },
-        {
-          "start": 7,
-          "dur": "1/4",
-          "notes": ["deng4"]
-        },
-        {
-          "start": "15/2",
-          "dur": "1/4",
-          "notes": ["ding4"]
-        },
-        {
-          "start": "31/4",
-          "dur": "1/4",
-          "notes": ["deng4"]
         }
       ],
       "spans": [
@@ -656,6 +395,267 @@
       }
     },
     {
+      "name": "polos",
+      "instrument": "reyong",
+      "origin": "written",
+      "events": [
+        {
+          "start": "1/4",
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "1/2",
+          "dur": "1/2",
+          "notes": ["ding3"]
+        },
+        {
+          "start": 1,
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "5/4",
+          "dur": "1/2",
+          "notes": ["ding3"]
+        },
+        {
+          "start": "7/4",
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": 2,
+          "dur": "1/2",
+          "notes": ["ding3"]
+        },
+        {
+          "start": "5/2",
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "11/4",
+          "dur": "1/4",
+          "notes": ["ding3"]
+        },
+        {
+          "start": "13/4",
+          "dur": "1/4",
+          "notes": ["ding3"]
+        },
+        {
+          "start": "7/2",
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "15/4",
+          "dur": "1/2",
+          "notes": ["ding3"]
+        },
+        {
+          "start": "17/4",
+          "dur": "1/4",
+          "notes": ["dung2"]
+        },
+        {
+          "start": "9/2",
+          "dur": "1/2",
+          "notes": ["dang2"]
+        },
+        {
+          "start": 5,
+          "dur": "1/4",
+          "notes": ["dung2"]
+        },
+        {
+          "start": "21/4",
+          "dur": "1/2",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "23/4",
+          "dur": "1/4",
+          "notes": ["dung2"]
+        },
+        {
+          "start": 6,
+          "dur": "1/2",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "13/2",
+          "dur": "1/4",
+          "notes": ["dung2"]
+        },
+        {
+          "start": "27/4",
+          "dur": "1/4",
+          "notes": ["dang2"]
+        },
+        {
+          "start": "29/4",
+          "dur": "1/4",
+          "notes": ["dung2"]
+        },
+        {
+          "start": "15/2",
+          "dur": "1/2",
+          "notes": ["dang2"]
+        }
+      ],
+      "spans": [
+        {
+          "pattern": "polos",
+          "short": "polos",
+          "long": "polos",
+          "annotation": null,
+          "start": 0,
+          "end": 8,
+          "depth": 0
+        }
+      ],
+      "texts": [],
+      "source": {
+        "file": "examples/gallery/gambangan-excerpt.nts",
+        "line": 54
+      }
+    },
+    {
+      "name": "sangsih-high",
+      "instrument": "reyong",
+      "origin": "written",
+      "events": [
+        {
+          "start": 0,
+          "dur": "1/2",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "1/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "3/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "5/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "3/2",
+          "dur": "1/2",
+          "notes": ["dong4"]
+        },
+        {
+          "start": 2,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "9/4",
+          "dur": "1/2",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "11/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 3,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "13/4",
+          "dur": "1/2",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "15/4",
+          "dur": "1/2",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "17/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "9/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "19/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "21/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "11/2",
+          "dur": "1/2",
+          "notes": ["ding4"]
+        },
+        {
+          "start": 6,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "25/4",
+          "dur": "1/2",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "27/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 7,
+          "dur": "1/2",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "15/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "31/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        }
+      ],
+      "spans": [
+        {
+          "pattern": "sangsih",
+          "short": "sangsih",
+          "long": "sangsih",
+          "annotation": null,
+          "start": 0,
+          "end": 8,
+          "depth": 0
+        }
+      ],
+      "texts": [],
+      "source": {
+        "file": "examples/gallery/gambangan-excerpt.nts",
+        "line": 55
+      }
+    },
+    {
       "name": "polos-high",
       "instrument": "reyong",
       "origin": "written",
@@ -667,7 +667,7 @@
         },
         {
           "start": "1/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding4"]
         },
         {
@@ -677,7 +677,7 @@
         },
         {
           "start": "5/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding4"]
         },
         {
@@ -687,7 +687,7 @@
         },
         {
           "start": 2,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding4"]
         },
         {
@@ -712,7 +712,7 @@
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding4"]
         },
         {
@@ -722,7 +722,7 @@
         },
         {
           "start": "9/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang3"]
         },
         {
@@ -732,7 +732,7 @@
         },
         {
           "start": "21/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang3"]
         },
         {
@@ -742,7 +742,7 @@
         },
         {
           "start": 6,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang3"]
         },
         {
@@ -762,7 +762,7 @@
         },
         {
           "start": "15/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang3"]
         }
       ],
@@ -780,7 +780,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 54
+        "line": 56
       }
     },
     {
@@ -836,10 +836,10 @@
   ],
   "scores": [
     {
-      "name": "gambangan-4",
+      "name": "four-players",
       "title": "Gambangan (excerpt): reyong kotekan, four players",
       "subtitle": null,
-      "caption": null,
+      "caption": "Source: Colin McPhee (1940), doubled an octave higher.",
       "from": 0,
       "to": 8,
       "system_length": null,
@@ -855,135 +855,30 @@
       "cell_height": "2em",
       "groups": [
         {
-          "label": "sangsih",
-          "short": "sangsih",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "sangsih",
-              "label": "sangsih",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": null
-        },
-        {
-          "label": "polos",
-          "short": "polos",
-          "subtitle": null,
+          "label": "Reyong",
+          "short": "Reyong",
+          "subtitle": "four players",
           "labels": "first-long",
           "rows": "notes",
           "members": [
             {
               "part": "polos",
               "label": "polos",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": null
-        },
-        {
-          "label": "sangsih-high",
-          "short": "sangsih-high",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
+              "show_duration": false
+            },
             {
-              "part": "sangsih-high",
-              "label": "sangsih-high",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": null
-        },
-        {
-          "label": "polos-high",
-          "short": "polos-high",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
+              "part": "sangsih",
+              "label": "sangsih",
+              "show_duration": false
+            },
             {
               "part": "polos-high",
               "label": "polos-high",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": null
-        },
-        {
-          "label": "kempli",
-          "short": "kempli",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
+              "show_duration": false
+            },
             {
-              "part": "kempli",
-              "label": "kempli",
+              "part": "sangsih-high",
+              "label": "sangsih-high",
               "show_duration": false
             }
           ],
@@ -992,20 +887,43 @@
           "fill": "colour",
           "holds": "none",
           "annotation": null,
-          "keys": "used",
+          "keys": "all",
           "row_label_octave": true,
           "key_numbers": false,
           "row_labels": "pitch-display-name",
           "display": [],
-          "part_marker": [],
+          "part_marker": [
+            {
+              "part": "sangsih",
+              "symbol": "dot",
+              "symbol_size": null,
+              "symbol_color": null,
+              "border": null,
+              "border_width": null
+            },
+            {
+              "part": "sangsih-high",
+              "symbol": "dot",
+              "symbol_size": null,
+              "symbol_color": null,
+              "border": null,
+              "border_width": null
+            }
+          ],
           "scheme": "by-pitch",
           "palette": "pastel1",
           "colors": [],
           "background": "grid",
-          "source": null
+          "source": {
+            "file": "examples/gallery/gambangan-excerpt.nts",
+            "line": 89
+          }
         }
       ],
-      "source": null
+      "source": {
+        "file": "examples/gallery/gambangan-excerpt.nts",
+        "line": 87
+      }
     }
   ]
 }

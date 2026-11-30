@@ -187,42 +187,33 @@
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 2,
+                  "row": 0,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 25,
                   "dur": 1,
-                  "row": 0,
+                  "row": 2,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 27,
                   "dur": 1,
-                  "row": 2,
+                  "row": 0,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 28,
                   "dur": 1,
-                  "row": 0,
-                  "text": null,
-                  "fill": "#ccebc5",
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 30,
-                  "dur": 1,
                   "row": 2,
                   "text": null,
                   "fill": "#fbb4ae",
@@ -230,11 +221,20 @@
                   "continued": false
                 },
                 {
-                  "start": 31,
+                  "start": 30,
                   "dur": 1,
                   "row": 0,
                   "text": null,
                   "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 31,
+                  "dur": 1,
+                  "row": 2,
+                  "text": null,
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 }
