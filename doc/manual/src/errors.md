@@ -243,6 +243,19 @@ before it (see [Gong cycles](gong-cycles.md)).
 With a colotomy, a piece is its pickup plus whole cycles. This ugal part
 lasts 7 pulses, one short of the eight-pulse cycle.
 
+### A pickup from the end that isn't whole pulses
+
+```scheme
+{{#include ../../../examples/manual/mistakes/bad-pickup-from-end.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/bad-pickup-from-end.txt}}
+```
+
+The pickup is taken in whole pulses, from 0 up to one cycle: write
+`(from-end 1)` (see [Gong cycles](gong-cycles.md#a-pickup-from-the-end)).
+
 ### A part in two groups
 
 ```scheme

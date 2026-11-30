@@ -119,7 +119,7 @@ See [its README](../iterations/07-sections-and-octaves/README.md).
    SOURCE)` (ADR 0072)
 2. **Implemented.** `feat/show-duration`: `:show-duration` on a score, group
    and member (ADR 0074)
-3. **Planned.** `feat/pickup-from-end`: `:pickup (from-end P)`
+3. **Implemented.** `feat/pickup-from-end`: `:pickup (from-end P)`
 4. **Planned.** `feat/sections`: `section` and the piece's body (ADR
    0073); Jaya Semara rewritten with them
 5. **Planned.** `feat/several-pieces`: several pieces in a file (ADRs

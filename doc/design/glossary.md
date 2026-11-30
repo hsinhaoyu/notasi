@@ -28,7 +28,7 @@ in one sweep.
 | **colotomy** | notasi's name for one named colotomic meter: a length in pulses and the gong parts that mark it (Gold's "colotomic meter"). The word is ours, not Balinese; each length of a meter is its own colotomy | `colotomy` | meter |
 | **colotomic** | Of the gongs, kempur, kempli and the like, which mark off the cycle. A word from Western writing about gamelan | | |
 | **cycle** | One repetition of the colotomy. Cycle 1 is the first complete one | `cycle` | gongan |
-| **pickup** | Pulses before the first complete cycle, when a piece opens on the gong. Shown as cycle 0. **Planned**: `:pickup (from-end P)` takes it from the end of the music | `pickup` | |
+| **pickup** | Pulses before the first complete cycle, when a piece opens on the gong. Shown as cycle 0. `:pickup (from-end P)` takes it from the end of the music | `pickup` | |
 | **position** | A place in time: a cycle and a pulse ("cycle 2, pulse 4"), or a pulse number without a colotomy | | |
 
 ## Pitches, keys and strokes

@@ -527,7 +527,9 @@ the piece has no section record and keeps no section uses. Each part is
 one timed line over the whole piece, silent (no events) where its
 sections don't have it, so invariants 1 to 4 hold as now, and layout
 can't tell how a part was written. The pickup taken from the end,
-`(from-end P)`, gives the same `pickup` and `length` as a written one.
+`(from-end P)`, gives the same `pickup` and `length` as a written one
+(**implemented** since `feat/pickup-from-end`, in a piece without
+sections).
 
 Octaves (ADR 0072), **implemented** since `feat/repeat-octave`: a
 pattern used inside `octave` gives a
