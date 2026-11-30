@@ -618,14 +618,51 @@ the piece's own definition replaces both.
 A template holds only `scale`, `strokes`, `instrument` and `use` lines.
 Put the `part` in the piece.
 
+## Mistakes with several pieces
+
+### Two pieces without names
+
+```scheme
+{{#include ../../../examples/manual/mistakes/unnamed-piece.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/unnamed-piece.txt}}
+```
+
+A file with several pieces names each one, before its title:
+`(piece short "Gilak, once" …)` (see [Several pieces in a
+file](several-pieces.md)).
+
+### A score for a piece that doesn't exist
+
+```scheme
+{{#include ../../../examples/manual/mistakes/undefined-piece.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/undefined-piece.txt}}
+```
+
+`:piece` names a piece of the file. Here `short` is misspelt.
+
+### A score that doesn't say which piece it prints
+
+```scheme
+{{#include ../../../examples/manual/mistakes/score-without-piece.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/score-without-piece.txt}}
+```
+
+With several pieces, every score says which one it prints:
+`(score ugal :piece short …)`.
+
 ## Other messages
 
 - **no (piece TITLE ...) form**: the file has no `piece` line. Add one
   at the top.
-- **the (piece ...) form must come first**: move the `piece` line above
-  everything else.
-- **a second (piece ...) form**: a file holds one piece. Remove the
-  extra `piece` line, or put the second piece in its own file.
 - **option … given twice**: remove one of the two settings.
 - **… is already defined in this file**: two scales, stroke sets,
   instruments or parts have the same name. Rename or remove one.
