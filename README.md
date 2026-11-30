@@ -81,7 +81,7 @@ The [user manual](https://hsinhaoyu.github.io/notasi/) opens with a [gallery](ht
 ## Contributing examples
 <!-- owner: claude -->
 
-Other people's pieces go in `examples/contrib/`, one file each, by pull request.
+To share a piece, add it as a file in `examples/contrib/` and open a pull request.
 
 By adding a file to `examples/contrib/`, you license it under CC BY 4.0 and confirm you have the right to: it's your own transcription or composition, or its source allows it.
 
