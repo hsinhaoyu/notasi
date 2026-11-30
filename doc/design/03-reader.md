@@ -270,7 +270,10 @@ jaya.nts:72: part `polos`, cycle 1, pulse 3 1/2, in pattern `polos-1`
   2. Each form, in file order, must be a proper list with a known head
      symbol (`improper-form`, `unknown-form`, `group-outside-score`).
   3. The `piece` form: present, first and only once (`missing-piece`,
-     `piece-not-first`, `duplicate-piece`).
+     `piece-not-first`, `duplicate-piece`). Since `feat/several-pieces`:
+     the `piece` forms, at least one, anywhere after the templates, each
+     named when there are several (`missing-piece`, `unnamed-piece`,
+     `duplicate-definition`); see "Iteration 7", "Check order".
   4. The `piece` form's title and options (`bad-title`, the option
      kinds).
   5. Templates, as in v1: the `use` forms of the piece file
@@ -313,7 +316,8 @@ jaya.nts:72: part `polos`, cycle 1, pulse 3 1/2, in pattern `polos-1`
 - Which line an error reports:
   - The line of the list to blame: the form, or the list inside it
     (a pitch, a group, a member, a `rep`, a pattern use).
-  - `piece-not-first`: the first form in the file.
+  - `piece-not-first`: the first form in the file (until
+    `feat/several-pieces`, which removed the kind).
   - An atom on its own at the top level (e.g. `foo`), which has no
     position: the line where reading it stopped, i.e. where it ends.
   - `read-error`: the line where Guile stopped reading.
