@@ -762,7 +762,15 @@ from it, as definitions in merged order."
     (display ,string? . "a string")
     (damped ,string? . "a string")))
 
-(define reserved-names '(rep @ text))
+(define (reserved-name? name)
+  "Is NAME reserved, so no pitch or stroke may take it: `rep', `@',
+`text', `octave', or `x' followed by digits, which would read as a
+repeat (x2)?"
+  (or (memq name '(rep @ text octave))
+      (let ((s (symbol->string name)))
+        (and (> (string-length s) 1)
+             (char=? (string-ref s 0) #\x)
+             (string-every (string->char-set "0123456789") s 1)))))
 
 (define (parse-pitch datum set-line)
   "Build a pitch record from DATUM: a name, or (NAME :key value ...).  A
@@ -812,7 +820,7 @@ bare name has no position, so it takes SET-LINE, its scale's line."
                    (line (source-location-line (pitch-location pitch))))
               (for-each
                (lambda (n)
-                 (when (memq n reserved-names)
+                 (when (reserved-name? n)
                    (syntax-error 'reserved-name line
                                  "`~a' can't name a pitch or stroke: it is reserved"
                                  n)))

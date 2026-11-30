@@ -9,7 +9,7 @@ whole chord lasts as long as one note:
 
 - `(e2 a2)` strikes deng2 and dang2 together.
 - `(6 8)` is the same chord by number: the reyong's sixth and eighth
-  pots.
+  keys.
 - A chord can be held with `_`, like any note.
 
 You can mix names and numbers in one chord. Each note can appear only

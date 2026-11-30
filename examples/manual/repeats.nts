@@ -3,6 +3,6 @@
 (use gong-kebyar)
 
 ;; Eight pulses each: a two-pulse figure four times, and a four-pulse
-;; figure in quarter pulses twice.
+;; figure in quarter pulses twice, written with x2, short for rep 2.
 (part :instrument ugal    (rep 4  a1 o2))
-(part :instrument reyong  (rep 2  i3:1/4 _  i3 o3 | _  i3 o3 _  | o3 i3 _  o3 | i3 o3 _  i3 |))
+(part :instrument reyong  (x2  i3:1/4 _  i3 o3 | _  i3 o3 _  | o3 i3 _  o3 | i3 o3 _  i3 |))

@@ -115,6 +115,9 @@ In the Emacs package (08):
 - **Screenshots of the preview** in the manual's chapter "Writing in
   Emacs", which shows only drawn figures for now
   ([documentation](04-emacs-mode/design_ideas/2026-11-24-documentation.md)).
+- **Iteration 7's forms in notasi-mode**: `(xN ...)` isn't yet indented
+  like `rep`, nor `octave` known as a form (iteration 7's
+  `feat/repeat-octave` added them to the notation).
 
 ## Later, from iteration 5
 

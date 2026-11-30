@@ -9,13 +9,36 @@ name, so you write it once:
 ```
 
 - `(pattern norot :instrument reyong …)` names a figure for the reyong.
-  Its notes are checked against the reyong's pots, even if no part uses
+  Its notes are checked against the reyong's keys, even if no part uses
   it yet.
 - `@norot` plays the figure where you write it, in a part, in a `rep`,
   or in another pattern.
 - `(@ norot :step -1)` plays it moved one pitch down the scale: every
   `i` becomes `a`, every `o` becomes `i`. `:step 1` moves it one pitch
-  up. Notes written by number move by that many pots instead.
+  up. Notes written by number move by that many keys instead.
+
+## A pattern in another octave
+
+Many figures are played in more than one register: the kantilan plays
+the pemade's part an octave higher, and the reyong players share one
+figure between them. `(octave N @NAME)` plays a pattern N octaves up
+(or down, with a negative N), so you write the figure once:
+
+```scheme
+{{#include ../../../examples/manual/octave.nts}}
+```
+
+![The polos on the pemade and, an octave higher, on the kantilan](figures/octave.png)
+
+- `(octave 1 @polos)` plays `polos` one octave higher: `e3` becomes
+  `e4`, `o3` becomes `o4`. The lengths, rests and holds stay as they are.
+- The pattern can be written for another instrument, as `polos` is here
+  for the pemade, if both instruments use the same scale. Each moved
+  note must be on the instrument that plays it.
+- `(octave -1 (@ polos :step 1))` works too: the pattern is moved as
+  usual first, then by octaves.
+- `(octave 0 @polos)` plays a pattern for another instrument at the
+  same pitch.
 
 ## Lengths in a pattern
 
@@ -70,7 +93,8 @@ annotation row is not shown.
 ## The rules
 
 - Every pattern says which instrument it is for, with `:instrument`.
-  It can only be used on that instrument.
+  It can only be used on that instrument, except in `octave`, which
+  plays it on any instrument with the same scale.
 - A pattern's name can't start with `:` or `@`.
 - A pattern can use other patterns, but not itself.
 - `|` and `||` inside a pattern are checked where it is used.

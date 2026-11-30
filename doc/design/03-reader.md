@@ -8,7 +8,8 @@ kept for later iterations. Tests in `tests/reader.scm`. The **[parts]**
 cases (ADR 0038) since iteration 3's `feat/syntax`, tests in
 `tests/syntax.scm`. The **[score-options]** cases and step 12's new
 settings since `feat/drawing-header`, `feat/drawing-lines` and
-`feat/drawing-rows` and `feat/drawing-output`.
+`feat/drawing-rows` and `feat/drawing-output`. Iteration 7 in part:
+`(xN ...)` and `(octave N ...)` (ADR 0072) since `feat/repeat-octave`.
 
 Everything in this document is **Implemented** unless it says
 otherwise. Since slices 1 and 2: steps 1, 2, 3 to 7, step 9 for
@@ -35,11 +36,15 @@ parts after the members (ADR 0056). Since `feat/collapsed-annotation`:
 the annotation row, pattern annotations and `(text ...)` (`bad-text`),
 `:pattern-names` and `:pattern-level` unknown keys, and
 `pattern-names-overlap` removed (ADR 0057). Iteration 5's reader is
-built; see "Iteration 5".
+built; see "Iteration 5". Since iteration 7's `feat/repeat-octave`:
+`(xN ...)` and `(octave N ...)` in step 9, with the shift applied as
+each note is struck, so a range error has the note's time and the full
+chain of uses; the reserved names; and the error cases under "`xN`" and
+"Octaves".
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
 several pieces in a file and `read-pieces-file` (ADR 0071), sections and
-the piece's body (ADR 0073), `(xN ...)`, `(octave N ...)` (ADR 0072),
+the piece's body (ADR 0073),
 `:pickup (from-end P)` and `:show-duration` (ADR 0074), with the error
 cases tagged **[iteration 7]**.
 
@@ -396,7 +401,8 @@ All at the line of the list that holds the option.
   `duplicate-pitch`. Pitch name or alias ending in a digit (scales
   only): `pitch-ends-in-digit`.
 - [syntax] A pitch or stroke called `rep` or `@`, by name or alias:
-  `reserved-name`. [iteration 5] `text` too.
+  `reserved-name`. [iteration 5] `text` too. [iteration 7] `octave`,
+  and `x` followed by digits (`x2`), too.
 - [v1] Instrument notes: `unknown-note`, `notes-not-ascending`,
   `duplicate-note`, at the instrument's line, as in v1. An instrument
   with an option (v1's `show-names`) is `bad-form`: instruments take
@@ -781,7 +787,11 @@ as before and gives the same piece, so its figures don't change.
 
 ### Steps
 
-What changes in each step; steps 1, 3, 5, 7 and 8 are as they are.
+What changes in each step; steps 1, 3, 5 and 7 are as they are.
+
+- **Step 8** checks an `octave` in a pattern's body: its shape, and
+  its source pattern, when known, for strokes and scale (see "Step 9,
+  tokens"), **implemented** since `feat/repeat-octave`.
 
 - **Step 2** knows `section` as a head.
 - **Step 4**: `piece`'s positional arguments are an optional NAME, a
@@ -791,7 +801,8 @@ What changes in each step; steps 1, 3, 5, 7 and 8 are as they are.
   parts and then its scores.
 - **Steps 9 to 13 run once per piece**, in file order. Definitions are
   checked once, before the first piece.
-- **Step 9, tokens** (`(notasi expand)`):
+- **Step 9, tokens** (`(notasi expand)`), **implemented** since
+  `feat/repeat-octave`:
   - `(xN TOKEN ...)` is read exactly as `(rep N TOKEN ...)`, N the
     digits after `x`.
   - `(octave N SOURCE)`: SOURCE, one pattern use, is expanded on the
@@ -801,6 +812,24 @@ What changes in each step; steps 1, 3, 5, 7 and 8 are as they are.
     scale. The span is recorded as for any use. A pattern of strokes, a
     different scale, and a note the instrument doesn't have are errors
     at the use.
+  - Decided for `feat/repeat-octave` (2026-11-30):
+    - **The step in force carries in.** Inside a moved pattern, `(@
+      outer :step 1)`, an `octave` in `outer` expands its source with
+      that step (plus the source's own `:step`), applied on the source
+      pattern's instrument, before the shift: a moved pattern moves
+      everything in it.
+    - **Depth.** `octave` is not a pattern and adds no level: the
+      source's span has the depth it would have if written without
+      `octave`.
+    - **Where a pattern is defined** (step 8), an `octave` in its body
+      is checked for its shape (`bad-octave`), and its source pattern,
+      when known, for strokes (`octave-of-strokes`) and scale
+      (`wrong-scale`, against the pattern's instrument). The range is
+      checked where the pattern is used.
+    - **Lines.** `bad-octave` is reported at the `octave` list's line
+      (`expansion-error-line`), as `bad-rep` is; `octave-of-strokes`,
+      `wrong-scale` and `moved-note-out-of-range` at the part's line,
+      as `wrong-instrument` is.
 - **Step 9, sections**: a piece with a body builds each part as one
   line of tokens: for each section in the body, written out with its
   repeats, the tokens of the part's `part` form in that section, or a
@@ -897,7 +926,7 @@ The pickup:
 - With `(from-end P)`, a part that is not whole cycles:
   `incomplete-cycle`, at the part.
 
-`xN`:
+`xN` (**implemented** since `feat/repeat-octave`):
 
 - `(xN ...)` with N not a whole number from 1 (`x0`), or no tokens:
   `bad-rep`, at its line. `x` followed by anything but digits (`xa`) is
@@ -905,7 +934,7 @@ The pickup:
 - A stroke called `x` followed by digits (`x2`), or a pitch or stroke
   called `octave`: `reserved-name`.
 
-Octaves:
+Octaves (**implemented** since `feat/repeat-octave`):
 
 - An `octave` that is not `(octave N SOURCE)`, with N an exact integer
   and SOURCE one `@NAME` or `(@ NAME ...)`: `bad-octave`, at its line.

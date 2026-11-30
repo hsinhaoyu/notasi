@@ -8523,6 +8523,296 @@ NAME, sorted by start then depth, or #f."
           "(score s" "  (group \"R\" :annotation-part ugal polos)"
           "  (group \"N\" nope))"))))
 
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/repeat-octave: `(xN TOKEN ...)`,
+;;; `(octave N SOURCE)` and their reserved names. Written from
+;;; 01-notation.md ("Tokens", "Durations", `scale`, `strokes`,
+;;; "pattern", "Octaves"), 02-piece.md ("Iteration 7", "Octaves"),
+;;; 03-reader.md ("Iteration 7", "Step 9, tokens" and its bullets
+;;; decided for feat/repeat-octave; the error cases "`xN`" and
+;;; "Octaves"), ADRs 0029 and 0072; not from the implementation.
+;;; Choices made where the docs are not explicit:
+;;; - octave-of-strokes and wrong-scale at a use list no uses (the
+;;;   offending token is the use, as for wrong-instrument);
+;;;   moved-note-out-of-range lists the source pattern, as for `:step`.
+;;; - Where a pattern is defined, octave-of-strokes and wrong-scale are
+;;;   at the pattern form's line (as wrong-instrument is there), part #f,
+;;;   time within the pattern; bad-octave at the octave list's line.
+;;; - A stroke alias `x2`, and a pitch alias `octave`, are reserved-name,
+;;;   as an alias `rep` is. A stroke or pitch called `x` or `xa` is not
+;;;   reserved (`x` is not followed by digits).
+
+(define oct-lines
+  (list "(piece \"Octaves\")"                                          ; 1
+        "(use gong-kebyar)"                                            ; 2
+        "(scale pelog ding dong deng deung dung dang daing)"           ; 3
+        "(instrument gender pelog ding2 dong2 deng2 deung2)"           ; 4
+        "(pattern polos :instrument pemade o3 e3 u3 a3)"               ; 5
+        "(pattern keyed :instrument pemade 1 2)"                       ; 6
+        "(pattern gongs :instrument gong G P)"                         ; 7
+        "(pattern gpat :instrument gender ding2 dong2)"                ; 8
+        "(pattern nest :instrument kantilan i4 (octave 1 @polos))"     ; 9
+        "(pattern high :instrument pemade (octave 2 @polos))"          ; 10
+        "(pattern chords :instrument pemade (o3 u3) a3)"               ; 11
+        "(pattern named :instrument pemade :short \"1\" :long \"Norot on 1\" o3 e3)" ; 12
+        "(pattern xbody :instrument pemade (x2 o3 e3))"))              ; 13
+
+(define (oct+ . more)
+  "oct-lines, then the lines MORE from line 14."
+  (apply lines (append oct-lines more)))
+
+(define (read-oct+ . more)
+  (try-read-string (apply oct+ more)))
+
+(define (oct-note-triples pc name)
+  "The events of part NAME as (START DURATION NOTE-NAMES), or #f."
+  (and pc
+       (let* ((p (part-named pc name))
+              (notes (instrument-notes (part-instrument p))))
+         (map (lambda (e)
+                (list (event-start e) (event-duration e)
+                      (map (lambda (i) (note-name (vector-ref notes i)))
+                           (event-notes e))))
+              (part-events p)))))
+
+(define (oct-part instrument tokens)
+  (string-append "(part :instrument " instrument " :name p " tokens ")"))
+
+;;; (xN TOKEN ...)
+
+(test-group "iteration 7: xN in parts"
+  (for-each
+   (match-lambda
+     ((name instrument tokens expected)
+      (test-equal name expected (part-p-events instrument tokens))))
+   (list
+    (list "(x2 ...) is (rep 2 ...)" "reyong" "(x2 1 2)"
+          '((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1))))
+    (list "notes around it" "reyong" "1 (x2 i2) 3"
+          '((0 1 (0)) (1 1 (3)) (2 1 (3)) (3 1 (2))))
+    (list "(x2 o2:1/2) is o2:1/2 o2, and a note after it is half a pulse"
+          "reyong" "(x2 o2:1/2) 3"
+          '((0 1/2 (4)) (1/2 1/2 (4)) (1 1/2 (2))))
+    (list "a lead hold" "reyong" "1 (x2 _ 2)"
+          '((0 2 (0)) (2 2 (1)) (4 1 (1))))
+    (list "nested" "gong" "(x2 G (x2 P))"
+          '((0 1 (0)) (1 1 (1)) (2 1 (1)) (3 1 (0)) (4 1 (1)) (5 1 (1))))
+    (list "over several lines" "reyong" "(x2\n  1\n  2)"
+          '((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1))))))
+  (for-each
+   (match-lambda
+     ((name expected . forms)
+      (test-equal name expected
+        (and=> (apply read-defs+ forms) piece-length))))
+   (list (list "x16" 4 "(part :instrument reyong (x16 1:1/4))")
+         (list "(x4 (x2 1) 2)" 12 "(part :instrument reyong (x4 (x2 1) 2))")
+         (list "x10, beside a rep" 20
+               "(part :instrument reyong :name a (x10 1 2))"
+               "(part :instrument reyong :name b (rep 10 1 2))")))
+  (test-equal "in a pattern's body"
+    '((0 1 (dong3)) (1 1 (deng3)) (2 1 (dong3)) (3 1 (deng3)))
+    (oct-note-triples (read-oct+ (oct-part "pemade" "@xbody")) 'p)))
+
+(test-group "iteration 7: bad-rep and unknown-token for xN"
+  (for-each
+   (match-lambda
+     ((name tokens time)
+      (test-equal name (list 'bad-rep 10 'p time)
+        (error-fields (defs+ (part-p-form "reyong" tokens))))))
+   (list (list "(x0 ...)" "(x0 a1)" 0)
+         (list "(x2) with no tokens" "(x2)" 0)
+         (list "after other tokens: where it starts" "1 2:1/2 (x0 3)" 3/2)
+         (list "nested" "(x2 1 (x0 2))" 1)))
+  (test-equal "on its own line in a multi-line part: that line"
+    '(bad-rep 12 p 2)
+    (error-fields (defs+ "(part :instrument reyong :name p"
+                         "  1 2"
+                         "  (x0 3))")))
+  (test-equal "in a pattern's body, where it is defined: its line"
+    '(bad-rep 11 #f 1)
+    (error-fields (defs+ "(pattern a :instrument reyong 1"
+                         "  (x0 2))")))
+  (token-tests 'unknown-token
+   (list (list "x and a letter is not xN" "reyong" "(xa i2)" 0)
+         (list "at its time" "reyong" "1 (xa i2)" 1))))
+
+(test-group "iteration 7: reserved-name: xN and octave"
+  (table-tests 'reserved-name
+   (list (list "a stroke called x2" 2
+               (lines "(piece \"P\")" "(strokes k G x2)"))
+         (list "a stroke called x16" 2
+               (lines "(piece \"P\")" "(strokes k G x16)"))
+         (list "a listed stroke called x2: its own line" 3
+               (lines "(piece \"P\")" "(strokes k G" "  (x2 :display \"x\"))"))
+         (list "a stroke alias x2" 2
+               (lines "(piece \"P\")" "(strokes k (G :alias x2))"))
+         (list "a bare pitch called octave: the scale's line" 2
+               (lines "(piece \"P\")" "(scale s ding" "  octave)"))
+         (list "a listed pitch called octave: its own line" 3
+               (lines "(piece \"P\")" "(scale s ding" "  (octave :alias v))"))
+         (list "an alias octave" 3
+               (lines "(piece \"P\")" "(scale s ding" "  (dong :alias octave))"))
+         (list "a stroke called octave" 2
+               (lines "(piece \"P\")" "(strokes k G octave)"))
+         (list "a stroke alias octave" 2
+               (lines "(piece \"P\")" "(strokes k (G :alias octave))"))))
+  (test-assert "a stroke called x or xa is not reserved"
+    (piece? (try-read-string "(piece \"P\")" "(strokes k G x xa)")))
+  (test-assert "a pitch called x is not reserved"
+    (piece? (try-read-string "(piece \"P\")" "(scale s ding x)"))))
+
+;;; (octave N SOURCE)
+
+(test-group "iteration 7: octave in parts"
+  (test-assert "the fixture reads: an octave out of range is not checked where defined"
+    (piece? (read-oct+ (oct-part "pemade" "o3"))))
+  (for-each
+   (match-lambda
+     ((name instrument tokens expected)
+      (test-equal name expected
+        (oct-note-triples (read-oct+ (oct-part instrument tokens)) 'p))))
+   (list
+    (list "on another instrument with the same scale, an octave up" "kantilan"
+          "(octave 1 @polos)"
+          '((0 1 (dong4)) (1 1 (deng4)) (2 1 (dung4)) (3 1 (dang4))))
+    (list "key numbers are the pattern's instrument's keys" "reyong"
+          "(octave 1 @keyed)" '((0 1 (dong3)) (1 1 (deng3))))
+    (list "N = 0 on the pattern's own instrument" "pemade" "(octave 0 @polos)"
+          '((0 1 (dong3)) (1 1 (deng3)) (2 1 (dung3)) (3 1 (dang3))))
+    (list "N = 0 on another instrument" "reyong" "(octave 0 @polos)"
+          '((0 1 (dong3)) (1 1 (deng3)) (2 1 (dung3)) (3 1 (dang3))))
+    (list "N negative" "jublag" "(octave -1 @polos)"
+          '((0 1 (dong2)) (1 1 (deng2)) (2 1 (dung2)) (3 1 (dang2))))
+    (list "chords shift too" "kantilan" "(octave 1 @chords)"
+          '((0 1 (dong4 dung4)) (1 1 (dang4))))
+    (list "the source (@ NAME :step N)" "kantilan" "(octave 1 (@ polos :step 1))"
+          '((0 1 (deng4)) (1 1 (dung4)) (2 1 (dang4)) (3 1 (ding5))))
+    (list "in a pattern's body" "kantilan" "@nest"
+          '((0 1 (ding4)) (1 1 (dong4)) (2 1 (deng4)) (3 1 (dung4)) (4 1 (dang4))))
+    (list "the step in force carries in" "kantilan" "(@ nest :step 1)"
+          '((0 1 (dong4)) (1 1 (deng4)) (2 1 (dung4)) (3 1 (dang4)) (4 1 (ding5))))
+    (list "in xN" "kantilan" "(x2 (octave 1 @polos))"
+          '((0 1 (dong4)) (1 1 (deng4)) (2 1 (dung4)) (3 1 (dang4))
+            (4 1 (dong4)) (5 1 (deng4)) (6 1 (dung4)) (7 1 (dang4))))
+    (list "the part's duration after it is as before" "kantilan"
+          "o4:1/2 (octave 1 @polos) i4"
+          '((0 1/2 (dong4)) (1/2 1 (dong4)) (3/2 1 (deng4)) (5/2 1 (dung4))
+            (7/2 1 (dang4)) (9/2 1/2 (ding4))))))
+  (test-equal "the piece's length" 8
+    (and=> (read-oct+ (oct-part "kantilan" "(x2 (octave 1 @polos))"))
+           piece-length)))
+
+(test-group "iteration 7: octave spans"
+  (for-each
+   (match-lambda
+     ((name tokens expected)
+      (test-equal name expected
+        (and=> (read-oct+ (oct-part "kantilan" tokens))
+               (lambda (pc) (part-span-rows pc 'p))))))
+   (list
+    (list "a span for the source use" "i4 (octave 1 @polos)"
+          '((polos "polos" "polos" 1 5 0)))
+    (list "the pattern's names" "(octave 1 @named)"
+          '((named "1" "Norot on 1" 0 2 0)))
+    (list "names given at the use" "(octave 1 (@ named :short \"6\" :long \"Norot on 6\"))"
+          '((named "6" "Norot on 6" 0 2 0)))
+    (list "octave adds no level: inside a pattern, depth 1" "@nest"
+          '((nest "nest" "nest" 0 5 0) (polos "polos" "polos" 1 5 1)))
+    (list "in xN: one span per repetition" "(x2 (octave 1 @polos))"
+          '((polos "polos" "polos" 0 4 0) (polos "polos" "polos" 4 8 0)))))
+  (test-equal "the span's pattern is written for another instrument" 'pemade
+    (and=> (read-oct+ (oct-part "kantilan" "(octave 1 @polos)"))
+           (lambda (pc)
+             (instrument-name
+              (pattern-instrument
+               (pattern-span-pattern (car (part-spans (part-named pc 'p))))))))))
+
+(test-group "iteration 7: bad-octave, at the octave list's line"
+  (for-each
+   (match-lambda
+     ((name octave)
+      (test-equal name '(bad-octave 15 p 1 ())
+        (use-error (oct+ "(part :instrument kantilan :name p i4"        ; 14
+                         (string-append "  " octave ")"))))))           ; 15
+   (list (list "no N and no source" "(octave)")
+         (list "no source" "(octave 1)")
+         (list "two sources" "(octave 1 @polos @polos)")
+         (list "a list of tokens" "(octave 1 o3 i3 @polos)")
+         (list "N a fraction" "(octave 1/2 @polos)")
+         (list "N inexact" "(octave 1.5 @polos)")
+         (list "N a symbol" "(octave x @polos)")))
+  (test-equal "on the part's line when written there" '(bad-octave 14 p 1 ())
+    (use-error (oct+ "(part :instrument kantilan :name p i4 (octave 1))"))))
+
+(test-group "iteration 7: octave errors at the use"
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (use-error (apply oct+ more)))))
+   (list
+    (list "octave-of-strokes on a pitched instrument"
+          '(octave-of-strokes 14 p 1 ())
+          (oct-part "kantilan" "i4 (octave 1 @gongs)"))
+    (list "octave-of-strokes on the pattern's own instrument"
+          '(octave-of-strokes 14 p 1 ())
+          (oct-part "gong" "G (octave 0 @gongs)"))
+    (list "octave-of-strokes: the part's line" '(octave-of-strokes 14 p 1 ())
+          "(part :instrument kantilan :name p i4" "  (octave 1 @gongs))")
+    (list "wrong-scale" '(wrong-scale 14 p 0 ())
+          (oct-part "kantilan" "(octave 0 @gpat)"))
+    (list "wrong-scale: the part's line" '(wrong-scale 14 p 1 ())
+          "(part :instrument kantilan :name p i4" "  (octave 0 @gpat))")
+    (list "moved-note-out-of-range: the last note" '(moved-note-out-of-range 14 p 3 ((polos . 5)))
+          (oct-part "reyong" "(octave 1 @polos)"))
+    (list "moved-note-out-of-range on the pattern's own instrument"
+          '(moved-note-out-of-range 14 p 0 ((polos . 5)))
+          (oct-part "pemade" "(octave 1 @polos)"))
+    (list "moved-note-out-of-range: down" '(moved-note-out-of-range 14 p 0 ((polos . 5)))
+          (oct-part "jublag" "(octave -2 @polos)"))
+    (list "moved-note-out-of-range: the chain of uses"
+          '(moved-note-out-of-range 14 p 1 ((polos . 5) (high . 10)))
+          (oct-part "pemade" "i3 @high"))
+    (list "moved-note-out-of-range: the part's line"
+          '(moved-note-out-of-range 14 p 1 ((polos . 5) (high . 10)))
+          "(part :instrument pemade :name p i3" "  @high)")
+    (list "undefined-pattern" '(undefined-pattern 14 p 0 ())
+          (oct-part "kantilan" "(octave 1 @nope)"))
+    (list "outside octave, a pattern for another instrument: wrong-instrument"
+          '(wrong-instrument 14 p 0 ())
+          (oct-part "kantilan" "@polos"))
+    (list "outside octave, with operators: wrong-instrument"
+          '(wrong-instrument 14 p 0 ())
+          (oct-part "kantilan" "(@ polos :step 1)"))
+    (list ":octave stays unknown-option, at the (@ ...) line"
+          '(unknown-option 15 p 0 ())
+          "(part :instrument pemade :name p" "  (@ polos :octave 1))")
+    (list ":octave inside octave's source: unknown-option"
+          '(unknown-option 15 p 0 ())
+          "(part :instrument kantilan :name p" "  (octave 1 (@ polos :octave 1)))"))))
+
+(test-group "iteration 7: octave where a pattern is defined"
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (error-fields (apply oct+ more)))))
+   (list
+    (list "bad-octave, at its line" '(bad-octave 15 #f 1)
+          "(pattern bad :instrument kantilan i4" "  (octave 1))")
+    (list "bad-octave: N a fraction" '(bad-octave 14 #f 1)
+          "(pattern bad :instrument kantilan i4 (octave 1/2 @polos))")
+    (list "a pattern of strokes" '(octave-of-strokes 14 #f 1)
+          "(pattern bad :instrument kantilan i4 (octave 1 @gongs))")
+    (list "another scale" '(wrong-scale 14 #f 0)
+          "(pattern bad :instrument kantilan (octave 0 @gpat))")
+    (list "outside octave: wrong-instrument, as now" '(wrong-instrument 14 #f 0)
+          "(pattern bad :instrument kantilan @polos)")
+    (list "before the parts (check 11 before 13)" '(bad-octave 15 #f 0)
+          "(part :instrument kantilan :name p 99)"
+          "(pattern bad :instrument kantilan (octave))")))
+  (test-assert "the range is checked only where the pattern is used"
+    (piece? (read-oct+ "(pattern far :instrument reyong (octave 3 @polos))"
+                       (oct-part "pemade" "o3")))))
+
 (define runner (test-runner-current))
 (test-end "reader")
 

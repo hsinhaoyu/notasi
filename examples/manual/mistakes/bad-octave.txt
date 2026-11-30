@@ -1,0 +1,1 @@
+bad-octave.nts:5: part `kantilan', pulse 1: an octave is (octave N @NAME) or (octave N (@ NAME ...)), with N a whole number: (octave @polos)

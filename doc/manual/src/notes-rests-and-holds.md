@@ -52,6 +52,8 @@ is how many times:
 ```
 
 - `(rep 4 a1 o2)` plays `a1 o2` four times: eight pulses.
+- `(x2 …)` is a shorter way to write `(rep 2 …)`, and works for any
+  number: `(x4 a1 o2)` is `(rep 4 a1 o2)`.
 - Every time is the same. The notes inside start with the length that
   was in force before the `rep`, so the reyong's figure is in quarter
   pulses both times.

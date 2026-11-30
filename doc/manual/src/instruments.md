@@ -1,7 +1,7 @@
 # Instruments
 
-An instrument lists the notes it can play: the keys of a gangsa, the
-pots of a reyong, or the strokes of a drum.
+An instrument lists the notes it can play: the keys of a gangsa or a
+reyong, or the strokes of a drum.
 
 ```scheme
 {{#include ../../../examples/manual/instruments.nts}}

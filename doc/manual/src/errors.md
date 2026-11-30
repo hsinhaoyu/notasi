@@ -132,6 +132,21 @@ Notes on a pitched instrument need an octave: write `dong1`, not `dong`.
 List an instrument's notes from lowest to highest, in the order of the
 scale: `ding1 dong1 deng1`.
 
+### A name notasi keeps for itself
+
+```scheme
+{{#include ../../../examples/manual/mistakes/reserved-name.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/reserved-name.txt}}
+```
+
+A few words mean something in the music, so no pitch or stroke can
+take them: `rep`, `@`, `text`, `octave`, and `x` followed by a number,
+which would read as a repeat, `(x2 …)`. Choose another name, such as
+`xx`.
+
 ## Mistakes in parts
 
 ### Hold after a rest
@@ -361,7 +376,49 @@ Check the spelling after the `@` (see [Patterns](patterns.md)).
 ```
 
 A pattern can only be played on the instrument named by its
-`:instrument`. Write another pattern for this instrument.
+`:instrument`. Write another pattern for this instrument, or, if both
+instruments use the same scale, play it with `(octave 0 @pokok)` (see
+[Patterns](patterns.md)).
+
+### An octave without its number
+
+```scheme
+{{#include ../../../examples/manual/mistakes/bad-octave.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/bad-octave.txt}}
+```
+
+`octave` needs the number of octaves first, then one pattern:
+`(octave 1 @polos)`. The line is the line of the `octave` itself.
+
+### A note moved off the instrument
+
+```scheme
+{{#include ../../../examples/manual/mistakes/octave-out-of-range.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/octave-out-of-range.txt}}
+```
+
+Two octaves up, `deng3` becomes `deng5`, and the kantilan's highest
+key is `ding5`. Move the pattern by fewer octaves, or play it on another
+instrument.
+
+### An octave of a pattern on another scale
+
+```scheme
+{{#include ../../../examples/manual/mistakes/wrong-scale.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/wrong-scale.txt}}
+```
+
+`octave` plays a pattern on another instrument only if both use the
+same scale. Write the figure again for this instrument.
 
 ### A pulse check out of place
 

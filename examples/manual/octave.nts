@@ -1,0 +1,12 @@
+(piece "Polos in two octaves")
+
+(use gong-kebyar)
+
+;; A polos figure for the pemade, four pulses long.
+(pattern polos :instrument pemade
+  e3:1/2 o3 - o3 e3 o3 - e3 | o3 e3 - e3 o3 e3 - o3 |)
+
+;; The pemade plays it as written; the kantilan plays it an octave
+;; higher, without writing it again.
+(part :instrument pemade    @polos)
+(part :instrument kantilan  (octave 1 @polos))

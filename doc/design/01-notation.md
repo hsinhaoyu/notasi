@@ -1,6 +1,7 @@
 # 01 — Notation language
 
-Status: implemented (iterations 2, 3 and 5).
+Status: implemented (iterations 2, 3 and 5; iteration 7 in part:
+`(xN ...)` and `(octave N ...)`).
 The music below is read since milestone 1 (`feat/music`): options,
 `part`, pitches, strokes and instruments, durations, `rep`, colotomies
 and patterns; scores, groups and every printing option since
@@ -24,10 +25,12 @@ since `feat/collapsed-markers`. The annotation row, pattern annotations
 and `(text ...)`, in place of `:pattern-names` and `:pattern-level`
 (ADR 0057), since `feat/collapsed-annotation`. The removed options got
 no migration: they are unknown keys or values, errors like any other.
+`(xN ...)` and `(octave N ...)` (ADR 0072), with their reserved names,
+since iteration 7's `feat/repeat-octave`.
 
 **Planned** for iteration 7, agreed and not built: several pieces in a
 file, with piece names and `:piece` on scores (ADR 0071); `section` and
-the piece's body (ADR 0073); `(xN ...)`; `(octave N ...)` (ADR 0072);
+the piece's body (ADR 0073);
 `:pickup (from-end P)`; and `:show-duration` (ADR 0074). Every file
 written so far reads as before and gives the same figures.
 
@@ -299,8 +302,8 @@ Rules:
 - Pitch names and aliases must be unique within the scale.
 - Names and aliases must not end in a digit, so that the octave number
   in `ding2` is unambiguous.
-- No pitch may be called `rep`, `@` or `text`, which are
-  reserved list heads. **Planned**: nor `octave` (ADR 0072). `x`
+- No pitch may be called `rep`, `@`, `text` or `octave`, which are
+  reserved list heads. `x`
   followed by digits (`x2`) is reserved too, but a pitch name can't end
   in a digit anyway.
 - The reader resolves aliases: the piece always stores the pitch's own
@@ -324,9 +327,9 @@ Rules:
 - A stroke set and a scale cannot share a name, because an instrument
   refers to either by name.
 - Stroke names may end in a digit, since there is no octave number.
-- No stroke may be called `rep`, `@` or `text`. **Planned**: nor
-  `octave`, nor `x` followed by digits (`x2`, `x16`), which are reserved
-  list heads; a stroke set that defines one is an error.
+- No stroke may be called `rep`, `@`, `text` or `octave`, nor `x`
+  followed by digits (`x2`, `x16`), which are reserved list heads; a
+  stroke set that defines one is an error.
 
 ### `(instrument NAME SCALE-OR-STROKES NOTE ...)`
 
@@ -495,15 +498,15 @@ are unique within each piece, not across the file.
 | `(@ NAME :key value ...)` | Play the pattern NAME, changed by operators. |
 | `/` | Visual separator for the reader of the file; ignored, takes no time. |
 | `(text STRING)`, `(text STRING LENGTH)` | (ADR 0057). Free text, shown in an annotation row: at this point, or across LENGTH pulses from it. Takes no time. |
-| `(xN TOKEN ...)` | **Planned**. Exactly `(rep N TOKEN ...)`, for any N ≥ 1: `(x2 @polos)`, `(x4 (x2 i3) o3)`. `rep` stays. |
-| `(octave N @NAME)`, `(octave N (@ NAME :key value ...))` | **Planned** (ADR 0072). Play the pattern N octaves higher (lower when N is negative), possibly on another instrument (see `pattern`). |
+| `(xN TOKEN ...)` | Exactly `(rep N TOKEN ...)`, for any N ≥ 1: `(x2 @polos)`, `(x4 (x2 i3) o3)`. `rep` stays. |
+| `(octave N @NAME)`, `(octave N (@ NAME :key value ...))` | (ADR 0072). Play the pattern N octaves higher (lower when N is negative), possibly on another instrument (see `pattern`). |
 
 Durations:
 - A part starts with a duration of 1 pulse, so its first note sets its
   pace: `a1:2 o1 e1 i1` is four notes of two pulses.
 - Every repetition of a `rep` is identical: its body is read once, with
   the duration in force before the `rep`. After it, the duration is the
-  body's last. **Planned**: `(xN ...)` follows the same rules:
+  body's last. `(xN ...)` follows the same rules:
   `(x2 o2:1/2)` is `o2:1/2 o2`, and a note after it is also half a
   pulse. `_` at the start of its body holds the note before the form the
   first time, and the body's last note after that.
@@ -602,9 +605,9 @@ Rules:
 - **A pattern belongs to its instrument.** Its notes, key numbers and
   strokes are checked against that instrument's keys where the pattern
   is defined, even if it is never used. It can only be used in a part on
-  that instrument, or inside another pattern for it. (**Planned**, ADR
-  0072: inside `octave`, also on another instrument with the same
-  scale; see "Octaves".)
+  that instrument, or inside another pattern for it. Inside `octave`,
+  also on another instrument with the same scale (ADR 0072; see
+  "Octaves").
 - **A pattern means the same everywhere.** Its durations start at 1
   pulse unless its first token sets one, and after the pattern the
   part's duration is what it was before.
@@ -629,7 +632,7 @@ outside the instrument's range.
 
 #### Octaves
 
-**Planned** (ADR 0072). `(octave N SOURCE)` plays a pattern N octaves
+(ADR 0072.) `(octave N SOURCE)` plays a pattern N octaves
 higher, or lower when N is negative:
 
 ```scheme

@@ -10,7 +10,8 @@
 ;;; chords, durations, `_', `-', `/' and `|'.  Slice 3 (feat/music-rep):
 ;;; `rep', built on fragments (03, step 9).  Slice 5
 ;;; (feat/music-patterns): pattern uses, `:step', spans and the chain
-;;; of uses in errors.
+;;; of uses in errors.  Iteration 7's feat/repeat-octave: `(xN ...)' as
+;;; `rep', and `(octave N SOURCE)' (ADR 0072).
 
 (define-module (notasi expand)
   #:use-module (notasi piece)
@@ -224,10 +225,14 @@ FAIL is called for a bad duration."
 ;;; What expansion knows besides the tokens: the instrument and its note
 ;;; table, the meter for `||' (or #f), the patterns (an alist from name
 ;;; to (PATTERN . TOKENS)), the :step in force, the depth of pattern
-;;; uses, and whether a pattern is being checked where it is defined
-;;; (then nested patterns are not expanded and `|' is not checked).
+;;; uses, whether a pattern is being checked where it is defined
+;;; (then nested patterns are not expanded and `|' is not checked), and
+;;; the octave shifts in force: (N . INSTRUMENT) for each `octave' the
+;;; music lies in, innermost first, each moving a struck note N octaves
+;;; onto INSTRUMENT (ADR 0072).
 (define-record-type <context>
-  (make-context instrument table meter patterns step depth checking?)
+  (make-context instrument table meter patterns step depth checking?
+                shifts)
   context?
   (instrument context-instrument)
   (table      context-table)
@@ -235,7 +240,8 @@ FAIL is called for a bad duration."
   (patterns   context-patterns)
   (step       context-step)
   (depth      context-depth)
-  (checking?  context-checking?))
+  (checking?  context-checking?)
+  (shifts     context-shifts))
 
 (define (list-line datum)
   "The 1-based line Guile read DATUM, a list, from, or #f."
@@ -243,8 +249,36 @@ FAIL is called for a bad duration."
     ((? integer? line) (1+ line))
     (_ #f)))
 
+(define (repeat-count head)
+  "The N of a repeat's HEAD: `rep' gives 'rep (N follows it), `xN' its
+digits as a number (x00 is 0), anything else #f."
+  (match head
+    ('rep 'rep)
+    ((? symbol?)
+     (let ((s (symbol->string head)))
+       (and (> (string-length s) 1)
+            (char=? (string-ref s 0) #\x)
+            (string-every ascii-digit? s 1)
+            (string->number (substring s 1)))))
+    (_ #f)))
+
 (define (rep-form? token)
-  (and (pair? token) (eq? (car token) 'rep)))
+  "Is TOKEN a list headed `rep' or `xN'?"
+  (and (pair? token) (repeat-count (car token)) #t))
+
+(define (x-head? token table)
+  "Is TOKEN a list whose head is `x' and more, not a note in TABLE: a
+repeat written wrongly, like (xa 1)?"
+  (match token
+    (((? symbol? head) . _)
+     (let ((s (symbol->string head)))
+       (and (> (string-length s) 1)
+            (char=? (string-ref s 0) #\x)
+            (not (assq head table)))))
+    (_ #f)))
+
+(define (octave-form? token)
+  (and (pair? token) (eq? (car token) 'octave)))
 
 (define (text-form? token)
   (and (pair? token) (eq? (car token) 'text)))
@@ -296,15 +330,45 @@ keys."
       (let ((target (+ index step)))
         (if (and (<= 0 target) (< target size)) target (off)))))))
 
+(define (shift-note index context fail)
+  "Move the note at INDEX, on the context's instrument, through the
+octave shifts in force: each finds the note of the same pitch N octaves
+away on its instrument."
+  (let loop ((shifts (reverse (context-shifts context)))
+             (instrument (context-instrument context))
+             (index index))
+    (match shifts
+      (() index)
+      (((n . target) . rest)
+       (let ((note (vector-ref (instrument-notes instrument) index)))
+         (loop rest target
+               (or (vector-index (lambda (other)
+                                   (and (= (note-pitch other) (note-pitch note))
+                                        (= (note-octave other)
+                                           (+ n (note-octave note)))))
+                                 (instrument-notes target))
+                   (fail 'moved-note-out-of-range
+                         "moved by ~a octave~:p, note `~a' leaves instrument `~a'"
+                         n (note-name note) (instrument-name target)))))))))
+
+(define (vector-index pred v)
+  (let loop ((i 0))
+    (cond ((= i (vector-length v)) #f)
+          ((pred (vector-ref v i)) i)
+          (else (loop (1+ i))))))
+
 (define (strike-notes token context fail)
   "The sorted note indices TOKEN (a note, key number or chord) strikes,
-moved by the context's step."
+moved by the context's step, then by its octave shifts onto the part's
+instrument."
   (let* ((instrument (context-instrument context))
          (table (context-table context))
          (named (lambda (t) (symbol? t)))
          (resolve (lambda (t)
-                    (move-note (resolve-note t instrument table fail)
-                               (named t) context fail))))
+                    (shift-note
+                     (move-note (resolve-note t instrument table fail)
+                                (named t) context fail)
+                     context fail))))
     (if (pair? token)
         (begin
           (resolve-chord token instrument table fail)  ; checks the chord
@@ -433,7 +497,8 @@ own span, or #f when only checking a definition."
                                      (+ (context-step context)
                                         (or (assq-ref options 'step) 0))
                                      (1+ (context-depth context))
-                                     #f)))))
+                                     #f
+                                     (context-shifts context))))))
               (make-fragment (fragment-events fragment)
                              (fragment-checks fragment)
                              (cons (list 0 (fragment-length fragment)
@@ -445,6 +510,54 @@ own span, or #f when only checking a definition."
                              (fragment-lead fragment)
                              (fragment-last fragment)
                              (fragment-uses fragment)))))))))
+
+;;; ------------------------------------------------------------------
+;;; Octaves (ADR 0072)
+
+(define (expand-octave token time offset context)
+  "Expand TOKEN, (octave N SOURCE), at local TIME: SOURCE, one pattern
+use, on its pattern's own instrument, each note struck there and moved N
+octaves onto the context's instrument, which must have the same scale.
+Return the use's fragment, or #f when only checking a definition and
+the pattern is unknown."
+  (match token
+    (('octave (? exact-integer? n)
+              (and source (or (? pattern-token?) (? pattern-use-form?))))
+     (let* ((at (+ offset time))
+            (name (car (pattern-use source at)))
+            (instrument (context-instrument context)))
+       (match (assq-ref (context-patterns context) name)
+         (#f (if (context-checking? context)
+                 #f
+                 (expansion-error 'undefined-pattern at
+                                  "there is no pattern called `~a'" name)))
+         ((pattern . _)
+          (let* ((own (pattern-instrument pattern))
+                 (scale (instrument-scale own)))
+            (unless (scale-pitched? scale)
+              (expansion-error 'octave-of-strokes at
+                               "pattern `~a' is written for `~a', which plays strokes: only notes of a scale move by octaves"
+                               name (instrument-name own)))
+            (unless (eq? (scale-name scale)
+                         (scale-name (instrument-scale instrument)))
+              (expansion-error 'wrong-scale at
+                               "pattern `~a' is written for `~a', on scale `~a'; `~a' has scale `~a'"
+                               name (instrument-name own) (scale-name scale)
+                               (instrument-name instrument)
+                               (scale-name (instrument-scale instrument))))
+            (expand-use source time offset
+                        (make-context own (note-name-table own)
+                                      (context-meter context)
+                                      (context-patterns context)
+                                      (context-step context)
+                                      (context-depth context)
+                                      (context-checking? context)
+                                      (acons n instrument
+                                             (context-shifts context)))))))))
+    (_ (expansion-error-at
+        'bad-octave (+ offset time) (list-line token)
+        "an octave is (octave N @NAME) or (octave N (@ NAME ...)), with N a whole number: ~s"
+        token))))
 
 ;;; ------------------------------------------------------------------
 ;;; Expanding
@@ -545,18 +658,25 @@ hold; inside a `rep' or a pattern it becomes the fragment's lead."
                         (other other))
                       (current-uses)))
       (((? rep-form? token) . rest)
-       (match token
-         (('rep (? exact-integer? times) _ ..1)
-          (=> bad)
-          (if (and (positive? times) (list? token))
-              (place (expand-fragment (cddr token) duration (+ offset time)
-                                      #f context)
-                     times rest)
-              (bad)))
-         (_ (expansion-error-at
-             'bad-rep (+ offset time) (list-line token)
-             "a repeat is (rep N TOKEN ...), with N a whole number above zero: ~s"
-             token))))
+       (let-values (((times body)
+                     (match (cons (repeat-count (car token)) token)
+                       (('rep 'rep (? exact-integer? times) . body)
+                        (values times body))
+                       (('rep . _) (values #f '()))
+                       ((times _ . body) (values times body)))))
+         (if (and times (positive? times) (list? body) (pair? body))
+             (place (expand-fragment body duration (+ offset time) #f context)
+                    times rest)
+             (expansion-error-at
+              'bad-rep (+ offset time) (list-line token)
+              (if (eq? (car token) 'rep)
+                  "a repeat is (rep N TOKEN ...), with N a whole number above zero: ~s"
+                  "a repeat is (xN TOKEN ...), with N a whole number above zero, e.g. (x2 1 2): ~s")
+              token))))
+      (((? octave-form? token) . rest)
+       (match (expand-octave token time offset context)
+         (#f (loop rest time duration previous events checks spans lead))
+         (fragment (place fragment 1 rest))))
       (((and token (or (? pattern-use-form?) (? pattern-token?))) . rest)
        (match (expand-use token time offset context)
          (#f (loop rest time duration previous events checks spans lead))
@@ -607,6 +727,11 @@ hold; inside a `rep' or a pattern it becomes the fragment's lead."
                            "`_' (hold) after a rest: there is no note to hold")))))))
          (((and base (or (? exact-integer?) (? symbol?))) . d)
           (strike (strike-notes base context fail) rest (or d duration)))
+         (((? (lambda (t) (x-head? t (context-table context)))) . #f)
+          ;; (xa ...) looks like a repeat but isn't one (03, "`xN`").
+          (fail 'unknown-token
+                "~s is not a repeat: a repeat is (xN TOKEN ...), N a whole number, e.g. (x2 1 2)"
+                token))
          (((or (? pair?) ()) . #f)      ; a chord, perhaps an empty one
           (strike (if (pair? token)
                       (strike-notes token context fail)
@@ -619,7 +744,7 @@ hold; inside a `rep' or a pattern it becomes the fragment's lead."
 
 (define (top-context instrument cycle pickup patterns checking?)
   (make-context instrument (note-name-table instrument)
-                (and cycle (cons cycle pickup)) patterns 0 0 checking?))
+                (and cycle (cons cycle pickup)) patterns 0 0 checking? '()))
 
 (define* (expand-part tokens instrument #:key cycle (pickup 0) (patterns '()))
   "Turn TOKENS, a part's music on INSTRUMENT, into timed events.  Return
@@ -666,9 +791,10 @@ TOKENS).  Raise an &expansion-error on a mistake."
 
 (define* (check-pattern tokens instrument #:key (patterns '()))
   "Check a pattern's body TOKENS where it is defined, against its
-INSTRUMENT: its notes, its chords, its holds and repeats, and the
-instrument of each pattern it uses.  Errors give times within the
-pattern.  Unknown patterns and cycles are found where it is used."
+INSTRUMENT: its notes, its chords, its holds and repeats, the
+instrument of each pattern it uses, and the shape, strokes and scale of
+each `octave'.  Errors give times within the pattern.  Unknown patterns,
+cycles and an octave's range are found where it is used."
   (parameterize ((current-uses '()))
     (expand-fragment tokens 1 0 #f
                      (top-context instrument #f 0 patterns #t)))
