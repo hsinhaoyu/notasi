@@ -20,30 +20,54 @@
 ;; four beats are separated below with "/", which takes no time.
 ;;
 ;; The upper voice is the sangsih, the lower the polos.
-
-(piece "Gambangan (excerpt): reyong kotekan")
+;;
+;; The file holds two pieces: McPhee's kotekan for two players,
+;; `gambangan', and the same kotekan for four, `gambangan-4', in which
+;; two more reyong players double the sangsih and the polos an octave
+;; higher. The two voices are written once, as patterns, and each piece
+;; plays a section of them.
 
 (use gong-kebyar)
 
 ;; Sangsih: dong and deng, then deng and ding.
-(part :instrument reyong :name sangsih
+(pattern sangsih :instrument reyong
   o3:1/4 - e3 o3 | - e3 o3 - | e3 o3 - e3 | o3 e3 - e3 |
   /
   - e3 e3 i3 | - e3 i3 - | i3 e3 - i3 | e3 - i3 e3 |)
 
 ;; Polos: dang and ding, then dung and dang.
-(part :instrument reyong :name polos
+(pattern polos :instrument reyong
   -:1/4 a2 i3 - | a2 i3 - a2 | i3 - a2 i3 | - i3 a2 i3 |
   /
   - u2 a2 - | u2 a2 - u2 | a2 - u2 a2 | - u2 a2 - |)
 
+;; Two players.
+(section kotekan
+  (part :instrument reyong :name sangsih  @sangsih)
+  (part :instrument reyong :name polos    @polos))
+
+;; Four players: the two voices, and each again an octave higher.
+(section kotekan-4
+  (part :instrument reyong :name sangsih       @sangsih)
+  (part :instrument reyong :name polos         @polos)
+  (part :instrument reyong :name sangsih-high  (octave 1 @sangsih))
+  (part :instrument reyong :name polos-high    (octave 1 @polos)))
+
+(piece gambangan "Gambangan (excerpt): reyong kotekan"
+  kotekan)
+
+;; The second piece has no score of its own: it is drawn with its
+;; default score, named after it, every part in its own group.
+(piece gambangan-4 "Gambangan (excerpt): reyong kotekan, four players"
+  kotekan-4)
+
 ;; The kotekan in grid format: one row per kettle, colour only, the two
 ;; parts together.
-(score full :caption "Source: Colin McPhee (1940)."
+(score full :piece gambangan :caption "Source: Colin McPhee (1940)."
   (group "Reyong" :subtitle "sangsih, polos" :rows notes  sangsih polos))
 
 ;; Names in the cells, a row per part, as McPhee's two voices.
-(score voices :note-label pitch-display-name :note-label-octave no :rows parts :fill none
+(score voices :piece gambangan :note-label pitch-display-name :note-label-octave no :rows parts :fill none
   (group "Reyong" :subtitle "sangsih, polos"
     (sangsih :label "Sangsih") (polos :label "Polos")))
 
@@ -51,7 +75,7 @@
 ;; told apart: each sangsih note has a small dot, the polos notes are
 ;; drawn as usual. Where they play the same kettle (ding, from
 ;; the second bar), the marks show whose note it is.
-(score marked :caption "Source: Colin McPhee (1940)."
+(score marked :piece gambangan :caption "Source: Colin McPhee (1940)."
   (group "Reyong" :subtitle "sangsih (marked), polos" :rows notes
          :part-marker ((sangsih :symbol dot))
     sangsih polos))
