@@ -1,0 +1,1 @@
+part-outside-section.nts:6: part `jublag': a piece with sections takes its parts from them; put this part in a section

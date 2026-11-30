@@ -445,6 +445,59 @@ same scale. Write the figure again for this instrument.
 
 `:show-duration` takes `yes` or `no` (see [Scores](scores.md#held-notes-or-strokes)).
 
+### A section that doesn't exist
+
+```scheme
+{{#include ../../../examples/manual/mistakes/undefined-section.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/undefined-section.txt}}
+```
+
+The piece's body names section `C`, but only `A` is written. Check the
+spelling, or write the section (see [Sections](sections.md)).
+
+### A part outside the sections
+
+```scheme
+{{#include ../../../examples/manual/mistakes/part-outside-section.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/part-outside-section.txt}}
+```
+
+A piece with sections takes all its parts from them. Move the part into
+the section it plays in.
+
+### A pickup written out, with sections
+
+```scheme
+{{#include ../../../examples/manual/mistakes/pickup-needs-from-end.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/pickup-needs-from-end.txt}}
+```
+
+With sections, the pickup is the end of the music played again in
+front: write `:pickup (from-end 1)` and write each section as whole
+cycles.
+
+### Parts of different lengths in a section
+
+```scheme
+{{#include ../../../examples/manual/mistakes/section-unequal-length.nts}}
+```
+
+```text
+{{#include ../../../examples/manual/mistakes/section-unequal-length.txt}}
+```
+
+Every part of a section lasts as long as the others. Here the jublag
+plays 6 pulses of the 8-pulse gilak.
+
 ### A pulse check out of place
 
 ```scheme

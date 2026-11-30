@@ -1,0 +1,13 @@
+(piece "Two sections" :colotomy gilak :pickup (from-end 1)
+  (x2 A) B)
+
+(use gong-kebyar)
+
+;; Section A: the ugal's melody, and the jublag holding every second note.
+(section A
+  (part :instrument ugal    o2 i2 e2 o2 | a1 o2 i2 a1 ||)
+  (part :instrument jublag  i2:2 e2 o2 a2 ||))
+
+;; Section B: the ugal alone; the jublag rests.
+(section B
+  (part :instrument ugal    e2 u2 a2 u2 | e2 o2 i2 o2 ||))

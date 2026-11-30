@@ -44,13 +44,16 @@ chain of uses; the reserved names; and the error cases under "`xN`" and
 "Octaves". Since `feat/pickup-from-end`: `:pickup (from-end P)` in a
 piece without sections (step 9's pickup from the end, step 10's
 from-end lengths), with `bad-pickup`, `no-colotomy` and
-`incomplete-cycle` for it.
+`incomplete-cycle` for it. Since `feat/sections`: `section` and the
+piece's body (ADR 0073) in a file with one piece: steps 2 and 9's
+sections, step 10's lengths, the pickup from the last section, the
+body's place in the check order, and the error cases under "The body"
+and "Sections", `pickup-needs-from-end`, and `part-outside-section`
+for a piece with a body.
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-several pieces in a file and `read-pieces-file` (ADR 0071), sections and
-the piece's body (ADR 0073), with the pickup taken from the last
-section and `pickup-needs-from-end`, with the error
-cases tagged **[iteration 7]**.
+several pieces in a file and `read-pieces-file` (ADR 0071), with the
+error cases tagged **[iteration 7]** not marked implemented.
 
 ## Responsibility
 
@@ -798,7 +801,8 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   its source pattern, when known, for strokes and scale (see "Step 9,
   tokens"), **implemented** since `feat/repeat-octave`.
 
-- **Step 2** knows `section` as a head.
+- **Step 2** knows `section` as a head (**implemented** since
+  `feat/sections`).
 - **Step 4**: `piece`'s positional arguments are an optional NAME, a
   symbol, then TITLE, a string. `section`'s is its NAME.
 - **Step 6** resolves names in order: scales and stroke sets →
@@ -835,7 +839,7 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
       (`expansion-error-line`), as `bad-rep` is; `octave-of-strokes`,
       `wrong-scale` and `moved-note-out-of-range` at the part's line,
       as `wrong-instrument` is.
-- **Step 9, sections**: a piece with a body builds each part as one
+- **Step 9, sections** (**implemented** since `feat/sections`): a piece with a body builds each part as one
   line of tokens: for each section in the body, written out with its
   repeats, the tokens of the part's `part` form in that section, or a
   rest as long as the section where the section lacks the part. The line
@@ -864,7 +868,7 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   `hold-without-note`. An error in a part gives its
   position in the piece, after the move, so it matches the score.
   `(from-end 1.5)` is `bad-pickup`.
-- **Step 10, lengths**: in each section, every part has the length of
+- **Step 10, lengths** (**implemented** since `feat/sections`): in each section, every part has the length of
   the section's first part; with a colotomy, whole cycles. With
   `(from-end P)`, every part is whole cycles. The piece's length is its
   pickup plus its written length.
@@ -896,6 +900,10 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
 A section is checked where a piece uses it, against that piece's
 colotomy, the first time it is reached; a section no piece uses is
 checked only for its shape (check 6) and its name (check 7).
+**Implemented** since `feat/sections`, for one piece: the body comes
+after the colotomy and pickup (`pickup-needs-from-end` first), then
+`part-outside-section`, then each section at its first use, its parts
+in the order written.
 
 ### Error cases ([iteration 7])
 
@@ -915,16 +923,17 @@ Files and pieces:
   definition, part, section or score is `use-not-first`, as now.
 - A part at the top level in a file with several pieces, or in a file
   whose piece has a body: `part-outside-section`, at the part. The
-  message says to put it in a section.
+  message says to put it in a section. (**Implemented** since
+  `feat/sections` for a piece with a body.)
 
-The body:
+The body (**implemented** since `feat/sections`):
 
 - A body token that is not a section name, `(xN ...)` or `(rep N
   ...)`: `bad-body`, at the `piece`, the message naming the token. A
   section name no `section` defines: `undefined-section`. A bad `(xN
   ...)` or `rep` in the body: `bad-rep`.
 
-Sections:
+Sections (**implemented** since `feat/sections`):
 
 - A `section` with no name, a name that is not a symbol, no parts, or
   an item that is not a `part` form: `bad-form`, at the section.
@@ -946,7 +955,8 @@ The pickup:
   with P not a whole number of pulses from 0 to one cycle, or any other
   list: `bad-pickup`; without a colotomy: `no-colotomy`. At the
   `piece`.
-- A plain `:pickup P` in a piece with a body: `pickup-needs-from-end`,
+- **Implemented** since `feat/sections`: a plain `:pickup P` (any P,
+  0 too) in a piece with a body: `pickup-needs-from-end`,
   at the `piece`, the message showing `(from-end P)`.
 - **Implemented** since `feat/pickup-from-end`: with `(from-end P)`, a
   part that is not whole cycles: `incomplete-cycle`, at the part.

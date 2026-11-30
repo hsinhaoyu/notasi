@@ -522,7 +522,8 @@ piece
                                        of make-piece, after info
 ```
 
-Sections (ADR 0073) are used up by expansion, as a pattern's body is:
+Sections (ADR 0073), **implemented** since `feat/sections`, are used
+up by expansion, as a pattern's body is:
 the piece has no section record and keeps no section uses. Each part is
 one timed line over the whole piece, silent (no events) where its
 sections don't have it, so invariants 1 to 4 hold as now, and layout
