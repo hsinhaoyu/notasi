@@ -33,7 +33,7 @@ note were missing, notasi would say where the line drifted.
 
 notasi draws the score on a grid fine enough for the shortest note:
 with quarter pulses, each pulse has four columns. The numbers along the
-top count pulses (see [Drawing a score](drawing.md)).
+top count pulses (see [The `notasi` command](drawing.md)).
 
 ## The rules
 

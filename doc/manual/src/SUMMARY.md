@@ -21,7 +21,7 @@
     - [Several pieces in a file](several-pieces.md)
   - [Scores](scores.md)
     - [Colours](colours.md)
-  - [Drawing a score](drawing.md)
+  - [The `notasi` command](drawing.md)
   - [Using templates](templates.md)
   - [Error messages](errors.md)
 - [Writing in Emacs](emacs.md)

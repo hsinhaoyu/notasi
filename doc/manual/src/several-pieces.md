@@ -30,7 +30,7 @@ the default scores. `--all` draws each to `FILE_SCORE`, here
 
 `--save-piece` saves each piece to its own file, its name added before
 the ending: `--save-piece out.json` writes `out_short.json` and
-`out_long.json` (see [Drawing a score](drawing.md)).
+`out_long.json` (see [The `notasi` command](drawing.md)).
 
 ## The rules
 

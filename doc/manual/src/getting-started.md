@@ -145,7 +145,7 @@ nothing else in your folder.
 - **From another folder**: give the piece's path. The drawing is still
   written beside the piece: `notasi render ~/gamelan/my-piece.nts`
   writes `~/gamelan/my-piece.pdf`. Use `-o` to write it somewhere else
-  (see [Drawing a score](drawing.md)).
+  (see [The `notasi` command](drawing.md)).
 - **Without the link**: `~/notasi/scripts/notasi render my-piece.nts`
   works from any folder too.
 - **Templates**: `(use gong-kebyar)` and the other templates that come
