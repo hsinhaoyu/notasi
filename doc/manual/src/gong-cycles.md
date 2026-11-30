@@ -92,6 +92,9 @@ front.
   pickup.
 - A note that starts before the pickup and is still sounding is cut at
   the pickup's start.
+- A part may start with `_`: it holds the pickup's last note, the end
+  of the music, into the first cycle, as `a1 || _ …` would with a
+  pickup written out.
 - `||` is checked against the cycles you wrote. When notasi points to a
   mistake, the cycle and pulse are those of the score, the pickup
   being cycle 0.

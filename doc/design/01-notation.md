@@ -210,6 +210,9 @@ since `feat/pickup-from-end`, and with sections since `feat/sections`:
   write their own pickups.
 - A note that started before the last P pulses and is still sounding is
   cut at the pickup's start, as generated colotomy strokes are.
+- A part may start with `_`: it holds the note the pickup ends with,
+  the end of the music, as a written pickup `o2 || _ i2 ...` does. If
+  the part's music ends in silence, or P is 0, that is an error.
 - With sections, the pickup is taken from the end of the piece's last
   section, and a part silent in that section has a silent pickup. A
   piece with sections has `(from-end P)` or no pickup: a plain
@@ -525,7 +528,9 @@ Rests (ADR 0028):
   sounds.
 
 Rules:
-- `_` at the start of a part or after `-` is an error.
+- `_` at the start of a part or after `-` is an error. With `:pickup
+  (from-end P)`, P above 0, a `_` at the start holds the note the pickup
+  ends with (see "The pickup taken from the end").
 - Every part adds up to the same number of pulses: with a colotomy, the
   pickup plus whole cycles. Generated parts fill that length.
 - Without a colotomy, `||` and `:pickup` are errors.

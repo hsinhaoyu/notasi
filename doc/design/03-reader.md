@@ -792,6 +792,15 @@ as before and gives the same piece, so its figures don't change.
   a file with one piece: they return that piece, and raise
   `several-pieces` (line `#f`) for a file with more. The command line
   uses `read-pieces-file` (05).
+- `(notasi expand)` (**implemented** since `feat/sections`):
+  `(make-segment tokens line)` is a token for one section's music in a
+  part's line, placed like a pattern use with no span, an error in it
+  without a line of its own taking LINE; `(expand-section-part tokens
+  instrument #:key offset cycle pickup patterns)` measures a section's
+  part as it is used OFFSET pulses into the piece and returns its
+  length; `expand-part` gains `#:lead-hold?`, with which a leading `_`
+  is not an error and a fifth value, the length of that hold, is
+  returned (for a pickup from the end).
 
 ### Steps
 
@@ -853,7 +862,7 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   holds the note before it. A part record's location is its first
   `part` form in body order.
 - **Step 9, the pickup from the end** (**implemented** since
-  `feat/pickup-from-end`, without sections): with `(from-end P)`, each part is
+  `feat/pickup-from-end`; with sections since `feat/sections`): with `(from-end P)`, each part is
   expanded as written, with no pickup; then its events in the last P
   pulses are copied to the front, an event that starts before the last
   P pulses cut to start there, and every event is moved P pulses later.
@@ -947,7 +956,10 @@ Sections (**implemented** since `feat/sections`):
   `part-on-two-instruments`, at the later part, the message naming both
   instruments and both sections.
 - `_` at the start of a section, in a part silent in the section before
-  or at the start of the piece: `hold-without-note`.
+  or at the start of the piece: `hold-without-note`; with `(from-end
+  P)`, P above 0, `_` at the start of the piece holds the note the
+  pickup ends with, and is `hold-without-note` only when the part's
+  music ends in silence.
 
 The pickup:
 
