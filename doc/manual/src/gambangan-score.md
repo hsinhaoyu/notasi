@@ -1,4 +1,4 @@
-# A score
+# A score: both parts in one block, as onsets
 
 The whole passage is two bars. To see how the two parts lock together,
 draw them in one block, a row for each kettle, and each note where it is

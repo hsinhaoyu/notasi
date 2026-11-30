@@ -1,4 +1,4 @@
-# Two parts
+# Two parts that interlock: adding the polos
 
 A kotekan needs two players. Add the polos, which fills the gaps the
 sangsih leaves:
@@ -18,4 +18,4 @@ sangsih leaves:
 Each part gets its own block of rows. Where the sangsih rests, the polos
 plays: together they make one fast, continuous line.
 
-Next: [a score](gambangan-score.md).
+Next: [a score, with both parts in one block](gambangan-score.md).

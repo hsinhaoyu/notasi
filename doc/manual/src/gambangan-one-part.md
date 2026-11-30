@@ -1,4 +1,4 @@
-# One part
+# Writing a part: notes and their lengths
 
 Make a file `gambangan.nts` with this in it:
 
@@ -30,4 +30,4 @@ notasi render gambangan.nts
 Each kettle the part plays has a row, and each note is a box as long as
 it sounds. notasi adds the kempli, the steady beat, by itself.
 
-Next: [two parts](gambangan-two-parts.md).
+Next: [two parts that interlock](gambangan-two-parts.md).

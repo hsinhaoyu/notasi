@@ -133,7 +133,7 @@ cd ~/gamelan
 ```
 
 Write a piece in it with any text editor, say `my-piece.nts` (the
-[Gambangan tutorial](tutorial-gambangan.md) shows how), and draw it:
+[tutorial](tutorial.md) shows how), and draw it:
 
 ```text
 notasi render my-piece.nts
