@@ -185,4 +185,4 @@ between versions of notasi.
 scripts/notasi --version
 ```
 
-prints notasi's version, for example `notasi 0.6.0-dev`.
+prints notasi's version, for example `notasi 0.7.0-dev`.

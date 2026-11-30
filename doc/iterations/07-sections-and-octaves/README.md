@@ -1,6 +1,8 @@
 # Iteration 7: sections and octaves
 
-Status: building
+Status: done
+
+Closed on 2026-11-30; tagged `v0.7.0-dev` on `dev`. The acceptance test passes (`make check`, in CI too), with one change asked for in review: item 2's two-player Gambangan figures are not unchanged. The Gambangan files now write McPhee's note lengths (as in the LilyPond version, drawn as onsets with `:show-duration no`), take the README's notes in the sangsih's beats 7-8, and show the two pieces in six example scores in place of `full`, `voices` and `marked` (#171). Jaya Semara's figures are byte-for-byte unchanged (item 1). Decisions made while building are recorded in 02 and 03: each section starts at one pulse; with a pickup from the end, a leading `_` holds the pickup's note (reversing a rule set in `feat/pickup-from-end`); a piece with no body in a file with several has no written parts. Not released: `/release` (v0.7.0 on `main`) was skipped, and can still be run.
 
 ## Goal
 
