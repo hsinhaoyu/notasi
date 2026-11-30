@@ -64,7 +64,8 @@ is how many times:
 ## The rules
 
 - `_` must follow a note (or another `_`). A part can't start with `_`,
-  and a rest can't be held.
+  and a rest can't be held. (With a pickup taken from the end, a part
+  may start with `_`: see [Gong cycles](gong-cycles.md#a-pickup-from-the-end).)
 - **Every part lasts the same number of pulses.** Count notes, `_` and
   `-` at their lengths, and a `rep` as many times as it repeats; `/`
   and `|` take no time. If the gong only plays at the start, fill the
