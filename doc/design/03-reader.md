@@ -843,7 +843,11 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   the note before it, a section in which the part is silent damps it,
   and `|` and `||` are checked against the piece's time. An error's line
   is the line of the `part` form whose tokens hold it, in the first use
-  of its section.
+  of its section. Decided for `feat/sections` (2026-11-30): each
+  section's tokens start afresh at one pulse, as a pattern's do, so a
+  section has one length wherever it is used; `_` at its start still
+  holds the note before it. A part record's location is its first
+  `part` form in body order.
 - **Step 9, the pickup from the end** (**implemented** since
   `feat/pickup-from-end`, without sections): with `(from-end P)`, each part is
   expanded as written, with no pickup; then its events in the last P
