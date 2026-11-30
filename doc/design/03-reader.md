@@ -857,8 +857,11 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   the move. The piece's `pickup` is P. Decided for
   `feat/pickup-from-end` (2026-11-30): only the notes are copied; a
   part's pattern spans and free text move P pulses later with the
-  written music, and the pickup has none of its own. A part still can't
-  start with `_` (`hold-without-note`). An error in a part gives its
+  written music, and the pickup has none of its own. Changed in
+  `feat/sections` (2026-11-30): with P above 0, a leading `_` holds the
+  note the pickup ends with (the end of the music), as a written pickup
+  `o2 || _ i2 ...` does; if the music ends in silence, or P is 0, it is
+  `hold-without-note`. An error in a part gives its
   position in the piece, after the move, so it matches the score.
   `(from-end 1.5)` is `bad-pickup`.
 - **Step 10, lengths**: in each section, every part has the length of

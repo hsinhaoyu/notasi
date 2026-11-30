@@ -781,7 +781,8 @@ gets LINE, the `part' form its music was written in."
   (make-context instrument (note-name-table instrument)
                 (and cycle (cons cycle pickup)) patterns 0 0 checking? '()))
 
-(define* (expand-part tokens instrument #:key cycle (pickup 0) (patterns '()))
+(define* (expand-part tokens instrument #:key cycle (pickup 0) (patterns '())
+                      lead-hold?)
   "Turn TOKENS, a part's music on INSTRUMENT, into timed events.  Return
 (values EVENTS LENGTH SPANS TEXTS): event records with exact rational
 starts and durations in pulses, sorted by start; the written length in
@@ -790,16 +791,23 @@ sorted by start; and a free-text for each `(text ...)', sorted by start,
 in the order written at one time.  CYCLE and PICKUP are the piece's
 colotomy length and pickup, for `||' checks; without CYCLE, `||' is an
 error.  PATTERNS is an alist from a pattern's name to (PATTERN .
-TOKENS).  Raise an &expansion-error on a mistake."
+TOKENS).  Raise an &expansion-error on a mistake.
+
+With LEAD-HOLD?, for a part whose pickup is taken from the end of its
+music (03, step 9), a leading `_' is not an error: it holds the note
+the pickup ends with, and a fifth value is returned, the length of that
+hold in pulses (0 without one)."
   (let* ((fragment (parameterize ((current-uses '()))
-                     (expand-fragment tokens 1 0 #t
+                     (expand-fragment tokens 1 0 (not lead-hold?)
                                       (top-context instrument cycle pickup
                                                    patterns #f))))
          (written (reverse (fragment-spans fragment))))
-    (values (reverse-map (match-lambda
-                           ((start duration notes)
-                            (make-event start duration notes)))
-                         (fragment-events fragment))
+    (apply
+     values
+     (reverse-map (match-lambda
+                    ((start duration notes)
+                     (make-event start duration notes)))
+                  (fragment-events fragment))
             (fragment-length fragment)
             (sort (filter-map (match-lambda
                                 ((_ _ 'text . _) #f)
@@ -815,7 +823,8 @@ TOKENS).  Raise an &expansion-error on a mistake."
                                        (_ #f))
                                      written)
                          (lambda (a b)
-                           (< (free-text-start a) (free-text-start b)))))))
+                           (< (free-text-start a) (free-text-start b))))
+            (if lead-hold? (list (fragment-lead fragment)) '()))))
 
 (define* (expand-tokens tokens instrument #:key cycle (pickup 0) (patterns '()))
   "Like `expand-part', returning (EVENTS . LENGTH)."

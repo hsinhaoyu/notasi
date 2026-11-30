@@ -984,24 +984,35 @@ error's time: the pulses the music is moved by in the piece."
 ;;; #f (03, step 9).
 (define current-from-end (make-parameter #f))
 
-(define (take-pickup-from-end p length events spans texts)
+(define (take-pickup-from-end p length events spans texts lead line name)
   "A part written as LENGTH pulses of whole cycles, with its pickup of P
 pulses taken from its end (03, step 9): its EVENTS in the last P pulses
 copied to the front, one still sounding there cut to start at the
 pickup's start, and every event, pattern span and free text moved P
-pulses later.  Spans and texts aren't copied.  Return (values EVENTS
-SPANS TEXTS)."
+pulses later.  Spans and texts aren't copied.  LEAD is the length of a
+leading `_' in the written music, which holds the note the pickup ends
+with; with none there, it is `hold-without-note' for the part NAME at
+LINE.  Return (values EVENTS SPANS TEXTS)."
   (let* ((from (- length p))
          (copies (filter-map
                   (lambda (e)
                     (let ((start (event-start e))
                           (end (+ (event-start e) (event-duration e))))
                       (and (> end from)
-                           (let ((cut (max start from)))
-                             (make-event (- cut from) (- end cut)
+                           (let ((cut (max start from))
+                                 ;; The note sounding at the end goes on
+                                 ;; through the leading `_'.
+                                 (held (if (= end length) lead 0)))
+                             (make-event (- cut from) (+ (- end cut) held)
                                          (event-notes e))))))
                   events))
          (later (lambda (t) (+ t p))))
+    (when (and (positive? lead)
+               (not (any (lambda (e)
+                           (= (+ (event-start e) (event-duration e)) length))
+                         events)))
+      (part-error 'hold-without-note line name p
+                  "a part cannot start with `_' (hold) when its music ends in silence: the pickup has no note to hold"))
     (values
      (append copies
              (map (lambda (e)
@@ -1045,6 +1056,9 @@ before it, after its instrument and before its tokens.  Return
   "Expand TOKENS, the music of the part NAME on INSTRUMENT written at
 LINE, in the piece's meter, taking the pickup from the end when the
 piece does.  Return (PART . STEPS), STEPS being its written length."
+  ;; With a pickup taken from the end, a leading `_' holds the note the
+  ;; pickup ends with (03, step 9).
+  (define lead-hold? (and=> (current-from-end) positive?))
   (call-with-values
       (lambda ()
         (call-with-expansion
@@ -1058,14 +1072,16 @@ piece does.  Return (PART . STEPS), STEPS being its written length."
               (expand-part tokens instrument
                            #:cycle cycle
                            #:pickup (if (current-from-end) 0 pickup)
-                           #:patterns (current-patterns)))))
+                           #:patterns (current-patterns)
+                           #:lead-hold? lead-hold?))))
          line name #:offset (or (current-from-end) 0)))
-    (lambda (events written spans texts)
+    (lambda* (events written spans texts #:optional (lead 0))
       (let-values (((events spans texts)
                     (match (current-from-end)
                       (#f (values events spans texts))
                       (p (take-pickup-from-end p written events
-                                               spans texts)))))
+                                               spans texts lead
+                                               line name)))))
         (cons (make-part name instrument events 'written spans texts
                          (location line))
               written)))))

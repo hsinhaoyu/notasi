@@ -9407,10 +9407,19 @@ and return ugal's events, or #f."
          (list "unequal-length still comes first" '(unequal-length 13 b)
                ":colotomy gilak :pickup (from-end 1)"
                "(part :instrument ugal :name a 1:8)" "(part :instrument ugal :name b 1:9)")
-         (list "a part can't start with _" '(hold-without-note 12 p)
-               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p _ 1:7)")
+         ;; Decided for feat/sections (2026-11-30): a leading `_' holds
+         ;; the note the pickup ends with, so it needs a note at the end.
+         (list "a leading _ when the music ends in silence" '(hold-without-note 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p _ 1:6 -)")
          (list "_ after - is still an error" '(hold-without-note 12 p)
-               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:6 - _)"))))
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:6 - _)")))
+  (test-equal "a leading _ holds the pickup's note into the first cycle"
+    '((0 2 (0)) (2 7 (0)))
+    (from-end-ugal ":colotomy gilak :pickup (from-end 1)" "_ 1:7"))
+  (test-equal "a leading _ with (from-end 0): no pickup, so an error"
+    '(hold-without-note 12 ugal)
+    (error-kind+line+part (colo+ ":colotomy gilak :pickup (from-end 0)"
+                                 "(part :instrument ugal _ 1:7)"))))
 
 ;;; ------------------------------------------------------------------
 ;;; Iteration 7, milestone feat/sections (ADR 0073): `section`, the
