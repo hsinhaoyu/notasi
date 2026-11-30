@@ -132,6 +132,3 @@ gong-first`; see [Scores](scores.md)).
 - Inside a `colotomy`, every part is a `part` form.
 - Colotomies can go in a template too, like scales and instruments
   (see [Templates](templates.md)).
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).

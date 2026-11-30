@@ -38,6 +38,3 @@ sections it plays after its title:
 
 Nothing on the drawing says where a section starts: the score shows
 the whole piece, every cycle written out.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).

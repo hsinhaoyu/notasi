@@ -211,6 +211,3 @@ don't overwrite each other.
   drawn once).
 - `:from` must come before `:to`, and every position must be in the
   piece.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).

@@ -15,6 +15,13 @@
 ;;; - Files in a templates/ folder under examples/ or mistakes/ are
 ;;;   templates, not pieces: they are read through the pieces that use
 ;;;   them, and each must be included by a page.
+;;; - The gallery (ADR 0076): every gallery/NAME.png a page shows is a
+;;;   drawing in examples/gallery/images/ (copied by `make manual'),
+;;;   and every link to blob/dev/examples/gallery/NAME names a file
+;;;   there (ADR 0077), so a renamed file fails here rather than
+;;;   leaving a broken link.  Not every gallery drawing need be shown.
+;;; - No page links to a developer document: doc/design/, the ADRs
+;;;   (doc/decisions/) or CONTRIBUTING.md (ADR 0076).
 
 (use-modules (srfi srfi-1)
              (srfi srfi-64)
@@ -191,6 +198,35 @@ SCORE a symbol."
                                   ", named NAME_SCORE.png since ADR 0040")
         #f))
     (old-figures page)))
+ pages)
+
+(define gallery-image-pattern "\\(gallery/([A-Za-z0-9_.-]+\\.png)\\)")
+(define gallery-link-pattern
+  "github\\.com/hsinhaoyu/notasi/blob/([^/]+)/examples/gallery/([A-Za-z0-9_.-]+)")
+(define developer-link-pattern "doc/design/|doc/decisions/|CONTRIBUTING\\.md")
+
+(for-each
+ (lambda (page)
+   (for-each
+    (lambda (m)
+      (let ((image (match:substring m 1)))
+        (test-assert (string-append page " shows a gallery drawing that exists: "
+                                    image)
+          (file-exists? (string-append "examples/gallery/images/" image)))))
+    (list-matches gallery-image-pattern (slurp page)))
+   (for-each
+    (lambda (m)
+      (let ((branch (match:substring m 1))
+            (file (match:substring m 2)))
+        (test-equal (string-append page " links the gallery on dev (ADR 0077): "
+                                   file)
+          "dev" branch)
+        (test-assert (string-append page " links a gallery file that exists: "
+                                    file)
+          (file-exists? (string-append "examples/gallery/" file)))))
+    (list-matches gallery-link-pattern (slurp page)))
+   (test-assert (string-append page " links no developer document (ADR 0076)")
+     (not (string-match developer-link-pattern (slurp page)))))
  pages)
 
 (define runner (test-runner-current))

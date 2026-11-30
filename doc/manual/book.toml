@@ -16,3 +16,9 @@ additional-css = ["theme/custom.css"]
 no-section-label = true
 git-repository-url = "https://github.com/hsinhaoyu/notasi"
 edit-url-template = "https://github.com/hsinhaoyu/notasi/edit/dev/doc/manual/{path}"
+
+# The sidebar folds: chapters open, their pages' sub-pages folded
+# (ADR 0076).
+[output.html.fold]
+enable = true
+level = 1

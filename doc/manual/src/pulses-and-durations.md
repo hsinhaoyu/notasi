@@ -43,6 +43,3 @@ top count pulses (see [Drawing a score](drawing.md)).
   (`four`) and decimals (`0.5`) aren't allowed.
 - `_` and `/` take no length of their own.
 - Every part lasts the same number of pulses.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).
