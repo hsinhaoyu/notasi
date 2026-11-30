@@ -1,4 +1,4 @@
-# Getting started
+# Getting started: installing notasi
 
 notasi needs two programs: **Guile 3.0**, which runs notasi, and
 **Typst 0.15.1**, which draws the scores. notasi itself is a folder you

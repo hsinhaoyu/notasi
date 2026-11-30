@@ -4,7 +4,8 @@ Status: building
 
 ## Goal
 
-A manual that a user can find their way around: four chapters, each
+A manual that a user can find their way around: four chapters (five
+since ADR 0078, with installing on its own), each
 with one job, built in small steps.
 
 1. **Gallery**: drawings that show what notasi is good for, with text
@@ -24,7 +25,7 @@ Gallery and Tutorial grow when the user asks.
 
 Agreed (2026-11-30):
 
-1. The manual has the four chapters, each with a landing page, in
+1. The manual has its five chapters (ADR 0078), each with a landing page, in
    three levels (chapter, page, sub-page), with folding in the sidebar.
 2. No page links to `doc/design/` or other developer documents.
 3. The Gallery shows the six scores of
@@ -34,7 +35,8 @@ Agreed (2026-11-30):
    only those for now, on a single page (ADR 0078), each drawing with
    text, and a link to the file on `dev`; `tests/manual.scm` checks that the images
    and the links exist.
-4. The Tutorial opens with installing on macOS and on Linux, a check
+4. "Getting started: installing notasi", a chapter before the
+   Tutorial (ADR 0078), covers installing on macOS and on Linux, a check
    that notasi works straight after cloning, and setting up a folder
    of your own with a `notasi` command that works anywhere; a new user
    can follow it on a Mac, or a Linux machine, with nothing installed.
@@ -78,7 +80,8 @@ the design ideas:
   the user. Changed while building the skeleton (2026-11-30): the
   Gallery is a single page the reader scrolls through, drawings mixed
   with commentary, and the manual has no introduction: it opens on the
-  Gallery (ADR 0078).
+  Gallery; installing is its own chapter, "Getting started: installing
+  notasi", before the Tutorial (ADR 0078).
 - **Tutorial:** getting started and Gambangan in this iteration; Baris
   later. The tutorial has its own step-by-step files in
   `examples/manual/`, ending at a file that matches the gallery's
@@ -97,7 +100,7 @@ user in the built manual before it is merged.
 
 1. `doc/manual-plan`: this README, ADRs 0076 and 0077, `STYLE.md`,
    CLAUDE.md, the manual published from `dev`.
-2. `doc/manual-skeleton`: the four chapters with landing pages and
+2. `doc/manual-skeleton`: the chapters with landing pages and
    folding; today's pages moved into Reference and Writing in Emacs;
    the links to the design docs removed; `make manual` copying the
    gallery's images and `tests/manual.scm` checking them and the

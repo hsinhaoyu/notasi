@@ -1,8 +1,8 @@
 # Summary
 
 - [Gallery](gallery.md)
+- [Getting started: installing notasi](getting-started.md)
 - [Tutorial](tutorial.md)
-  - [Getting started](getting-started.md)
   - [Gambangan, step by step](tutorial-gambangan.md)
     - [One part](gambangan-one-part.md)
     - [Two parts](gambangan-two-parts.md)
