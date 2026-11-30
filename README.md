@@ -36,7 +36,7 @@ The same notation also works for a whole ensemble:
 
 ![](examples/gallery/images/jaya-semara_collapsed.png)
 
-The notation is concise, so repetitions and variations are quick to write, and the drawing is flexible, so one piece can be shown in different ways for different purposes.
+The notation is concise, so repetitions and variations are quick to write, and the drawing is flexible, so one piece can be shown in different ways for different purposes. Visit the [gallery](https://hsinhaoyu.github.io/notasi/gallery.html) to see more examples of notasi's output.
 
 ## Who is notasi for?
 <!-- owner: user -->
@@ -68,15 +68,15 @@ From the `notasi` folder, draw one of the examples:
 
 The first score is drawn unless you name one; `--all` draws them all. [The `notasi` command](https://hsinhaoyu.github.io/notasi/drawing.html) in the manual has every option.
 
+## Documentation
+<!-- owner: claude -->
+
+A [tutorial](https://hsinhaoyu.github.io/notasi/tutorial.html) is included in the [user manual](https://hsinhaoyu.github.io/notasi/). To work on notasi itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Using notasi in Emacs
 <!-- owner: claude -->
 
 A notasi file is plain text, so you can write it in any text editor and draw it with the commands above. If you use the [Emacs](https://www.gnu.org/software/emacs/) editor, notasi also comes with an add-on for it, `notasi-mode`: it colours the notation as you type, marks mistakes on their lines, and shows the drawn score beside the text, redrawn a moment after you stop typing. The manual's chapter [Writing in Emacs](https://hsinhaoyu.github.io/notasi/emacs.html) says how to install it and use it.
-
-## User manual
-<!-- owner: claude -->
-
-The [user manual](https://hsinhaoyu.github.io/notasi/) opens with a [gallery](https://hsinhaoyu.github.io/notasi/gallery.html) of drawings that show what notasi can do. It has a [tutorial](https://hsinhaoyu.github.io/notasi/tutorial.html) that builds up a reyong kotekan from one part to a finished score, step by step; [Getting started](https://hsinhaoyu.github.io/notasi/getting-started.html), for installing; a [reference](https://hsinhaoyu.github.io/notasi/reference.html) with every rule and setting; and [Writing in Emacs](https://hsinhaoyu.github.io/notasi/emacs.html). To work on notasi itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing examples
 <!-- owner: claude -->
