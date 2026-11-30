@@ -2,11 +2,14 @@
 ;;; See doc/design/03-reader.md.
 ;;;
 ;;; v1 (four slices): the public interface, &notasi-syntax-error, forms,
-;;; scales, stroke sets, instruments, parts and templates.  Iteration 2,
-;;; slice 1 (feat/music-syntax): `:key value' options, (part INSTRUMENT
-;;; :name NAME ...), pitches with :alias, :display and :damped, no
-;;; instrument options, no `·' and no top-level groups.  `colotomy',
-;;; `pattern' and `score' raise `not-implemented' until their slices.
+;;; scales, stroke sets, instruments, parts and templates.  Iteration 2:
+;;; `:key value' options, pitches with :alias, :display and :damped,
+;;; `colotomy', `pattern' and `score' (03, "Slices (iteration 2)");
+;;; iterations 3 and 5: parts with :instrument, the score options, the
+;;; glossary's terms.  Iteration 7: the reserved names of `(xN ...)' and
+;;; `octave' (feat/repeat-octave), `:show-duration' and member records
+;;; (feat/show-duration), and `:pickup (from-end P)' (feat/pickup-from-end).
+;;; No form raises `not-implemented' any more.
 
 (define-module (notasi reader)
   #:use-module (notasi piece)
