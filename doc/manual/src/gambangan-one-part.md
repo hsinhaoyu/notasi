@@ -30,4 +30,19 @@ notasi render gambangan.nts
 Each kettle the part plays has a row, and each note is a box as long as
 it sounds. notasi adds the kempli, the steady beat, by itself.
 
+## By key number
+
+You can also write a note as its key: the number of the kettle on the
+instrument, counted from 1 at the lowest. The reyong's lowest kettle is
+`e2`, so `o3` is key 5 and `e3` key 6. This is the same bar, and draws
+the same score:
+
+```scheme
+{{#include ../../../examples/manual/gambangan-1-keys.nts}}
+```
+
+Lengths work the same way: `5:1/2` is key 5 for half a pulse. Names and
+numbers can be mixed in one part. Write whichever you read more easily:
+names follow the scale, numbers follow the instrument.
+
 Next: [two parts that interlock](gambangan-two-parts.md).
