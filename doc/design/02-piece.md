@@ -25,12 +25,13 @@ and span annotations, a part's `texts`, the `free-text` and
 `feat/collapsed-annotation`, so every record change of "Iteration 5"
 is built. Saving the piece (ADR 0058) since `feat/save-piece`, in
 `(notasi export-piece)`. Spans of patterns used inside `octave` since
-iteration 7's `feat/repeat-octave`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
+iteration 7's `feat/repeat-octave`. The group's members as `member`
+records carrying `show-duration?` (ADR 0074), and the saved piece's
+version 2 with `show_duration`, since `feat/show-duration`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-the piece's `name`, a file read as a list of pieces (ADR 0071), the
-group's members as `member` records carrying `show-duration?` (ADR
-0074), and the saved piece's version 2 and golden file names.
+the piece's `name`, a file read as a list of pieces (ADR 0071), and
+the saved piece's `name` and golden file names.
 
 Everything in this document is **Implemented** unless it says otherwise.
 
@@ -533,7 +534,8 @@ may then be written for another instrument than the part's, with the
 same scale. The span records no octave shift: the events already have
 the shifted notes.
 
-Showing durations (ADR 0074): a group's members become `member`
+Showing durations (ADR 0074), **implemented** since
+`feat/show-duration`: a group's members become `member`
 records, so each carries its effective `:show-duration`, filled in by
 the reader as every group setting is (ADR 0033):
 

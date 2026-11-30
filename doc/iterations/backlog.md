@@ -69,7 +69,7 @@ Neither target needs them; the design leaves room for them.
 
 - **Strokes drawn at their durations**, as an option against ADR 0042's
   one column ([stroke width](03-refining-the-examples/design_ideas/2026-11-23-stroke-width.md)):
-  taken up by iteration 7, as `:show-duration` on a score, group or part
+  done in iteration 7, as `:show-duration` on a score, group or part
   ([showing durations](07-sections-and-octaves/design_ideas/2026-11-29-show-duration.md)).
 - **Choosing the font** of a standalone figure (`:font` on a score, or
   `notasi render --font`), beyond ADR 0045's list: later, if asked for

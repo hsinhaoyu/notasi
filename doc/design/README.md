@@ -117,7 +117,7 @@ See [its README](../iterations/07-sections-and-octaves/README.md).
 
 1. **Implemented.** `feat/repeat-octave`: `(xN ...)`, and `(octave N
    SOURCE)` (ADR 0072)
-2. **Planned.** `feat/show-duration`: `:show-duration` on a score, group
+2. **Implemented.** `feat/show-duration`: `:show-duration` on a score, group
    and member (ADR 0074)
 3. **Planned.** `feat/pickup-from-end`: `:pickup (from-end P)`
 4. **Planned.** `feat/sections`: `section` and the piece's body (ADR

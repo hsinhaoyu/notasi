@@ -22,11 +22,11 @@ Compact rows in place of `single` (ADRs 0055, 0060) since
 the overlays (ADR 0057), completing contract version 4 (ADR 0059),
 since `feat/collapsed-annotation`: iteration 5's layout is
 implemented. Text colour at 4.5:1 contrast, since note text stopped
-being bold, in `feat/gallery`.
+being bold, in `feat/gallery`. `:show-duration` (ADR 0074), drawn
+from each member's setting, since iteration 7's `feat/show-duration`.
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-`:show-duration` (ADR 0074), drawn from each member's setting, and the
-golden figures of files with several pieces (ADR 0071). The contract
+the golden figures of files with several pieces (ADR 0071). The contract
 stays version 4.
 
 Everything in this document is **Implemented** unless it says otherwise.
@@ -213,9 +213,9 @@ Layout works out every header number and every line, for every column:
 - (ADR 0042) An event of a stroke instrument is one column
   wide (`dur` 1), starting where the stroke starts, whatever its
   written duration; its text is still chosen by the written duration
-  (`du` or `du'`). Pitched notes keep their widths. (**Planned**, ADR
-  0074: the member's `show-duration?` decides, for any part; see
-  "Iteration 7".)
+  (`du` or `du'`). Pitched notes keep their widths. Since
+  `feat/show-duration`, the member's `show-duration?` decides, for any
+  part (ADR 0074; see "Iteration 7").
 - A stroke in a group's `display` shows that
   display name instead of its own, as text and in its row label.
 - (ADRs 0041, 0043) Each group carries `pulse_lines` and
@@ -539,7 +539,7 @@ existing score's step changes when strokes add only their starts to it
 
 ### Showing durations
 
-Each member's `show-duration?` (02) replaces "is it a stroke?" in the
+**Implemented** since `feat/show-duration`. Each member's `show-duration?` (02) replaces "is it a stroke?" in the
 drawing (ADR 0074):
 
 - **Width.** An event of a member with `show-duration?` false is one

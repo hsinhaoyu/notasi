@@ -9,7 +9,8 @@ cases (ADR 0038) since iteration 3's `feat/syntax`, tests in
 `tests/syntax.scm`. The **[score-options]** cases and step 12's new
 settings since `feat/drawing-header`, `feat/drawing-lines` and
 `feat/drawing-rows` and `feat/drawing-output`. Iteration 7 in part:
-`(xN ...)` and `(octave N ...)` (ADR 0072) since `feat/repeat-octave`.
+`(xN ...)` and `(octave N ...)` (ADR 0072) since `feat/repeat-octave`;
+`:show-duration` (ADR 0074) since `feat/show-duration`.
 
 Everything in this document is **Implemented** unless it says
 otherwise. Since slices 1 and 2: steps 1, 2, 3 to 7, step 9 for
@@ -44,8 +45,8 @@ chain of uses; the reserved names; and the error cases under "`xN`" and
 
 **Planned** for iteration 7, agreed and not built (see "Iteration 7"):
 several pieces in a file and `read-pieces-file` (ADR 0071), sections and
-the piece's body (ADR 0073),
-`:pickup (from-end P)` and `:show-duration` (ADR 0074), with the error
+the piece's body (ADR 0073) and
+`:pickup (from-end P)`, with the error
 cases tagged **[iteration 7]**.
 
 ## Responsibility
@@ -853,11 +854,16 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
 - **Step 12, scores**: each score is read for the piece its `:piece`
   names, or for the only piece. Each piece without a score gets a
   default score, named after the piece, or `default` for a single
-  unnamed piece. Each member's `show-duration?` is filled in from the
-  part's, else the group's, else the score's `:show-duration`, else the
-  default: `#t` for a pitched part, `#f` for a stroke part (02).
-  `notes-collide` measures a note with `show-duration?` `#f` as its one
-  column, on `notes` and compact rows.
+  unnamed piece. **Implemented** since `feat/show-duration`: each
+  member's `show-duration?` is filled in from the part's, else the
+  group's, else the score's `:show-duration`, else the default: `#t`
+  for a pitched part, `#f` for a stroke part (02). `notes-collide`
+  measures a note with `show-duration?` `#f` as its one column, on
+  `notes` and compact rows: as a point at its start, which meets a note
+  sounding then, or one starting with it (every start lies on the
+  score's columns, so the reader needn't find the step). Two such notes
+  starting together on one key are a unison only if their written
+  lengths are the same too (decided 2026-11-30).
 - **Check order**: check 3 becomes "the `piece` forms: at least one,
   and their names" (`missing-piece`, `unnamed-piece`, a duplicate
   piece name as `duplicate-definition`); `piece-not-first` and
@@ -955,8 +961,9 @@ Scores:
 - Score names are unique in the file: a second score with a name, in
   whichever piece, is `duplicate-definition`. So is a default score
   whose piece's name is a written score's name, at the `piece`.
-- `:show-duration` that is not `yes` or `no`, on a score, group or
-  member: `bad-option`. A member that is not a part name or `(PART
+- **Implemented** since `feat/show-duration`: `:show-duration` that is
+  not `yes` or `no`, on a score, group or member: `bad-option` (a
+  member's at its group's line). A member that is not a part name or `(PART
   :key value ...)` with only `:label` and `:show-duration`: `bad-form`,
   at the group, as now.
 
