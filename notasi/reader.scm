@@ -24,6 +24,9 @@
   #:export (read-piece-file
             read-piece-port
             read-piece-string
+            read-pieces-file
+            read-pieces-port
+            read-pieces-string
 
             &notasi-syntax-error
             notasi-syntax-error?
@@ -194,24 +197,38 @@ with a known head symbol."
      (syntax-error 'unknown-form line "~s is not a form" datum))))
 
 ;;; ------------------------------------------------------------------
-;;; Step 3: the piece form is present, first and only once
+;;; Step 3: the piece forms (ADR 0071): at least one, anywhere after the
+;;; templates; with several, each named, and no name twice
 
 (define (piece-form? form)
   (eq? (car (car form)) 'piece))
 
-(define (find-piece-form forms)
-  "Return the (DATUM . LINE) of the only `piece' form, which must be the
-first form."
+(define (find-piece-forms forms)
+  "Return the `piece' forms of FORMS, (DATUM . LINE) each, in file order,
+after parsing each one's name and title (step 4): at least one; with
+several, every one named (`unnamed-piece') and no name twice
+(`duplicate-definition')."
   (match (filter piece-form? forms)
     (() (syntax-error 'missing-piece #f "no (piece TITLE ...) form"))
-    ((first . rest)
-     (unless (eq? first (car forms))
-       (syntax-error 'piece-not-first (cdr (car forms))
-                     "the (piece ...) form must come first"))
-     (match rest
-       (() first)
-       (((_ . line) . _)
-        (syntax-error 'duplicate-piece line "a second (piece ...) form"))))))
+    ((only) (parse-piece-form only) (list only))
+    ((first second . _)
+     (=> next)
+     (let ((piece-forms (filter piece-form? forms)))
+       (for-each parse-piece-form piece-forms)
+       (match (find (lambda (form) (not (piece-form-name form))) piece-forms)
+         (#f #t)
+         (unnamed
+          (syntax-error 'unnamed-piece
+                        (cdr (if (eq? unnamed first) second unnamed))
+                        "a file with several pieces names each one: (piece NAME \"Title\" ...)")))
+       (fold (lambda (form seen)
+               (let ((name (piece-form-name form)))
+                 (when (memq name seen)
+                   (syntax-error 'duplicate-definition (cdr form)
+                                 "`~a' is already defined in this file" name))
+                 (cons name seen)))
+             '() piece-forms)
+       piece-forms))))
 
 ;;; ------------------------------------------------------------------
 ;;; Step 4: options, written `:key value' (ADR 0026)
@@ -305,11 +322,35 @@ as (KEY . STRING) in the order written."
   `((instrument ,(lambda (v) (and (symbol? v) (not (key? v)))) . "an instrument's name")
     (name ,(lambda (v) (and (symbol? v) (not (key? v)))) . "a name")))
 
+(define (piece-name-symbol? x)
+  (and (symbol? x) (not (key? x))))
+
+(define (piece-form-name form)
+  "The name of the `piece' FORM, a symbol before its title, or #f."
+  (match form
+    ((('piece (? piece-name-symbol? name) . _) . _) name)
+    (_ #f)))
+
+(define (piece-form-items form)
+  "The `piece' FORM's items after its name, if any: its title, options
+and body."
+  (match form
+    ((('piece (? piece-name-symbol?) . items) . _) items)
+    ((('piece . items) . _) items)))
+
 (define (parse-piece-form form)
   "The title and options of the `piece' form FORM, a (DATUM . LINE), as
-(TITLE . OPTIONS), OPTIONS an alist.  The items after the options are
-the piece's body (ADR 0073), checked with the piece's parts."
-  (match form
+(TITLE . OPTIONS), OPTIONS an alist.  An optional NAME may come before
+the title (ADR 0071).  The items after the options are the piece's body
+(ADR 0073), checked with the piece's parts."
+  (match (piece-form-name form)
+    ((? symbol? name)
+     (when (string-index (symbol->string name) #\_)
+       (syntax-error 'bad-form (cdr form)
+                     "a piece's name can't contain `_': its default score is drawn to FILE_~a (ADR 0040); use `-'"
+                     name)))
+    (#f #t))
+  (match (cons (cons 'piece (piece-form-items form)) (cdr form))
     ((('piece (? string? title) . items) . line)
      (match (split-options items line)
        ((options . body)
@@ -317,14 +358,14 @@ the piece's body (ADR 0073), checked with the piece's parts."
         (cons title (check-options options piece-options "a piece" line)))))
     ((_ . line)
      (syntax-error 'bad-title line
-                   "the piece needs a title string: (piece \"Title\" ...)"))))
+                   "the piece needs a title string: (piece \"Title\" ...), or (piece NAME \"Title\" ...)"))))
 
 (define (piece-body form)
   "The body of the well-formed `piece' FORM: the items after its title
 and options."
-  (match form
-    ((('piece _ . items) . line)
-     (cdr (split-options items line)))))
+  (match (piece-form-items form)
+    ((_ . items)
+     (cdr (split-options items (cdr form))))))
 
 ;;; ------------------------------------------------------------------
 ;;; Selecting forms
@@ -1556,7 +1597,8 @@ cut at the piece's end, on the piece's kempli or a built-in one."
              . "a list of (STROKE \"TEXT\")")))
 
 (define score-only-options
-  `((title ,string? . "a string")
+  `((piece ,piece-name-symbol? . "a piece's name")
+    (title ,string? . "a string")
     (subtitle ,string? . "a string")
     (caption ,string? . "a string")
     (cycle-numbers ,yes-no? . "yes or no")
@@ -2164,9 +2206,9 @@ other than yes or no is a `bad-option' at the group's LINE."
     (value (syntax-error 'bad-option line
                          "`:show-duration' must be yes or no, not ~s" value))))
 
-(define (default-score parts title length colotomy)
-  "A file with no score gets this one: every part in its own group."
-  (make-score 'default title #f #f 0 length #f '() (and colotomy #t) #t
+(define (default-score name parts title length colotomy)
+  "A piece with no score gets this one, NAME: every part in its own group."
+  (make-score name title #f #f 0 length #f '() (and colotomy #t) #t
               'gong-last 'grid "Cycle" "Pulse" #f "2em" "2em"
               (map (lambda (part)
                      (let ((name (symbol->string (part-name part))))
@@ -2182,11 +2224,59 @@ other than yes or no is a `bad-option' at the group's LINE."
 ;;; ------------------------------------------------------------------
 ;;; Entry points
 
-(define (read-piece forms dir chain)
-  "Check FORMS, a list of (DATUM . LINE), and build the piece.  DIR is
-where `(use \"file.nts\")' looks; CHAIN holds the canonical path of the
-piece file, if any.  The checks run in the order given in 03-reader.md,
-so a file with several problems always reports the same one."
+(define (score-form-piece form)
+  "The :piece a `score' FORM names, as written, or #f."
+  (match form
+    ((('score _ . items) . line)
+     (assq-ref (map (match-lambda ((key . value) (cons (key-name key) value)))
+                    (car (split-options items line)))
+               'piece))))
+
+(define (check-score-pieces score-forms piece-forms)
+  "After check 7, in file order: each score's :piece names a piece of the
+file (`undefined-piece'); with several pieces, every score has one
+(`missing-option'); and no default score, named after its piece, takes
+a written score's name (`duplicate-definition', at the piece).  Return
+an alist from each `score' form to the name of the piece it prints."
+  (let* ((names (map piece-form-name piece-forms))
+         (several? (pair? (cdr piece-forms)))
+         (score-pieces
+          (map (lambda (form)
+                 (let ((line (cdr form)))
+                   (cons form
+                         (match (score-form-piece form)
+                           (#f (if several?
+                                   (syntax-error 'missing-option line
+                                                 "score `~a' needs :piece, the piece it prints: this file has several pieces"
+                                                 (cadr (car form)))
+                                   (car names)))
+                           ((? piece-name-symbol? name)
+                            (unless (memq name names)
+                              (syntax-error 'undefined-piece line
+                                            "there is no piece called `~a'" name))
+                            name)
+                           (value (syntax-error 'bad-option line
+                                                "`:piece' must be a piece's name, not ~s"
+                                                value))))))
+               score-forms))
+         (score-names (map (lambda (form) (cadr (car form))) score-forms)))
+    (for-each (lambda (form)
+                (let ((name (piece-form-name form)))
+                  (when (and name
+                             (not (find (lambda (entry) (eq? (cdr entry) name)) score-pieces))
+                             (memq name score-names))
+                    (syntax-error 'duplicate-definition (cdr form)
+                                  "piece `~a' has no score, so its default score is named `~a', but a score is already called that"
+                                  name name))))
+              piece-forms)
+    score-pieces))
+
+(define (read-pieces forms dir chain)
+  "Check FORMS, a list of (DATUM . LINE), and build the file's pieces, in
+the order of their `piece' forms (ADR 0071).  DIR is where `(use
+\"file.nts\")' looks; CHAIN holds the canonical path of the piece file,
+if any.  The checks run in the order given in 03-reader.md, so a file
+with several problems always reports the same one."
   (define (named records name-of)
     (map (lambda (record) (cons (name-of record) record)) records))
   (define (build-each build definitions)
@@ -2201,113 +2291,170 @@ so a file with several problems always reports the same one."
     (filter (lambda (definition) (memq (form-head (cdr definition)) heads))
             definitions))
   (for-each check-form forms)
-  (let* ((piece-form (find-piece-form forms))
-         (piece (parse-piece-form piece-form))
+  (let* ((piece-forms (find-piece-forms forms))
+         (several? (pair? (cdr piece-forms)))
          (_ (check-not-implemented forms))
-         (definitions (file-definitions forms dir chain (make-hash-table))))
-    (let* ((scales (build-each build-scale
-                               (with-heads '(scale strokes) definitions)))
-           (instruments (build-each
-                         (lambda (form)
-                           (build-instrument form (named scales scale-name)))
-                         (with-heads '(instrument) definitions)))
-           (colotomies (build-each
-                        (lambda (form)
-                          (build-colotomy form (named instruments
-                                                      instrument-name)))
-                        (with-heads '(colotomy) definitions)))
-           (pattern-definitions (with-heads '(pattern) definitions))
-           (patterns+tokens
-            (let ((shadows (pattern-shadows pattern-definitions
-                                            (named instruments
-                                                   instrument-name))))
-              (build-each
-               (lambda (form)
-                 (build-pattern form (named instruments instrument-name)
-                                shadows))
-               pattern-definitions)))
-           (meter (piece-meter piece (named colotomies colotomy-name)
-                               (cdr piece-form)))
-           (colotomy (car meter))
-           (pickup (cadr meter))
-           (from-end? (caddr meter))
-           (part-forms (forms-with-heads forms '(part)))
-           (body (piece-body piece-form))
-           (uses (check-piece-body body (forms-with-heads forms '(section))
-                                   (cdr piece) from-end? part-forms
-                                   (cdr piece-form)))
-           (parts+lengths
-            (parameterize ((current-meter
-                            (and colotomy
-                                 (cons (colotomy-length colotomy) pickup)))
-                           (current-from-end (and from-end? pickup))
-                           (current-patterns
-                            (map (lambda (entry)
-                                   (cons (pattern-name (car entry)) entry))
-                                 patterns+tokens)))
-              (if uses
-                  (sectioned-parts uses
-                                   (map (lambda (form) (cons (cadr (car form)) form))
-                                        (forms-with-heads forms '(section)))
-                                   (named instruments instrument-name))
-                  (let loop ((todo part-forms) (done '()) (built '()))
-                    (match todo
-                      (() (reverse built))
-                      ((form . rest)
-                       (let ((part+length
-                              (build-part form (named instruments instrument-name)
-                                          (lambda () (check-part-names form done)))))
-                         (loop rest (cons form done)
-                               (cons part+length built)))))))))
-           ;; With (from-end P), the parts are written as whole cycles
-           ;; and the piece is P pulses longer.
-           (written-length (check-equal-lengths parts+lengths))
-           (written (map car parts+lengths))
-           (_ (check-whole-cycles written written-length colotomy
-                                  (if from-end? 0 pickup)))
-           (length (if from-end? (+ written-length pickup) written-length))
-           (generated (generated-parts (named instruments instrument-name)
-                                       colotomy pickup length))
-           (_ (check-generated-names written generated))
-           (parts (append written generated)))
-      (make-piece (car piece) length pickup
-                  (if colotomy (list (cons 0 colotomy)) '())
-                  scales instruments (map car patterns+tokens)
-                  parts
-                  (let ((printable (printable-parts parts))
-                        (forms (forms-with-heads forms '(score))))
-                    (if (null? forms)
-                        (list (default-score printable (car piece) length
-                                             colotomy))
-                        ;; With the meter set, so that errors found in a
-                        ;; score give cycle and pulse, like the others.
-                        (parameterize ((current-meter
-                                        (and colotomy
-                                             (cons (colotomy-length colotomy)
-                                                   pickup))))
-                          (map (lambda (form)
-                                 (build-score form printable (car piece)
-                                              length colotomy pickup))
-                               forms))))
-                  (information (cdr piece))))))
+         (definitions (file-definitions forms dir chain (make-hash-table)))
+         (scales (build-each build-scale
+                             (with-heads '(scale strokes) definitions)))
+         (instruments (build-each
+                       (lambda (form)
+                         (build-instrument form (named scales scale-name)))
+                       (with-heads '(instrument) definitions)))
+         (colotomies (build-each
+                      (lambda (form)
+                        (build-colotomy form (named instruments
+                                                    instrument-name)))
+                      (with-heads '(colotomy) definitions)))
+         (pattern-definitions (with-heads '(pattern) definitions))
+         (patterns+tokens
+          (let ((shadows (pattern-shadows pattern-definitions
+                                          (named instruments
+                                                 instrument-name))))
+            (build-each
+             (lambda (form)
+               (build-pattern form (named instruments instrument-name)
+                              shadows))
+             pattern-definitions)))
+         (part-forms (forms-with-heads forms '(part)))
+         (_ (when several?
+              (match part-forms
+                (() #t)
+                ((form . _)
+                 (part-error 'part-outside-section (cdr form)
+                             (part-form-name form) #f
+                             "a file with several pieces takes their parts from sections; put this part in a section")))))
+         (score-pieces (check-score-pieces (forms-with-heads forms '(score))
+                                           piece-forms)))
+    (map (lambda (piece-form)
+           (build-one-piece piece-form
+                            (filter-map (match-lambda
+                                          ((form . name)
+                                           (and (eq? name (piece-form-name piece-form))
+                                                form)))
+                                        score-pieces)
+                            (if several? '() part-forms)
+                            (forms-with-heads forms '(section))
+                            scales instruments colotomies patterns+tokens))
+         piece-forms)))
+
+(define (build-one-piece piece-form score-forms part-forms section-forms
+                         scales instruments colotomies patterns+tokens)
+  "Checks 12 to 16 for the piece of PIECE-FORM, with the definitions
+built once for the file: its colotomy and pickup, its body or top-level
+PART-FORMS, lengths, generated parts, then SCORE-FORMS, the scores
+that print it, or its default score."
+  (define (named records name-of)
+    (map (lambda (record) (cons (name-of record) record)) records))
+  (let* ((piece (parse-piece-form piece-form))
+         (name (piece-form-name piece-form))
+         (meter (piece-meter piece (named colotomies colotomy-name)
+                             (cdr piece-form)))
+         (colotomy (car meter))
+         (pickup (cadr meter))
+         (from-end? (caddr meter))
+         (body (piece-body piece-form))
+         (uses (check-piece-body body section-forms
+                                 (cdr piece) from-end? part-forms
+                                 (cdr piece-form)))
+         (parts+lengths
+          (parameterize ((current-meter
+                          (and colotomy
+                               (cons (colotomy-length colotomy) pickup)))
+                         (current-from-end (and from-end? pickup))
+                         (current-patterns
+                          (map (lambda (entry)
+                                 (cons (pattern-name (car entry)) entry))
+                               patterns+tokens)))
+            (if uses
+                (sectioned-parts uses
+                                 (map (lambda (form) (cons (cadr (car form)) form))
+                                      section-forms)
+                                 (named instruments instrument-name))
+                (let loop ((todo part-forms) (done '()) (built '()))
+                  (match todo
+                    (() (reverse built))
+                    ((form . rest)
+                     (let ((part+length
+                            (build-part form (named instruments instrument-name)
+                                        (lambda () (check-part-names form done)))))
+                       (loop rest (cons form done)
+                             (cons part+length built)))))))))
+         ;; With (from-end P), the parts are written as whole cycles
+         ;; and the piece is P pulses longer.
+         (written-length (check-equal-lengths parts+lengths))
+         (written (map car parts+lengths))
+         (_ (check-whole-cycles written written-length colotomy
+                                (if from-end? 0 pickup)))
+         (length (if from-end? (+ written-length pickup) written-length))
+         (generated (generated-parts (named instruments instrument-name)
+                                     colotomy pickup length))
+         (_ (check-generated-names written generated))
+         (parts (append written generated)))
+    (make-piece (car piece) length pickup
+                (if colotomy (list (cons 0 colotomy)) '())
+                scales instruments (map car patterns+tokens)
+                parts
+                (let ((printable (printable-parts parts)))
+                  (if (null? score-forms)
+                      (list (default-score (or name 'default) printable
+                                           (car piece) length colotomy))
+                      ;; With the meter set, so that errors found in a
+                      ;; score give cycle and pulse, like the others.
+                      (parameterize ((current-meter
+                                      (and colotomy
+                                           (cons (colotomy-length colotomy)
+                                                 pickup))))
+                        (map (lambda (form)
+                               (build-score form printable (car piece)
+                                            length colotomy pickup))
+                             score-forms))))
+                (information (cdr piece))
+                name)))
 
 (define (read-port port dir chain)
-  (read-piece (read-forms port) dir chain))
+  (read-pieces (read-forms port) dir chain))
 
-(define* (read-piece-port port #:key directory)
-  "Read a piece from PORT.  Raise a &notasi-syntax-error on any error.
+(define (only-piece pieces)
+  "The one piece of PIECES, a file's; `several-pieces' if it has more."
+  (match pieces
+    ((piece) piece)
+    (_ (syntax-error 'several-pieces #f
+                     "this file has ~a pieces; read it with read-pieces-file"
+                     (length pieces)))))
+
+(define* (read-pieces-port port #:key directory)
+  "Read the pieces in PORT, as a list in the order their `piece' forms
+are written (ADR 0071).  Raise a &notasi-syntax-error on any error.
 DIRECTORY is where `(use \"file.nts\")' looks; it defaults to the
 current directory."
   (read-port port (or directory (getcwd)) '()))
 
-(define* (read-piece-string str #:key directory)
-  "Read a piece from the string STR.  See `read-piece-port'."
+(define* (read-pieces-string str #:key directory)
+  "Read the pieces in the string STR.  See `read-pieces-port'."
   (call-with-input-string str
-    (lambda (port) (read-piece-port port #:directory directory))))
+    (lambda (port) (read-pieces-port port #:directory directory))))
 
-(define (read-piece-file path)
-  "Read a piece from the file at PATH.  Errors report PATH as their file."
+(define (read-pieces-file path)
+  "Read the pieces in the file at PATH.  Errors report PATH as their
+file."
   (parameterize ((current-source-file path))
     (call-with-source-file path
       (lambda (port)
         (read-port port (dirname path) (list (canonicalize-path path)))))))
+
+(define* (read-piece-port port #:key directory)
+  "Read the one piece in PORT.  Raise a &notasi-syntax-error on any
+error, `several-pieces' for a file with more than one.  DIRECTORY is
+where `(use \"file.nts\")' looks; it defaults to the current directory."
+  (only-piece (read-pieces-port port #:directory directory)))
+
+(define* (read-piece-string str #:key directory)
+  "Read the one piece in the string STR.  See `read-piece-port'."
+  (only-piece (read-pieces-string str #:directory directory)))
+
+(define (read-piece-file path)
+  "Read the one piece in the file at PATH.  Errors report PATH as their
+file."
+  (parameterize ((current-source-file path))
+    (only-piece (read-pieces-file path))))

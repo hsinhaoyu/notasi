@@ -24,7 +24,9 @@
             compile-typst
             render-piece
             render-score
-            render-one-file))
+            render-one-file
+            render-scores-one-file
+            file-scores))
 
 (define (typst-error message . irritants)
   (raise-exception
@@ -224,12 +226,20 @@ folder that is deleted afterwards, or in KEEP-IN, which is kept."
 its own page sized to it, in order, with its title, subtitle and
 caption; return OUT-PATH.  The files are made as `render-score' makes
 them, one figure file per score."
+  (render-scores-one-file (map (lambda (score) (cons piece score)) scores)
+                          out-path #:keep-in keep-in))
+
+(define* (render-scores-one-file pieces+scores out-path #:key keep-in)
+  "Like `render-one-file', for PIECES+SCORES, a list of (PIECE . SCORE),
+each score one of its piece's: a file's scores, from any of its pieces."
   (unless (string=? (output-format out-path) "pdf")
     (typst-error "several scores can only be drawn to one .pdf file"
                  out-path))
-  (let ((figures (map (lambda (score) (layout-score piece score)) scores))
+  (let ((figures (map (match-lambda
+                        ((piece . score) (layout-score piece score)))
+                      pieces+scores))
         (names (map (lambda (i) (format #f "piece-~a.json" (1+ i)))
-                    (iota (length scores)))))
+                    (iota (length pieces+scores)))))
     (call-with-render-folder keep-in
       (lambda (dir)
         (for-each (lambda (figure name)
@@ -239,18 +249,34 @@ them, one figure file per score."
                     (pages-entry-text names (choose-font (installed-fonts))))
         (compile-typst (in-vicinity dir "piece.typ") out-path)))))
 
+(define (file-scores pieces)
+  "The scores of a file whose pieces are PIECES (05, \"Iteration 7\"), as
+(PIECE . SCORE): the scores written, in file order, then the default
+scores of the pieces that have none, in piece order."
+  (define (line-of score)
+    (source-location-line (score-location score)))
+  (let ((all (append-map (lambda (piece)
+                           (map (lambda (score) (cons piece score))
+                                (piece-scores piece)))
+                         pieces)))
+    (append (sort (filter (lambda (entry) (score-location (cdr entry))) all)
+                  (lambda (a b) (< (line-of (cdr a)) (line-of (cdr b)))))
+            (remove (lambda (entry) (score-location (cdr entry))) all))))
+
 (define* (render-piece nts-path out-path #:key score keep-in ppi)
-  "Draw the score SCORE (a symbol) of the piece in NTS-PATH, or its first
-score (its default score if it has none) without SCORE, to OUT-PATH
+  "Draw the score SCORE (a symbol) of the file NTS-PATH, from whichever
+of its pieces holds it, or the file's first score without SCORE (see
+`file-scores'), to OUT-PATH
 (.pdf, .png or .svg), and return OUT-PATH.  A PNG is drawn at PPI
 pixels per inch (default 144).  The figure, template and entry file are
 made in a temporary folder that is deleted afterwards, or in KEEP-IN,
 which is kept.  Reader errors pass through unchanged; a score the piece
 doesn't have is an &error."
   (check-ppi out-path ppi)              ; a bad extension fails first
-  (let* ((piece (read-piece-file nts-path))
+  (let* ((scores (file-scores (read-pieces-file nts-path)))
          (chosen (if score
-                     (or (piece-score piece score)
+                     (or (find (lambda (entry) (eq? (score-name (cdr entry)) score))
+                               scores)
                          (raise-exception
                           (make-exception
                            (make-error)
@@ -259,5 +285,6 @@ doesn't have is an &error."
                                     nts-path score))
                            (make-exception-with-irritants
                             (list score nts-path)))))
-                     (car (piece-scores piece)))))
-    (render-score piece chosen out-path #:ppi ppi #:keep-in keep-in)))
+                     (car scores))))
+    (render-score (car chosen) (cdr chosen) out-path #:ppi ppi
+                  #:keep-in keep-in)))

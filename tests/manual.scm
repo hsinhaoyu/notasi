@@ -121,9 +121,10 @@ SCORE a symbol."
               (list-matches figure-pattern (slurp page))))
 
 (define (has-score? example score)
-  "Does EXAMPLE read, with a score SCORE?"
+  "Does EXAMPLE read, with a score SCORE in one of its pieces (ADR 0071)?"
   (guard (e (#t #f))
-    (and (piece-score (read-piece-file example) score) #t)))
+    (any (lambda (piece) (and (piece-score piece score) #t))
+         (read-pieces-file example))))
 
 ;; A page uses a file by {{#include}}, or an example as a drawn figure.
 (define included (append (append-map includes pages) (append-map figures pages)))
@@ -133,7 +134,7 @@ SCORE a symbol."
 (for-each
  (lambda (f)
    (test-assert (string-append "example reads: " f)
-     (piece? (read-piece-file f))))
+     (every piece? (read-pieces-file f))))
  examples)
 
 (for-each

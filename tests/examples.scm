@@ -157,17 +157,28 @@ paths.  None if DIR doesn't exist."
     ((score) (not (score-location score)))
     (_ #f)))
 
-(define (image-names name piece)
-  "The images, NAME.png or NAME_SCORE.png, of the gallery file NAME."
-  (if (default-score-only? piece)
-      (list (string-append name ".png"))
-      (map (lambda (score)
-             (string-append name "_" (symbol->string (score-name score))
-                            ".png"))
-           (piece-scores piece))))
+(define (image-names name pieces)
+  "The images of the gallery file NAME, whose pieces are PIECES: NAME.png
+for a single unnamed piece's `default' score, else NAME_SCORE.png for
+each score of each piece (ADR 0071)."
+  (match pieces
+    (((? (lambda (p) (and (not (piece-name p)) (default-score-only? p)))))
+     (list (string-append name ".png")))
+    (_ (append-map
+        (lambda (piece)
+          (map (lambda (score)
+                 (string-append name "_" (symbol->string (score-name score))
+                                ".png"))
+               (piece-scores piece)))
+        pieces))))
 
 (define (read-or-false path)
+  "The one piece of the file at PATH, or #f if it doesn't read."
   (guard (e (#t #f)) (read-piece-file path)))
+
+(define (read-pieces-or-false path)
+  "The pieces of the file at PATH, or #f if it doesn't read."
+  (guard (e (#t #f)) (read-pieces-file path)))
 
 (define pages
   (map (lambda (f) (string-append manual-src "/" f))
@@ -262,7 +273,7 @@ paths.  None if DIR doesn't exist."
 (for-each
  (lambda (f)
    (test-assert (string-append "gallery file reads: " f)
-     (read-or-false (string-append gallery "/" f))))
+     (read-pieces-or-false (string-append gallery "/" f))))
  gallery-files)
 
 (test-equal "gallery/images/ holds one PNG per score of each gallery file and per LilyPond file, nothing else"
@@ -270,8 +281,8 @@ paths.  None if DIR doesn't exist."
    (append
     (append-map
      (lambda (f)
-       (let ((piece (read-or-false (string-append gallery "/" f))))
-         (if piece (image-names (string-drop-right f 4) piece) '())))
+       (let ((pieces (read-pieces-or-false (string-append gallery "/" f))))
+         (if pieces (image-names (string-drop-right f 4) pieces) '())))
      gallery-files)
     (map (lambda (f) (string-append (string-drop-right f 3) ".png"))
          (files-in gallery ".ly"))))

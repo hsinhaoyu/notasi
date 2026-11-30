@@ -160,6 +160,11 @@ chooses the kind of file: `.json`, which other programs can read, or
 `.scm`, the same in Scheme's own lists. `-` prints the JSON instead of
 saving it, and prints nothing else.
 
+A file with several pieces saves each to its own file, the piece's
+name added before the ending: `--save-piece out.json` writes
+`out_short.json` and `out_long.json`. `-` can't print several pieces,
+so it is an error then (see [Several pieces in a file](several-pieces.md)).
+
 To save it without drawing, use it with `--list`:
 
 ```text

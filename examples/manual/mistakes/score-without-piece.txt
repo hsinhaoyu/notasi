@@ -1,0 +1,1 @@
+score-without-piece.nts:8: score `ugal' needs :piece, the piece it prints: this file has several pieces

@@ -169,7 +169,7 @@ the symbol absent if a step doesn't exist."
 
 (test-group "piece->json: the piece"
   (test-equal "the piece's keys, in order"
-    '("version" "title" "length" "pickup" "info" "colotomies" "scales"
+    '("version" "name" "title" "length" "pickup" "info" "colotomies" "scales"
       "instruments" "patterns" "parts" "scores")
     (keys small-json))
   (test-equal "version is 2" 2 (ref small-json "version"))
@@ -511,8 +511,8 @@ the symbol absent if a step doesn't exist."
   (test-equal "(version 2) first" '(version 2)
     (and (pair? small-sexp) (pair? (cdr small-sexp)) (cadr small-sexp)))
   (test-equal "the piece's fields, in order"
-    '(version title length pickup info colotomies scales instruments patterns
-      parts scores)
+    '(version name title length pickup info colotomies scales instruments
+      patterns parts scores)
     (map (lambda (f) (and (pair? f) (car f))) (fields small-sexp)))
   (test-equal "(title \"Small\")" '(title "Small") (field small-sexp 'title))
   (test-equal "(length 4)" '(length 4) (field small-sexp 'length))
@@ -719,6 +719,113 @@ the symbol absent if a step doesn't exist."
                ((m . _) (field m 'show-duration))
                (_ #f)))
            groups))))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/several-pieces (02, "Iteration 7",
+;;; "Saving the piece"; ADR 0071): the piece's JSON gains `name` after
+;;; `version`, null for a single unnamed piece, else the name as a
+;;; string; the s-expression likewise, (name #f) or (name NAME). The
+;;; version stays 2.
+;;; Choices made where the docs are not explicit:
+;;; - In the s-expression the name is a symbol, as every name is.
+;;; - Each piece of a file with several is saved on its own, holding
+;;;   only its own parts and scores (02: "One saved piece per piece").
+;;; read-pieces-string is looked up at run time, so while it doesn't
+;;; exist these tests fail and the rest of the file still runs.
+
+(define (reader-proc name)
+  "The procedure NAME of (notasi reader), or one that raises."
+  (let ((v (module-variable (resolve-interface '(notasi reader)) name)))
+    (if v
+        (variable-ref v)
+        (lambda args (error "not exported by (notasi reader):" name)))))
+
+(define two-pieces-text
+  "(scale sel ding dong deng)
+(instrument ugal sel ding1 dong1 deng1)
+(section A (part :instrument ugal :name melody ding1 dong1))
+(section B (part :instrument ugal :name low deng1 deng1))
+(piece one \"One\" A)
+(piece two \"Two\" A B)
+(score s :piece two (group \"U\" melody low))
+")
+
+(define two-pieces
+  (try (lambda () ((reader-proc 'read-pieces-string) two-pieces-text))))
+
+(define (nth-piece n)
+  (if (and (list? two-pieces) (> (length two-pieces) n))
+      (list-ref two-pieces n)
+      'failed))
+
+(define one-json (try (lambda () (piece->json (nth-piece 0)))))
+(define two-json (try (lambda () (piece->json (nth-piece 1)))))
+(define two-sexp (try (lambda () (piece->sexp (nth-piece 1)))))
+
+(test-group "iteration 7: several pieces: the saved piece's name"
+  (test-equal "the piece's keys: name after version"
+    '("version" "name" "title" "length" "pickup" "info" "colotomies" "scales"
+      "instruments" "patterns" "parts" "scores")
+    (keys small-json))
+  (test-eq "a single unnamed piece: name is null" 'null (ref small-json "name"))
+  (test-eq "the template piece: name is null" 'null (ref gilak-json "name"))
+  (test-assert "\"name\": null in the text, after the version"
+    (let ((text (try (lambda () (json-string small-json)))))
+      (and (string? text)
+           (string-contains text "\"version\": 2,")
+           (string-contains text "\"name\": null,")
+           (< (string-contains text "\"version\"")
+              (string-contains text "\"name\"")
+              (string-contains text "\"title\"")))))
+  (test-equal "the version stays 2" 2 (ref small-json "version"))
+  (test-equal "the s-expression: (name #f) after (version 2)"
+    '((version 2) (name #f))
+    (and (list? small-sexp) (>= (length small-sexp) 3)
+         (list (cadr small-sexp) (caddr small-sexp))))
+  (test-equal "a single named piece: its name, a string"
+    "solo"
+    (ref (try (lambda ()
+                (piece->json
+                 (car ((reader-proc 'read-pieces-string)
+                       "(piece solo \"Solo\")")))))
+         "name"))
+  (test-equal "a single named piece read with read-piece-string: the same"
+    "solo"
+    (ref (try (lambda () (piece->json (read-piece-string "(piece solo \"Solo\")"))))
+         "name")))
+
+(test-group "iteration 7: several pieces: each piece saved on its own"
+  (test-equal "two pieces are read" 2
+    (and (list? two-pieces) (length two-pieces)))
+  (test-equal "names: one, two" '("one" "two")
+    (list (ref one-json "name") (ref two-json "name")))
+  (test-equal "the version: 2 for each" '(2 2)
+    (list (ref one-json "version") (ref two-json "version")))
+  (test-equal "titles" '("One" "Two")
+    (list (ref one-json "title") (ref two-json "title")))
+  (test-equal "the shared definitions: in each" '(#t #t)
+    (list (vector? (ref one-json "instruments"))
+          (not (eq? 'absent (find-named (ref two-json "instruments") "ugal")))))
+  (test-assert "one: melody, not low"
+    (and (not (eq? 'absent (find-named (ref one-json "parts") "melody")))
+         (eq? 'absent (find-named (ref one-json "parts") "low"))))
+  (test-assert "two: melody and low"
+    (and (not (eq? 'absent (find-named (ref two-json "parts") "melody")))
+         (not (eq? 'absent (find-named (ref two-json "parts") "low")))))
+  (test-equal "one's scores: its default score, named one" '("one")
+    (let ((v (ref one-json "scores")))
+      (and (vector? v) (map (lambda (s) (ref s "name")) (vector->list v)))))
+  (test-equal "two's scores: the score that names it" '("s")
+    (let ((v (ref two-json "scores")))
+      (and (vector? v) (map (lambda (s) (ref s "name")) (vector->list v)))))
+  (test-equal "the s-expression: (name two)" '(name two)
+    (and (list? two-sexp) (>= (length two-sexp) 3) (caddr two-sexp)))
+  (test-assert "save-piece writes a named piece's JSON"
+    (let* ((dir (tmp-dir))
+           (path (string-append dir "/two.json")))
+      (try (lambda () (save-piece (nth-piece 1) path)))
+      (and (file-exists? path)
+           (string-contains (read-text path) "\"name\": \"two\",")))))
 
 (define runner (test-runner-current))
 (test-end "save")

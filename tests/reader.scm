@@ -571,7 +571,7 @@ none (what v1 called piece-groups)."
   (let* ((path (write-temp-file "dup.nts"
                                 (lines "(piece \"A\")" ";; again" "(piece \"B\")")))
          (c (catch-syntax-error (lambda () (read-piece-file path)))))
-    (test-equal "error kind" 'duplicate-piece (kind-of c))
+    (test-equal "error kind: two unnamed pieces (ADR 0071)" 'unnamed-piece (kind-of c))
     (test-equal "error file is the path given" path
       (and (notasi-syntax-error? c) (notasi-syntax-error-file c)))
     (test-equal "error line" 3
@@ -605,7 +605,7 @@ none (what v1 called piece-groups)."
     (test-assert "is an &error" (error? c))
     (test-assert "carries a &message" (exception-with-message? c))
     (test-assert "message is a string" (string? (exception-message c)))
-    (test-equal "kind is a symbol" 'duplicate-piece (notasi-syntax-error-kind c))
+    (test-equal "kind is a symbol" 'unnamed-piece (notasi-syntax-error-kind c))
     (test-equal "file" #f (notasi-syntax-error-file c))
     (test-equal "line" 2 (notasi-syntax-error-line c))
     (test-equal "part is #f for a piece-form error" #f
@@ -797,28 +797,33 @@ none (what v1 called piece-groups)."
     '(missing-piece #f)
     (string-error (lines "(scale selisir ding dong)" score-form))))
 
-(test-group "piece-not-first"
-  (test-equal "use before piece" '(piece-not-first 1)
+(test-group "a piece after other forms"
+  ;; Since feat/several-pieces (ADR 0071), `piece' may come after `use'
+  ;; and definitions: piece-not-first is gone.
+  (test-equal "use before piece" 'no-error
     (string-error (lines "(use gong-kebyar)" "(piece \"P\")")))
-  (test-equal "scale before piece, after comments" '(piece-not-first 3)
+  (test-equal "scale before piece, after comments" 'no-error
     (string-error (lines ";; c" "" "(scale selisir ding)" "(piece \"P\")")))
-  (test-equal "piece-not-first comes before bad-title" '(piece-not-first 1)
+  (test-equal "the piece's bad-title, wherever it is" '(bad-title 2)
     (string-error (lines "(scale s a)" "(piece 1)")))
-  (test-equal "piece-not-first comes before a score error" '(piece-not-first 1)
+  (test-equal "a score before the piece: the score's error" '(undefined-part 1)
     (string-error (lines score-form "(piece \"P\")"))))
 
-(test-group "duplicate-piece"
-  (test-equal "second piece on line 2" '(duplicate-piece 2)
+(test-group "two unnamed pieces"
+  ;; Since feat/several-pieces (ADR 0071): a file may hold several
+  ;; pieces, each named; two unnamed ones are unnamed-piece, at the
+  ;; second (duplicate-piece is gone).
+  (test-equal "second piece on line 2" '(unnamed-piece 2)
     (string-error (lines "(piece \"A\")" "(piece \"B\")")))
-  (test-equal "second piece on line 4" '(duplicate-piece 4)
+  (test-equal "second piece on line 4" '(unnamed-piece 4)
     (string-error (lines "(piece \"A\")" "" ";; again" "(piece \"B\")")))
-  (test-equal "identical duplicate is still a duplicate" '(duplicate-piece 2)
+  (test-equal "identical pieces" '(unnamed-piece 2)
     (string-error (lines "(piece \"A\")" "(piece \"A\")")))
-  (test-equal "duplicate-piece comes before bad-title" '(duplicate-piece 2)
+  (test-equal "each piece's title is checked first: bad-title" '(bad-title 1)
     (string-error (lines "(piece 1)" "(piece 2)")))
-  (test-equal "duplicate-piece comes before bad-option" '(duplicate-piece 2)
+  (test-equal "unnamed-piece comes before the body's bad-body" '(unnamed-piece 2)
     (string-error (lines "(piece \"A\" 4)" "(piece \"B\")")))
-  (test-equal "duplicate-piece comes before a score error" '(duplicate-piece 3)
+  (test-equal "unnamed-piece comes before a score error" '(unnamed-piece 3)
     (string-error (lines "(piece \"A\")" score-form "(piece \"B\")"))))
 
 ;;; ------------------------------------------------------------------
@@ -10095,6 +10100,653 @@ both have the same pickup, length and parts' events."
       '((0 2 (0)) (2 3 (1)) (5 1 (0)) (6 1 (0)) (7 1 (0)))
       (and=> (apply read-sec+ "C E" sections)
              (lambda (pc) (part-triples pc 'ugal))))))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/several-pieces (ADR 0071; 01, "(piece
+;;; TITLE ...)", "part", the score's `:piece` and "Files without a
+;;; score"; 02, "Iteration 7"; 03, "Iteration 7": "Public interface",
+;;; "Steps", "Check order" and "Error cases"): read-pieces-file,
+;;; read-pieces-port and read-pieces-string give a list of pieces, in
+;;; the order their `piece` forms are written; each holds every
+;;; definition and only its own parts and scores; piece names; `:piece`
+;;; on scores; default scores named after their piece; `piece` anywhere
+;;; after the templates; and the errors `bad-title`, `bad-form` (a name
+;;; with `_`), `unnamed-piece`, `duplicate-definition` (two pieces with
+;;; one name; score names across the file; a default score's name),
+;;; `several-pieces`, `part-outside-section`, `bad-option`,
+;;; `undefined-piece` and `missing-option` for `:piece`.
+;;; Choices made where the docs are not explicit:
+;;; - A piece with no body in a file with several pieces reads with no
+;;;   written parts (only the generated ones), length 0, as a one-piece
+;;;   file with no parts reads: with several pieces there are no
+;;;   top-level parts for it to take.
+;;; - One part name on different instruments in sections used by
+;;;   different pieces reads: part names are unique within each piece,
+;;;   and part-on-two-instruments is checked within a piece.
+;;; - A piece's colotomy generates its parts in that piece only, so a
+;;;   written part in another piece may share a generated part's name.
+;;; - Two unnamed pieces are `unnamed-piece` (no longer
+;;;   duplicate-piece), with read-piece-string too: the file is wrong
+;;;   whichever procedure reads it. A three-piece file's unnamed-piece
+;;;   is tested for its kind only.
+;;; - `(piece NAME)` and `(piece NAME NAME2 "T")` are `bad-title`: after
+;;;   the optional name, the title must be a string.
+;;; - Pieces, sections and patterns have separate names: a piece may be
+;;;   named as a section or a pattern.
+;;; - A score's default title is its piece's title.
+;;; - `several-pieces` is tested on files that are otherwise correct.
+;;; - Check order across pieces (03, "Check order": checks 12 to 16 run
+;;;   for each piece in turn, in file order): the first piece's score
+;;;   error comes before the second piece's colotomy or part error.
+;;;   undefined-piece and missing-option come after check 7 (a duplicate
+;;;   definition first) and before any piece's parts are expanded.
+;;;   unnamed-piece and a duplicate piece name (check 3) come before
+;;;   check 7 and before score errors.
+;;; The new procedures are looked up at run time, so while they don't
+;;; exist these tests fail and the rest of the file still runs.
+
+(define (rd-proc name)
+  "The procedure (notasi reader) exports as NAME, or one that raises."
+  (let ((v (module-variable (resolve-interface '(notasi reader)) name)))
+    (if v
+        (variable-ref v)
+        (lambda args (error "not exported by (notasi reader):" name)))))
+
+(define (pn pc)
+  "PC's piece-name, or the condition raised."
+  (guard (c (#t c)) ((sd-proc 'piece-name) pc)))
+
+(define (pieces-string str . args)
+  (apply (rd-proc 'read-pieces-string) str args))
+
+(define (read-pieces . strs)
+  "The pieces read from the lines STRS, or #f if reading raises."
+  (try-read (lambda () (pieces-string (apply lines strs)))))
+
+(define (pieces-error . strs)
+  "(KIND LINE) for reading the lines STRS with read-pieces-string."
+  (error-kind+line (lambda () (pieces-string (apply lines strs)))))
+
+(define (pieces-kind . strs)
+  (kind-of (catch-syntax-error (lambda () (pieces-string (apply lines strs))))))
+
+(define (nth pcs n)
+  "The Nth piece of PCS, or #f."
+  (and (list? pcs) (> (length pcs) n) (list-ref pcs n)))
+
+(define (score-names pc) (and pc (map score-name (piece-scores pc))))
+
+;;; sec-lines on lines 1 to 10, then three sections:
+;;;   A (2 pulses): reyong 1 2, ugal 3:2;  B (3): reyong 3 4 5;  C (2): gong G P.
+(define mp-sections
+  (list "(section A"                              ; 11
+        "  (part :instrument reyong 1 2)"         ; 12
+        "  (part :instrument ugal 3:2))"          ; 13
+        "(section B"                              ; 14
+        "  (part :instrument reyong 3 4 5))"      ; 15
+        "(section C"                              ; 16
+        "  (part :instrument gong G P))"))        ; 17
+
+(define (mp+ . more)
+  "sec-lines from line 1, the sections A, B and C, then MORE from line 18."
+  (apply lines (append sec-lines mp-sections more)))
+
+(define (read-mp+ . more)
+  (try-read (lambda () (pieces-string (apply mp+ more)))))
+
+(define (mp-error . more)
+  (error-kind+line (lambda () (pieces-string (apply mp+ more)))))
+
+(define mp-pieces
+  (list "(piece one \"One\" A B)"                 ; 18
+        "(piece two \"Two\" A C)"))               ; 19
+
+(test-group "iteration 7: several pieces: the reader's procedures"
+  (for-each
+   (lambda (name)
+     (test-assert (format #f "~a is exported" name)
+       (and (module-variable (resolve-interface '(notasi reader)) name) #t)))
+   '(read-pieces-file read-pieces-port read-pieces-string))
+  (test-assert "piece-name is exported by (notasi piece)"
+    (and (module-variable (resolve-interface '(notasi piece)) 'piece-name) #t)))
+
+(test-group "iteration 7: several pieces: a list of pieces, in order"
+  (let* ((pcs (apply read-mp+ mp-pieces))
+         (one (nth pcs 0))
+         (two (nth pcs 1)))
+    (test-equal "two pieces" 2 (and (list? pcs) (length pcs)))
+    (test-assert "each is a piece" (and (list? pcs) (every piece? pcs)))
+    (test-equal "their names, in the order written" '(one two)
+      (and (list? pcs) (map pn pcs)))
+    (test-equal "their titles" '("One" "Two")
+      (and (list? pcs) (map piece-title pcs)))
+    (test-equal "one: the parts of A and B, in body order" '(reyong ugal)
+      (written-names one))
+    (test-equal "two: the parts of A and C" '(reyong ugal gong)
+      (written-names two))
+    (test-equal "lengths: 5 and 4" '(5 4)
+      (and one two (list (piece-length one) (piece-length two))))
+    (test-equal "one's reyong: A's tokens, then B's"
+      '((0 1 (0)) (1 1 (1)) (2 1 (2)) (3 1 (3)) (4 1 (4)))
+      (and one (part-triples one 'reyong)))
+    (test-equal "two's ugal: A's note, silent in C" '((0 2 (2)))
+      (and two (part-triples two 'ugal)))
+    (test-equal "two's gong: C's strokes" '((2 1 (0)) (3 1 (1)))
+      (and two (part-triples two 'gong)))
+    (test-equal "every definition in each: scales"
+      '((selisir gong-strokes kempli-strokes) (selisir gong-strokes kempli-strokes))
+      (and one two (list (scale-names one) (scale-names two))))
+    (test-equal "every definition in each: instruments"
+      '((reyong ugal gong kempli) (reyong ugal gong kempli))
+      (and one two (list (instrument-names one) (instrument-names two))))
+    (test-equal "every definition in each: patterns"
+      '((two pu) (two pu))
+      (and one two (list (map pattern-name (piece-patterns one))
+                         (map pattern-name (piece-patterns two)))))
+    (test-equal "the timekeeper for each, over its own length" '(5 4)
+      (and one two
+           (map (lambda (pc)
+                  (let ((k (part-named pc 'kempli)))
+                    (and (eq? (part-origin k) 'timekeeper)
+                         (length (part-events k)))))
+                (list one two))))
+    (test-equal "each piece's default score, named after it" '((one) (two))
+      (and one two (list (score-names one) (score-names two))))
+    (test-equal "one's default score: every part in its own group"
+      '((reyong) (ugal) (kempli))
+      (and one (map group-part-names (default-groups one))))
+    (test-equal "a default score's title: its piece's" '("One" "Two")
+      (and one two (map (lambda (pc) (score-title (car (piece-scores pc))))
+                        (list one two))))
+    (test-equal "piece-score finds the default score by the piece's name" 'one
+      (and one (guard (c (#t c)) (score-name (piece-score one 'one))))))
+  (test-equal "the pieces in the order of their piece forms, not by name" '(two one)
+    (and=> (read-mp+ "(piece two \"Two\" A C)" "(piece one \"One\" A B)")
+           (lambda (pcs) (map pn pcs))))
+  (test-equal "pieces before the definitions and sections" '(one two)
+    (and=> (read-pieces (car mp-pieces) (cadr mp-pieces)
+                        (apply lines (append sec-lines mp-sections)))
+           (lambda (pcs) (map pn pcs))))
+  (test-equal "pieces between the sections" '((reyong ugal) (reyong ugal gong))
+    (and=> (try-read
+            (lambda ()
+              (pieces-string
+               (apply lines
+                      (append sec-lines
+                              (list-head mp-sections 3)
+                              (list (car mp-pieces))
+                              (list-tail mp-sections 3)
+                              (list (cadr mp-pieces)))))))
+           (lambda (pcs) (map written-names pcs))))
+  (test-equal "three pieces" '(one two three)
+    (and=> (apply read-mp+ (append mp-pieces (list "(piece three \"Three\" B)")))
+           (lambda (pcs) (map pn pcs))))
+  (test-equal "a piece's body may use one section twice; the other piece is unchanged"
+    '(7 4)
+    (and=> (read-mp+ "(piece one \"One\" A B A)" "(piece two \"Two\" A C)")
+           (lambda (pcs) (map piece-length pcs)))))
+
+(test-group "iteration 7: several pieces: a file with one piece"
+  (let ((pcs (read-pieces "(piece \"P\")")))
+    (test-equal "a list of one" 1 (and (list? pcs) (length pcs)))
+    (test-equal "an unnamed piece: name #f" '(#f)
+      (and (pair? pcs) (list (pn (car pcs)))))
+    (test-equal "its default score: default" '(default)
+      (and (pair? pcs) (score-names (car pcs)))))
+  (test-equal "read-piece-string: name #f" '(#f)
+    (and=> (try-read-string "(piece \"P\")") (lambda (pc) (list (pn pc)))))
+  (let ((pcs (read-pieces "(piece solo \"Solo\")")))
+    (test-equal "a named piece: its name" 'solo (and (pair? pcs) (pn (car pcs))))
+    (test-equal "its title" "Solo" (and (pair? pcs) (piece-title (car pcs))))
+    (test-equal "a single named piece's default score is named after it" '(solo)
+      (and (pair? pcs) (score-names (car pcs)))))
+  (let ((pc (try-read-string "(piece solo \"Solo\")")))
+    (test-equal "read-piece-string: a named piece" 'solo (and pc (pn pc)))
+    (test-equal "read-piece-string: its default score" '(solo) (score-names pc)))
+  (test-equal "a named piece with top-level parts and no sections" '(ugal reyong)
+    (and=> (try-read-string "(piece solo \"Solo\")"
+                            (apply lines sec-lines)
+                            "(part :instrument ugal 1 2)"
+                            "(part :instrument reyong 1 2)")
+           written-names))
+  (test-equal "a named piece with a body" '(reyong ugal)
+    (and=> (apply try-read-string "(piece solo \"Solo\" A)"
+                  (append sec-lines mp-sections))
+           written-names))
+  (test-equal "a named piece with options: name, colotomy and length" '(solo gilak 8)
+    (and=> (try-read-string "(piece solo \"Solo\" :colotomy gilak)"
+                            (apply lines colo-lines)
+                            "(part :instrument ugal 1:8)")
+           (lambda (pc) (list (pn pc) (colotomy-name (the-colotomy pc))
+                              (piece-length pc)))))
+  (let* ((pcs (try-read (lambda () ((rd-proc 'read-pieces-file) gilak-file))))
+         (pc (try-read (lambda () (read-piece-file gilak-file)))))
+    (test-equal "read-pieces-file on gilak.nts: a list of one" 1
+      (and (list? pcs) (length pcs)))
+    (test-equal "the same title and scores as read-piece-file"
+      (list "Gilak" '(full second-cycle) #f)
+      (and (pair? pcs)
+           (list (piece-title (car pcs)) (score-names (car pcs)) (pn (car pcs)))))
+    (test-equal "the same parts and events as read-piece-file"
+      (piece-triples pc) (and (pair? pcs) (piece-triples (car pcs)))))
+  (let ((pcs (try-read (lambda () ((rd-proc 'read-pieces-file) tenzer1-file)))))
+    (test-equal "read-pieces-file on tenzer1.nts: its default score" '(default)
+      (and (pair? pcs) (score-names (car pcs))))))
+
+(test-group "iteration 7: several pieces: read-pieces-port and read-pieces-file"
+  (let ((pcs (try-read
+              (lambda ()
+                (call-with-input-string (apply mp+ mp-pieces)
+                  (lambda (port) ((rd-proc 'read-pieces-port) port)))))))
+    (test-equal "read-pieces-port: the pieces, in order" '(one two)
+      (and (list? pcs) (map pn pcs))))
+  (let ((dir (fresh-dir)))
+    (put-file dir "t.nts" "(scale ts a)")
+    (let ((pcs (try-read
+                (lambda ()
+                  (call-with-input-string
+                      (lines "(use \"t.nts\")" "(piece a \"A\")" "(piece b \"B\")")
+                    (lambda (port)
+                      ((rd-proc 'read-pieces-port) port #:directory dir)))))))
+      (test-equal "read-pieces-port #:directory: each piece has the template's scale"
+        '(#t #t)
+        (and (list? pcs) (map (lambda (pc) (and (memq 'ts (scale-names pc)) #t)) pcs))))
+    (test-equal "read-pieces-string #:directory" '(a b)
+      (and=> (try-read
+              (lambda ()
+                (pieces-string (lines "(use \"t.nts\")" "(piece a \"A\")" "(piece b \"B\")")
+                               #:directory dir)))
+             (lambda (pcs) (map pn pcs)))))
+  (let* ((path (write-temp-file "two-pieces.nts" (apply mp+ mp-pieces)))
+         (pcs (try-read (lambda () ((rd-proc 'read-pieces-file) path)))))
+    (test-equal "read-pieces-file: the pieces, in order" '(one two)
+      (and (list? pcs) (map pn pcs)))
+    (test-equal "a part's location: the file and its first part form in body order"
+      (list path 12 path 17)
+      (and (list? pcs) (= 2 (length pcs))
+           (list (file-of-part (cadr pcs) 'reyong) (line-of-part (cadr pcs) 'reyong)
+                 (file-of-part (cadr pcs) 'gong) (line-of-part (cadr pcs) 'gong))))
+    (let ((bad (write-temp-file "two-unnamed.nts" (lines "(piece \"A\")" "(piece \"B\")"))))
+      (test-equal "a syntax error in a file with several pieces: its file and line"
+        (list 'unnamed-piece bad 2)
+        (let ((c (catch-syntax-error (lambda () ((rd-proc 'read-pieces-file) bad)))))
+          (if (notasi-syntax-error? c)
+              (list (notasi-syntax-error-kind c) (notasi-syntax-error-file c)
+                    (notasi-syntax-error-line c))
+              c))))))
+
+(test-group "iteration 7: several pieces: read-piece-* and several-pieces"
+  (test-equal "read-piece-string: several-pieces, line #f" '(several-pieces #f)
+    (string-error (apply mp+ mp-pieces)))
+  (test-equal "read-piece-port: several-pieces, line #f" '(several-pieces #f)
+    (error-kind+line
+     (lambda ()
+       (call-with-input-string (apply mp+ mp-pieces) read-piece-port))))
+  (let ((path (write-temp-file "several.nts" (apply mp+ mp-pieces))))
+    (test-equal "read-piece-file: several-pieces, line #f" '(several-pieces #f)
+      (error-kind+line (lambda () (read-piece-file path)))))
+  (test-equal "two pieces with no body" '(several-pieces #f)
+    (string-error (lines "(piece a \"A\")" "(piece b \"B\")")))
+  (test-equal "read-pieces-string reads the same file" 2
+    (and=> (apply read-mp+ mp-pieces) length)))
+
+(test-group "iteration 7: several pieces: piece need not come first"
+  (test-equal "use, then piece" "P"
+    (and=> (try-read-string "(use gong-kebyar)" "(piece \"P\")") piece-title))
+  (test-assert "use, then piece: the template's instruments"
+    (and=> (try-read-string "(use gong-kebyar)" "(piece \"P\")")
+           (lambda (pc) (and (memq 'ugal (instrument-names pc)) #t))))
+  (test-equal "a scale, then piece" '(s)
+    (and=> (try-read-string ";; c" "" "(scale s a)" "(piece \"P\")") scale-names))
+  (test-equal "definitions, parts and a score, then piece"
+    (list "Late" '(s) '(ugal))
+    (and=> (apply try-read-string
+                  (append sec-lines
+                          (list "(part :instrument ugal 1 2)"
+                                "(score s (group \"U\" ugal))"
+                                "(piece \"Late\")")))
+           (lambda (pc) (list (piece-title pc) (score-names pc) (written-names pc)))))
+  (test-equal "a score, then piece: the score is read" '(s)
+    (score-names (apply try-read-string
+                        (append sec-lines
+                                (list "(score s (group \"U\" ugal))"
+                                      "(part :instrument ugal 1 2)"
+                                      "(piece \"Late\")")))))
+  (test-equal "use between two pieces" '(a b)
+    (and=> (read-pieces "(piece a \"A\")" "(use gong-kebyar)" "(piece b \"B\")")
+           (lambda (pcs) (map pn pcs))))
+  (let ((dir (fresh-dir)))
+    (put-file dir "t.nts" "(scale ts a)")
+    (error-tests
+     (list (list "use after a definition, piece first: use-not-first"
+                 (at 'use-not-first #f 3)
+                 (string-in dir "(piece \"P\")" "(scale s a)" "(use \"t.nts\")"))
+           (list "use after a definition, piece after it: use-not-first"
+                 (at 'use-not-first #f 2)
+                 (string-in dir "(scale s a)" "(use \"t.nts\")" "(piece \"P\")"))
+           (list "use after a section, with several pieces: use-not-first"
+                 (at 'use-not-first #f 2)
+                 (lambda ()
+                   (pieces-string
+                    (lines "(section A (part :instrument x 1))" "(use \"t.nts\")"
+                           "(piece a \"A\")" "(piece b \"B\")")
+                    #:directory dir)))
+           (list "use after a score: use-not-first"
+                 (at 'use-not-first #f 3)
+                 (string-in dir "(piece \"P\")" "(score s (group \"X\" x))"
+                            "(use \"t.nts\")"))))))
+
+(test-group "iteration 7: several pieces: piece names"
+  (test-equal "a name before the title" '(gambangan-4 "Gambangan: kotekan, four players")
+    (and=> (try-read-string "(piece gambangan-4 \"Gambangan: kotekan, four players\")")
+           (lambda (pc) (list (pn pc) (piece-title pc)))))
+  (test-equal "a piece may share a section's name" '(A B)
+    (and=> (read-mp+ "(piece A \"A\" A)" "(piece B \"B\" B)")
+           (lambda (pcs) (map pn pcs))))
+  (test-equal "a piece may share a pattern's name" '(two pu)
+    (and=> (read-mp+ "(piece two \"Two\" A)" "(piece pu \"Pu\" B)")
+           (lambda (pcs) (map pn pcs))))
+  (for-each
+   (match-lambda
+     ((name expected . strs)
+      (test-equal name expected (apply pieces-error strs))))
+   (list (list "the first piece unnamed: unnamed-piece at the second" '(unnamed-piece 2)
+               "(piece \"A\")" "(piece b \"B\")")
+         (list "the second piece unnamed: unnamed-piece at it" '(unnamed-piece 2)
+               "(piece a \"A\")" "(piece \"B\")")
+         (list "both unnamed: unnamed-piece at the second" '(unnamed-piece 2)
+               "(piece \"A\")" "(piece \"B\")")
+         (list "the second piece on line 4" '(unnamed-piece 4)
+               "(piece \"A\")" "" ";; again" "(piece \"B\")")
+         (list "two pieces with one name: duplicate-definition at the second"
+               '(duplicate-definition 3)
+               "(piece a \"A\")" ";; c" "(piece a \"B\")")
+         (list "the third piece repeats the first's name" '(duplicate-definition 3)
+               "(piece a \"A\")" "(piece b \"B\")" "(piece a \"C\")")
+         (list "a name with _: bad-form, at the piece" '(bad-form 1)
+               "(piece a_b \"AB\")")
+         (list "a name with _ in a file with several pieces" '(bad-form 2)
+               "(piece a \"A\")" "(piece b_4 \"B\")")
+         (list "a number before the title: bad-title" '(bad-title 1)
+               "(piece 4 \"A\")")
+         (list "a name and no title: bad-title" '(bad-title 1)
+               "(piece a)")
+         (list "a name, then a number: bad-title" '(bad-title 1)
+               "(piece a 4)")
+         (list "a name, then an option: bad-title" '(bad-title 1)
+               "(piece a :colotomy gilak)")
+         (list "two names before the title: bad-title" '(bad-title 1)
+               "(piece a b \"A\")")
+         (list "a list before the title: bad-title" '(bad-title 1)
+               "(piece (a) \"A\")")
+         (list "a bad title on the second piece's line" '(bad-title 2)
+               "(piece a \"A\")" "(piece b 5)")))
+  (test-equal "three pieces, one unnamed: unnamed-piece" 'unnamed-piece
+    (pieces-kind "(piece a \"A\")" "(piece b \"B\")" "(piece \"C\")"))
+  (test-equal "read-piece-string: two unnamed pieces are unnamed-piece" '(unnamed-piece 2)
+    (string-error (lines "(piece \"A\")" "(piece \"B\")")))
+  (test-equal "read-piece-string: a name with _" '(bad-form 1)
+    (string-error "(piece a_b \"AB\")")))
+
+(test-group "iteration 7: several pieces: scores and :piece"
+  (let* ((pcs (apply read-mp+
+                     (append mp-pieces
+                             (list "(score s1 :piece two (group \"R\" reyong))"   ; 20
+                                   "(score s2 :piece one (group \"U\" ugal))"     ; 21
+                                   "(score s3 :piece two (group \"G\" gong))")))) ; 22
+         (one (nth pcs 0))
+         (two (nth pcs 1)))
+    (test-equal "one: the score that names it" '(s2) (score-names one))
+    (test-equal "two: its scores in file order" '(s1 s3) (score-names two))
+    (test-equal "a score's title: its piece's" '("One" "Two" "Two")
+      (and one two (list (score-title (score-named one 's2))
+                         (score-title (score-named two 's1))
+                         (score-title (score-named two 's3)))))
+    (test-assert "a score's members are its piece's parts"
+      (and one two
+           (eq? (car (member-parts (car (score-groups (score-named one 's2)))))
+                (part-named one 'ugal))
+           (eq? (car (member-parts (car (score-groups (score-named two 's3)))))
+                (part-named two 'gong))))
+    (test-equal "a score's range: its piece's" '(5 4)
+      (and one two (list (score-to (score-named one 's2))
+                         (score-to (score-named two 's1))))))
+  (let* ((pcs (apply read-mp+
+                     (append mp-pieces
+                             (list "(score s1 :piece two (group \"R\" reyong))"))))
+         (one (nth pcs 0))
+         (two (nth pcs 1)))
+    (test-equal "a piece without a score gets its default score" '(one)
+      (score-names one))
+    (test-equal "a piece with a score gets none" '(s1) (score-names two)))
+  (test-equal "a single named piece's score may name it" '(s)
+    (score-names (try-read-string "(piece p \"P\")" (apply lines sec-lines)
+                                  "(part :instrument ugal 1)"
+                                  "(score s :piece p (group \"U\" ugal))")))
+  (test-equal "a single named piece's score may leave :piece out" '(s)
+    (score-names (try-read-string "(piece p \"P\")" (apply lines sec-lines)
+                                  "(part :instrument ugal 1)"
+                                  "(score s (group \"U\" ugal))")))
+  (test-equal "a single piece's score named as the piece" '(p)
+    (score-names (try-read-string "(piece p \"P\")" (apply lines sec-lines)
+                                  "(part :instrument ugal 1)"
+                                  "(score p (group \"U\" ugal))")))
+  (test-equal "a piece's score named as the piece, with several pieces" '((one) (s))
+    (and=> (apply read-mp+ (append mp-pieces
+                                   (list "(score one :piece one (group \"U\" ugal))"
+                                         "(score s :piece two (group \"U\" ugal))")))
+           (lambda (pcs) (map score-names pcs))))
+  ;; Errors: :piece
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (apply mp-error (append mp-pieces more)))))
+   (list (list ":piece a string: bad-option" '(bad-option 20)
+               "(score s :piece \"two\" (group \"R\" reyong))")
+         (list ":piece a number: bad-option" '(bad-option 20)
+               "(score s :piece 2 (group \"R\" reyong))")
+         (list ":piece a list: bad-option" '(bad-option 20)
+               "(score s :piece (two) (group \"R\" reyong))")
+         (list ":piece with no value: bad-option" '(bad-option 20)
+               "(score s :piece :title \"T\" (group \"R\" reyong))")
+         (list ":piece twice: duplicate-option" '(duplicate-option 20)
+               "(score s :piece two :piece two (group \"R\" reyong))")
+         (list ":piece naming no piece: undefined-piece" '(undefined-piece 21)
+               "(score s :piece two (group \"R\" reyong))"
+               "(score t :piece three (group \"R\" reyong))")
+         (list ":piece naming a section: undefined-piece" '(undefined-piece 20)
+               "(score s :piece A (group \"R\" reyong))")
+         (list "no :piece with several pieces: missing-option" '(missing-option 21)
+               "(score s :piece two (group \"R\" reyong))"
+               "(score t (group \"R\" reyong))")
+         (list "two scores with one name, for two pieces: duplicate-definition"
+               '(duplicate-definition 21)
+               "(score s :piece one (group \"R\" reyong))"
+               "(score s :piece two (group \"R\" reyong))")
+         (list "two scores with one name, for one piece: duplicate-definition"
+               '(duplicate-definition 21)
+               "(score s :piece two (group \"R\" reyong))"
+               "(score s :piece two (group \"G\" gong))")
+         (list "a written score named as a piece without scores: at that piece"
+               '(duplicate-definition 18)
+               "(score one :piece two (group \"R\" reyong))")
+         (list "the second piece's default score clashes: at the second piece"
+               '(duplicate-definition 19)
+               "(score two :piece one (group \"R\" reyong))")
+         (list "a score naming another piece's part: undefined-part"
+               '(undefined-part 20)
+               "(score s :piece one (group \"G\" gong))")))
+  (test-equal "a single unnamed piece: :piece naming no piece is undefined-piece"
+    '(undefined-piece 12)
+    (string-error (apply lines "(piece \"P\")"
+                         (append sec-lines
+                                 (list "(score s :piece p (group \"U\" ugal))")))))
+  (test-equal "a single unnamed piece: :piece default is undefined-piece too"
+    '(undefined-piece 12)
+    (string-error (apply lines "(piece \"P\")"
+                         (append sec-lines
+                                 (list "(score s :piece default (group \"U\" ugal))")))))
+  (test-equal "a single named piece: :piece naming another" '(undefined-piece 12)
+    (string-error (apply lines "(piece p \"P\")"
+                         (append sec-lines
+                                 (list "(score s :piece q (group \"U\" ugal))")))))
+  (test-equal ":piece on a group: an unknown option or wrong level" #t
+    (and (memq (car (mp-error (car mp-pieces) (cadr mp-pieces)
+                              "(score s :piece two (group \"R\" :piece two reyong))"))
+               '(unknown-option option-wrong-level))
+         #t)))
+
+(test-group "iteration 7: several pieces: parts"
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (apply mp-error more))))
+   (list (list "a top-level part after the pieces" '(part-outside-section 20)
+               (car mp-pieces) (cadr mp-pieces) "(part :instrument ugal 1 2)")
+         (list "a top-level part before the pieces" '(part-outside-section 18)
+               "(part :instrument ugal 1 2)" (car mp-pieces) (cadr mp-pieces))
+         (list "a top-level part, pieces without bodies" '(part-outside-section 20)
+               "(piece one \"One\")" "(piece two \"Two\")" "(part :instrument ugal 1 2)")))
+  (let ((pcs (read-mp+ "(piece one \"One\")" "(piece two \"Two\" A)")))
+    (test-equal "a piece with no body: no written parts" '(() (reyong ugal))
+      (and (list? pcs) (map written-names pcs)))
+    (test-equal "a piece with no body: length 0" 0
+      (and=> (nth pcs 0) piece-length))
+    (test-equal "a piece with no body: its default score" '(one)
+      (score-names (nth pcs 0))))
+  (let ((pcs (apply read-mp+
+                    (append mp-pieces
+                            (list "(section D (part :instrument gong :name p G))"     ; 20
+                                  "(section E (part :instrument ugal :name p 1 2))"   ; 21
+                                  "(piece three \"Three\" D)"                         ; 22
+                                  "(piece four \"Four\" E)")))))                      ; 23
+    (test-equal "one part name on two instruments, in two pieces: each reads"
+      '(gong ugal)
+      (and (list? pcs) (= 4 (length pcs))
+           (map (lambda (pc) (instrument-name (part-instrument (part-named pc 'p))))
+                (list-tail pcs 2)))))
+  (test-equal "part names unique in the piece: the same part name in each piece"
+    '((reyong ugal) (reyong ugal gong))
+    (and=> (apply read-mp+ mp-pieces) (lambda (pcs) (map written-names pcs))))
+  (test-equal "parts-need-names is still checked in a piece's section"
+    '(parts-need-names 21)
+    (mp-error (car mp-pieces) (cadr mp-pieces)
+              "(section D"                          ; 20
+              "  (part :instrument reyong 1) (part :instrument reyong 2))" ; 21
+              "(piece three \"Three\" D)")))
+
+;;; colo-lines on lines 1 to 10, then a section of one gilak cycle.
+(define (mpc+ . more)
+  (apply lines (append colo-lines
+                       (list "(section A (part :instrument ugal 1:8))")  ; 11
+                       more)))
+
+(test-group "iteration 7: several pieces: each piece's colotomy and pickup"
+  (let* ((pcs (try-read
+               (lambda ()
+                 (pieces-string
+                  (mpc+ "(piece g \"G\" :colotomy gilak A)"            ; 12
+                        "(piece p \"P\" :colotomy pair (x2 A))"        ; 13
+                        "(piece n \"N\" A)"                            ; 14
+                        "(piece f \"F\" :colotomy gilak :pickup (from-end 1) A)"))))) ; 15
+         (g (nth pcs 0)) (p (nth pcs 1)) (n (nth pcs 2)) (f (nth pcs 3)))
+    (test-equal "four pieces" '(g p n f) (and (list? pcs) (map pn pcs)))
+    (test-equal "their colotomies" '((gilak) (pair) () (gilak))
+      (and (list? pcs)
+           (map (lambda (pc) (map (lambda (c) (colotomy-name (cdr c)))
+                                  (piece-colotomies pc)))
+                pcs)))
+    (test-equal "g: the written part, gilak's gong, the timekeeper"
+      '((ugal written) (gong colotomy) (kempli timekeeper))
+      (and g (map (lambda (pt) (list (part-name pt) (part-origin pt))) (piece-parts g))))
+    (test-equal "p: pair's kempur and gong"
+      '((ugal written) (kempur colotomy) (gong colotomy) (kempli timekeeper))
+      (and p (map (lambda (pt) (list (part-name pt) (part-origin pt))) (piece-parts p))))
+    (test-equal "n: no colotomy's parts"
+      '((ugal written) (kempli timekeeper))
+      (and n (map (lambda (pt) (list (part-name pt) (part-origin pt))) (piece-parts n))))
+    (test-equal "g's gong: gilak over its one cycle" gilak-gong-1
+      (and g (part-triples g 'gong)))
+    (test-equal "lengths and pickups" '((8 0) (16 0) (8 0) (9 1))
+      (and (list? pcs) (= 4 (length pcs))
+           (map (lambda (pc) (list (piece-length pc) (piece-pickup pc))) pcs))))
+  (test-equal "a generated part's name may be another piece's written part's"
+    '((ugal gong kempli) (ugal gong kempli))
+    (and=> (try-read
+            (lambda ()
+              (pieces-string
+               (mpc+ "(section B (part :instrument ugal 1:4) (part :instrument gong G:4))" ; 12
+                     "(piece g \"G\" :colotomy gilak A)"
+                     "(piece w \"W\" B)"))))
+           (lambda (pcs) (map (lambda (pc) (map part-name (piece-parts pc))) pcs))))
+  (test-equal "each piece's own colotomy error: at that piece" '(undefined-colotomy 13)
+    (error-kind+line
+     (lambda ()
+       (pieces-string (mpc+ "(piece g \"G\" :colotomy gilak A)"
+                            "(piece h \"H\" :colotomy nope A)")))))
+  (test-equal "no-colotomy for one piece's pickup" '(no-colotomy 13)
+    (error-kind+line
+     (lambda ()
+       (pieces-string (mpc+ "(piece g \"G\" :colotomy gilak A)"
+                            "(piece h \"H\" :pickup (from-end 1) A)"))))))
+
+(test-group "iteration 7: several pieces: check order"
+  ;; Section D's ugal key 99 is a token error, found where a piece uses D.
+  (define bad-d "(section D (part :instrument ugal 99))")
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (apply mp-error more))))
+   (list (list "unnamed-piece before a duplicate definition" '(unnamed-piece 19)
+               "(piece \"One\" A)" "(piece two \"Two\" A)"
+               "(section A (part :instrument ugal 1))")
+         (list "a duplicate piece name before a duplicate definition"
+               '(duplicate-definition 19)
+               "(piece one \"One\" A)" "(piece one \"Two\" A)"
+               "(section A (part :instrument ugal 1))")
+         (list "unnamed-piece before a score's error" '(unnamed-piece 19)
+               "(piece \"One\" A)" "(piece two \"Two\" A)"
+               "(score s :piece nope (group \"R\" nope))")
+         (list "a duplicate definition before undefined-piece" '(duplicate-definition 21)
+               "(piece one \"One\" A)" "(piece two \"Two\" A)"
+               "(score s :piece nope (group \"R\" reyong))"
+               "(pattern two :instrument reyong 1)")
+         (list "undefined-piece before a piece's token error" '(undefined-piece 21)
+               "(piece one \"One\" D)" "(piece two \"Two\" A)" bad-d
+               "(score s :piece nope (group \"R\" reyong))")
+         (list "missing-option before a piece's token error" '(missing-option 21)
+               "(piece one \"One\" D)" "(piece two \"Two\" A)" bad-d
+               "(score s (group \"R\" reyong))")
+         (list "undefined-piece and missing-option in file order: missing first"
+               '(missing-option 20)
+               "(piece one \"One\" A)" "(piece two \"Two\" A)"
+               "(score s (group \"R\" reyong))"
+               "(score t :piece nope (group \"R\" reyong))")
+         (list "undefined-piece and missing-option in file order: undefined first"
+               '(undefined-piece 20)
+               "(piece one \"One\" A)" "(piece two \"Two\" A)"
+               "(score t :piece nope (group \"R\" reyong))"
+               "(score s (group \"R\" reyong))")
+         (list "the first piece's score error before the second piece's token error"
+               '(undefined-part 21)
+               "(piece one \"One\" A)" "(piece two \"Two\" D)" bad-d
+               "(score s :piece one (group \"R\" nope))")
+         (list "the first piece's score error before the second piece's colotomy"
+               '(undefined-part 20)
+               "(piece one \"One\" A)" "(piece two \"Two\" :colotomy nope A)"
+               "(score s :piece one (group \"R\" nope))")
+         (list "pieces in file order: the second piece's score error after the first's token error"
+               '(note-out-of-range 20)
+               "(piece one \"One\" D)" "(piece two \"Two\" A)" bad-d
+               "(score s :piece two (group \"R\" nope))")
+         (list "a later score of the first piece before the second piece's error"
+               '(undefined-part 22)
+               "(piece one \"One\" A)" "(piece two \"Two\" D)" bad-d
+               "(score s :piece two (group \"R\" reyong))"
+               "(score t :piece one (group \"R\" nope))")))
+  (test-equal "D's token error alone: note-out-of-range at its part's line"
+    '(note-out-of-range 20)
+    (mp-error "(piece one \"One\" D)" "(piece two \"Two\" A)" bad-d)))
 
 (define runner (test-runner-current))
 (test-end "reader")

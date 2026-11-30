@@ -1125,6 +1125,350 @@ while (notasi export-piece) doesn't exist."
        (string-contains (stdout-of r) "--save-piece"))))
  '(("--help") ("render" "--help")))
 
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/several-pieces (05, "Iteration 7"; ADRs
+;;; 0071, 0075): notasi render on a file with several pieces.  The
+;;; file's scores, for --score, --all, --list and drawing without
+;;; --score, are the scores written, in file order, then the default
+;;; scores of the pieces that have none, in piece order.  --save-piece
+;;; FILE writes FILE with _PIECE before its extension for each piece of
+;;; a file with several; --save-piece - is an error for such a file
+;;; (status 1, before anything is drawn).
+;;; Choices where the spec leaves room:
+;;; - That the right piece is drawn is checked by drawing SVGs and
+;;;   comparing them, byte for byte, with a one-piece file holding the
+;;;   same piece and score (a drawing doesn't depend on the file's name
+;;;   or its other pieces; checked 2026-11-30 for two one-piece files).
+;;; - A single named piece without a score: its default score is named
+;;;   after the piece (01, 03 step 12), so --list prints its name and
+;;;   --all draws NAME_PIECE.EXT; only a single unnamed piece's
+;;;   `default' is drawn to NAME.EXT and listed as nothing.
+;;; - --save-piece FILE for a single named piece writes FILE, not
+;;;   FILE_PIECE (ADR 0075: "a file with one piece is saved to FILE").
+;;; - --save-piece - with several pieces, with --list too: status 1,
+;;;   stderr one line starting "notasi: ", nothing on stdout (no score
+;;;   names), nothing drawn or saved.  The message's wording is not
+;;;   checked.
+;;; - Each saved file holds what save-piece writes for that piece, as
+;;;   read-pieces-file gives it.
+;;; read-pieces-file is looked up at run time, so while it doesn't
+;;; exist these tests fail and the rest of the file still runs.
+
+(define mp-sections
+  (string-append
+   "(use gong-kebyar)\n"
+   "(section A (part :instrument ugal a1 o2 i2 e2))\n"
+   "(section B (part :instrument ugal o2 i2 e2 o2))\n"))
+
+(define mp-pieces
+  (string-append
+   "(piece gambangan \"Gambangan\" A)\n"
+   "(piece gambangan-4 \"Gambangan: four\" A B)\n"))
+
+(define zeta-score "(score zeta :piece gambangan-4 (group \"Ugal\" ugal))\n")
+(define alpha-score "(score alpha :piece gambangan (group \"Ugal\" :palette set3 ugal))\n")
+
+(define (make-mp-dir name text)
+  "Make the folder NAME in tmp-dir holding NAME.nts with TEXT, and
+return the piece's path."
+  (let ((dir (tmp-path name)))
+    (mkdir dir)
+    (let ((nts (string-append dir "/" name ".nts")))
+      (write-text nts text)
+      nts)))
+
+;;; One-piece files, each holding one of the pieces above as it is
+;;; drawn, written in the notation every version reads.
+(define ref-dir (tmp-path "mp-ref"))
+(mkdir ref-dir)
+
+(define (ref-svg name text . args)
+  "Draw the one-piece file NAME.nts holding TEXT to NAME.svg in ref-dir,
+and return the SVG's path."
+  (let ((nts (string-append ref-dir "/" name ".nts"))
+        (svg (string-append ref-dir "/" name ".svg")))
+    (write-text nts text)
+    (apply run "render" nts "-o" svg args)
+    svg))
+
+(define ref-zeta
+  (ref-svg "zeta" (string-append "(piece \"Gambangan: four\" A B)\n" mp-sections
+                                 "(score zeta (group \"Ugal\" ugal))\n")))
+(define ref-alpha
+  (ref-svg "alpha" (string-append "(piece \"Gambangan\" A)\n" mp-sections
+                                  "(score alpha (group \"Ugal\" :palette set3 ugal))\n")))
+(define ref-default-1
+  (ref-svg "default-1" (string-append "(piece \"Gambangan\" A)\n" mp-sections)))
+(define ref-default-4
+  (ref-svg "default-4" (string-append "(piece \"Gambangan: four\" A B)\n" mp-sections)))
+
+(define read-pieces-file-proc
+  (let ((v (module-variable (resolve-interface '(notasi reader)) 'read-pieces-file)))
+    (and v (variable-ref v))))
+
+(define (expected-piece-json nts n)
+  "What save-piece writes for the Nth piece of NTS, or #f."
+  (and save-piece-proc read-pieces-file-proc
+       (let ((pieces (read-pieces-file-proc nts)))
+         (and (> (length pieces) n)
+              (call-with-output-string
+                (lambda (port)
+                  (parameterize ((current-output-port port))
+                    (save-piece-proc (list-ref pieces n) "-"))))))))
+
+(test-group "iteration 7: several pieces: the reference drawings"
+  (test-assert "(each one-piece file is drawn)"
+    (every svg-file? (list ref-zeta ref-alpha ref-default-1 ref-default-4)))
+  (test-assert "(the four drawings differ)"
+    (not (or (same-bytes? ref-zeta ref-alpha) (same-bytes? ref-default-1 ref-default-4)
+             (same-bytes? ref-alpha ref-default-1)))))
+
+(test-group "iteration 7: several pieces: render --list"
+  (let* ((nts (make-mp-dir "mp-list" (string-append mp-sections mp-pieces
+                                                    zeta-score alpha-score)))
+         (r (run "render" nts "--list")))
+    (success-checks "two pieces, each with a score: the scores in file order"
+                    r (lines "zeta" "alpha"))
+    (test-equal "draws nothing" '("mp-list.nts") (entries (dirname nts))))
+  (let* ((nts (make-mp-dir "mp-list-mixed" (string-append mp-sections zeta-score
+                                                          mp-pieces)))
+         (r (run "render" nts "--list")))
+    (success-checks "a piece without a score: the written ones, then its default score"
+                    r (lines "zeta" "gambangan")))
+  (let* ((nts (make-mp-dir "mp-list-none" (string-append mp-sections mp-pieces)))
+         (r (run "render" nts "--list")))
+    (success-checks "no score form: each piece's default score, in piece order"
+                    r (lines "gambangan" "gambangan-4")))
+  (let* ((nts (make-mp-dir "mp-list-order"
+                           (string-append mp-sections
+                                          "(piece gambangan-4 \"Gambangan: four\" A B)\n"
+                                          "(piece gambangan \"Gambangan\" A)\n")))
+         (r (run "render" nts "--list")))
+    (success-checks "default scores in the order of the piece forms"
+                    r (lines "gambangan-4" "gambangan")))
+  (let* ((nts (make-mp-dir "mp-list-named"
+                           (string-append "(piece solo \"Solo\" A)\n" mp-sections)))
+         (r (run "render" nts "--list")))
+    (success-checks "a single named piece without a score: its default score's name"
+                    r (lines "solo")))
+  (let* ((nts (make-mp-dir "mp-list-unnamed"
+                           (string-append "(piece \"Solo\" A)\n" mp-sections)))
+         (r (run "render" nts "--list")))
+    (success-checks "a single unnamed piece without a score: prints nothing, as before"
+                    r "")))
+
+(test-group "iteration 7: several pieces: render --all"
+  (let* ((nts (make-mp-dir "mp-all" (string-append mp-sections mp-pieces)))
+         (dir (dirname nts))
+         (outs (list (string-append dir "/mp-all_gambangan.svg")
+                     (string-append dir "/mp-all_gambangan-4.svg")))
+         (r (run "render" nts "--all" "--format" "svg")))
+    (success-checks "no score form: NAME_PIECE.svg for each piece, in piece order"
+                    r (apply lines outs))
+    (test-equal "no score form: writes nothing else (no NAME.svg)"
+      (sort (cons "mp-all.nts" (map basename outs)) string<?) (entries dir))
+    (test-assert "no score form: gambangan's default score"
+      (and (svg-file? (car outs)) (same-bytes? (car outs) ref-default-1)))
+    (test-assert "no score form: gambangan-4's default score"
+      (and (svg-file? (cadr outs)) (same-bytes? (cadr outs) ref-default-4))))
+  (let* ((nts (make-mp-dir "mp-all-mixed" (string-append mp-sections zeta-score
+                                                         mp-pieces alpha-score)))
+         (dir (dirname nts))
+         (outs (list (string-append dir "/mp-all-mixed_zeta.svg")
+                     (string-append dir "/mp-all-mixed_alpha.svg")))
+         (r (run "render" nts "--all" "--format" "svg")))
+    (success-checks "two written scores: NAME_SCORE.svg, in file order"
+                    r (apply lines outs))
+    (test-assert "zeta: gambangan-4's score"
+      (and (svg-file? (car outs)) (same-bytes? (car outs) ref-zeta)))
+    (test-assert "alpha: gambangan's score"
+      (and (svg-file? (cadr outs)) (same-bytes? (cadr outs) ref-alpha))))
+  (let* ((nts (make-mp-dir "mp-all-default" (string-append mp-sections zeta-score
+                                                           mp-pieces)))
+         (dir (dirname nts))
+         (outs (list (string-append dir "/mp-all-default_zeta.svg")
+                     (string-append dir "/mp-all-default_gambangan.svg")))
+         (r (run "render" nts "--all" "--format" "svg")))
+    (success-checks "a written score, then a piece's default score"
+                    r (apply lines outs))
+    (test-assert "the default score: gambangan's"
+      (and (svg-file? (cadr outs)) (same-bytes? (cadr outs) ref-default-1))))
+  (let* ((nts (make-mp-dir "mp-all-named"
+                           (string-append "(piece solo \"Gambangan\" A)\n" mp-sections)))
+         (dir (dirname nts))
+         (out (string-append dir "/mp-all-named_solo.svg"))
+         (r (run "render" nts "--all" "--format" "svg")))
+    (success-checks "a single named piece without a score: NAME_PIECE.svg"
+                    r (lines out))
+    (test-assert "a single named piece: its default score"
+      (and (svg-file? out) (same-bytes? out ref-default-1)))))
+
+(test-group "iteration 7: several pieces: render with and without --score"
+  (let* ((nts (make-mp-dir "mp-score" (string-append mp-sections mp-pieces
+                                                     zeta-score alpha-score)))
+         (dir (dirname nts))
+         (first (string-append dir "/mp-score.svg"))
+         (alpha (string-append dir "/mp-score_alpha.svg"))
+         (zeta (string-append dir "/mp-score_zeta.svg")))
+    (let ((r (run "render" nts "--format" "svg")))
+      (success-checks "without --score" r (lines first))
+      (test-assert "without --score: the first score, to PIECE.svg"
+        (and (svg-file? first) (same-bytes? first ref-zeta))))
+    (let ((r (run "render" nts "--score" "alpha" "--format" "svg")))
+      (success-checks "--score alpha" r (lines alpha))
+      (test-assert "--score alpha: drawn with gambangan, the piece it names"
+        (and (svg-file? alpha) (same-bytes? alpha ref-alpha))))
+    (let ((r (run "render" nts "--score" "zeta" "--format" "svg")))
+      (success-checks "--score zeta" r (lines zeta))
+      (test-assert "--score zeta: drawn with gambangan-4"
+        (and (svg-file? zeta) (same-bytes? zeta ref-zeta)))))
+  (let* ((nts (make-mp-dir "mp-score-default" (string-append mp-sections mp-pieces
+                                                             zeta-score)))
+         (dir (dirname nts))
+         (out (string-append dir "/mp-score-default_gambangan.svg"))
+         (r (run "render" nts "--score" "gambangan" "--format" "svg")))
+    (success-checks "--score PIECE: a piece's default score" r (lines out))
+    (test-assert "--score gambangan: its default score"
+      (and (svg-file? out) (same-bytes? out ref-default-1))))
+  (let* ((nts (make-mp-dir "mp-score-none" (string-append mp-sections mp-pieces)))
+         (dir (dirname nts))
+         (out (string-append dir "/mp-score-none.svg"))
+         (r (run "render" nts "--format" "svg")))
+    (success-checks "no score form, without --score" r (lines out))
+    (test-assert "no score form: the first piece's default score, to PIECE.svg"
+      (and (svg-file? out) (same-bytes? out ref-default-1))))
+  (let* ((nts (make-mp-dir "mp-score-o" (string-append mp-sections mp-pieces
+                                                       zeta-score alpha-score)))
+         (out (string-append (dirname nts) "/chosen.svg"))
+         (r (run "render" nts "--score" "alpha" "-o" out)))
+    (success-checks "--score alpha -o OUT, as an editor draws" r (lines out))
+    (test-assert "--score alpha -o OUT: gambangan's score"
+      (and (svg-file? out) (same-bytes? out ref-alpha)))))
+
+(test-group "iteration 7: several pieces: render --save-piece FILE"
+  (let* ((nts (make-mp-dir "mp-save" (string-append mp-sections mp-pieces zeta-score)))
+         (dir (dirname nts))
+         (saved (string-append dir "/out.json"))
+         (saved-1 (string-append dir "/out_gambangan.json"))
+         (saved-4 (string-append dir "/out_gambangan-4.json"))
+         (r (run "render" nts "--list" "--save-piece" saved)))
+    (success-checks "--list: lists, saving prints nothing" r (lines "zeta" "gambangan"))
+    (test-equal "FILE_PIECE.json for each piece, and no FILE"
+      '("mp-save.nts" "out_gambangan-4.json" "out_gambangan.json") (entries dir))
+    (test-assert "each a JSON document"
+      (and (json-document? (read-file-text saved-1))
+           (json-document? (read-file-text saved-4))))
+    (test-equal "out_gambangan.json: the piece gambangan"
+      (or (expected-piece-json nts 0) 'no-read-pieces) (read-file-text saved-1))
+    (test-equal "out_gambangan-4.json: the piece gambangan-4"
+      (or (expected-piece-json nts 1) 'no-read-pieces) (read-file-text saved-4))
+    (test-assert "each names its piece"
+      (and (string? (read-file-text saved-1))
+           (string-contains (read-file-text saved-1) "\"name\": \"gambangan\",")
+           (string-contains (read-file-text saved-4) "\"name\": \"gambangan-4\","))))
+  (let* ((nts (make-mp-dir "mp-save-draw" (string-append mp-sections mp-pieces zeta-score)))
+         (dir (dirname nts))
+         (out (string-append dir "/mp-save-draw.svg"))
+         (r (run "render" nts "--format" "svg" "--save-piece"
+                 (string-append dir "/saved.json"))))
+    (success-checks "drawing: one line, the path drawn" r (lines out))
+    (test-equal "drawing: the saved pieces beside it"
+      '("mp-save-draw.nts" "mp-save-draw.svg" "saved_gambangan-4.json"
+        "saved_gambangan.json")
+      (entries dir)))
+  (let* ((nts (make-mp-dir "mp-save-all" (string-append mp-sections mp-pieces)))
+         (dir (dirname nts))
+         (r (run "render" nts "--all" "--format" "svg" "--save-piece"
+                 (string-append dir "/saved.json"))))
+    (success-checks "--all: the paths drawn only"
+                    r (lines (string-append dir "/mp-save-all_gambangan.svg")
+                             (string-append dir "/mp-save-all_gambangan-4.svg")))
+    (test-equal "--all: every piece saved"
+      '("mp-save-all.nts" "mp-save-all_gambangan-4.svg" "mp-save-all_gambangan.svg"
+        "saved_gambangan-4.json" "saved_gambangan.json")
+      (entries dir)))
+  (let* ((nts (make-mp-dir "mp-save-scm" (string-append mp-sections mp-pieces)))
+         (dir (dirname nts))
+         (r (run "render" nts "--list" "--save-piece" (string-append dir "/out.scm"))))
+    (success-checks ".scm: lists" r (lines "gambangan" "gambangan-4"))
+    (test-equal ".scm: FILE_PIECE.scm for each piece"
+      '("mp-save-scm.nts" "out_gambangan-4.scm" "out_gambangan.scm") (entries dir))
+    (let ((datum (let ((path (string-append dir "/out_gambangan-4.scm")))
+                   (and (file-exists? path)
+                        (guard (e (#t 'unreadable))
+                          (call-with-input-file path read))))))
+      (test-equal ".scm: (piece (version 2) (name gambangan-4) ...)"
+        '(piece (version 2) (name gambangan-4))
+        (and (list? datum) (>= (length datum) 3) (list-head datum 3)))))
+  (let* ((nts (make-mp-dir "mp-save-sub" (string-append mp-sections mp-pieces)))
+         (dir (dirname nts))
+         (sub (string-append dir "/saved")))
+    (mkdir sub)
+    (run "render" nts "--list" "--save-piece" (string-append sub "/p.json"))
+    (test-equal "FILE in another folder: the files there"
+      '("p_gambangan-4.json" "p_gambangan.json") (entries sub)))
+  (let* ((nts (make-mp-dir "mp-save-named"
+                           (string-append "(piece solo \"Solo\" A)\n" mp-sections)))
+         (dir (dirname nts))
+         (r (run "render" nts "--list" "--save-piece" (string-append dir "/out.json"))))
+    (success-checks "a single named piece: lists" r (lines "solo"))
+    (test-equal "a single named piece: saved to FILE, as for one piece"
+      '("mp-save-named.nts" "out.json") (entries dir))
+    (test-assert "a single named piece: FILE names it"
+      (let ((text (read-file-text (string-append dir "/out.json"))))
+        (and text (string-contains text "\"name\": \"solo\",")))))
+  (let* ((nts (make-mp-dir "mp-save-one" (string-append "(piece \"Solo\" A)\n" mp-sections)))
+         (dir (dirname nts))
+         (r (run "render" nts "--list" "--save-piece" (string-append dir "/out.json"))))
+    (test-equal "a single unnamed piece: saved to FILE, as before"
+      '("mp-save-one.nts" "out.json") (entries dir))
+    (test-assert "a single unnamed piece: \"name\": null"
+      (let ((text (read-file-text (string-append dir "/out.json"))))
+        (and text (string-contains text "\"name\": null,"))))))
+
+(test-group "iteration 7: several pieces: render --save-piece -"
+  (for-each
+   (lambda (spec)
+     (let* ((name (car spec))
+            (nts (make-mp-dir (cadr spec) (string-append mp-sections mp-pieces zeta-score)))
+            (dir (dirname nts))
+            (r (apply run "render" nts (cddr spec))))
+       (test-equal (string-append name ": exits with status 1") 1 (status-of r))
+       (test-assert (string-append name ": stderr starts with \"notasi: \"")
+         (starts-with-notasi? (stderr-of r)))
+       (test-assert (string-append name ": stderr is one line")
+         (and (string-suffix? "\n" (stderr-of r))
+              (= 1 (length (filter (lambda (c) (char=? c #\newline))
+                                   (string->list (stderr-of r)))))))
+       (test-equal (string-append name ": prints nothing to stdout") "" (stdout-of r))
+       (test-equal (string-append name ": draws and saves nothing")
+         (list (basename nts)) (entries dir))))
+   '(("drawing" "mp-stdout" "--save-piece" "-" "--format" "svg")
+     ("--all" "mp-stdout-all" "--all" "--format" "svg" "--save-piece" "-")
+     ("--score" "mp-stdout-score" "--score" "zeta" "--save-piece" "-" "--format" "svg")
+     ("--list" "mp-stdout-list" "--list" "--save-piece" "-")))
+  (let* ((nts (make-mp-dir "mp-stdout-one" (string-append "(piece solo \"Solo\" A)\n" mp-sections)))
+         (r (run "render" nts "--list" "--save-piece" "-")))
+    (test-equal "a single named piece: - still prints its JSON" 0 (status-of r))
+    (test-assert "a single named piece: stdout is one JSON document"
+      (json-document? (stdout-of r)))))
+
+(test-group "iteration 7: several pieces: a notation mistake"
+  (let* ((nts (make-mp-dir "mp-mistake"
+                           (string-append mp-sections mp-pieces
+                                          "(score zeta (group \"Ugal\" ugal))\n")))
+         (dir (dirname nts))
+         (message (guard (e ((notasi-syntax-error? e) (exception-message e))
+                            (#t #f))
+                    (and read-pieces-file-proc (read-pieces-file-proc nts))
+                    #f))
+         (r (run "render" nts "--list")))
+    (test-assert "(the reader rejects the file: a score without :piece)" (string? message))
+    (test-equal "exits with status 1" 1 (status-of r))
+    (test-equal "stderr is the reader's message and a newline"
+      (and message (string-append message "\n")) (stderr-of r))
+    (test-equal "prints nothing to stdout" "" (stdout-of r))))
+
 (remove-tree tmp-dir)
 
 (define runner (test-runner-current))

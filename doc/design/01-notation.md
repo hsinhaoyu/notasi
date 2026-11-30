@@ -1,8 +1,6 @@
 # 01 — Notation language
 
-Status: implemented (iterations 2, 3 and 5; iteration 7 in part:
-`(xN ...)`, `(octave N ...)`, `:show-duration`, `:pickup (from-end
-P)`, and `section` with the piece's body).
+Status: implemented (iterations 2, 3, 5 and 7).
 The music below is read since milestone 1 (`feat/music`): options,
 `part`, pitches, strokes and instruments, durations, `rep`, colotomies
 and patterns; scores, groups and every printing option since
@@ -31,11 +29,9 @@ since iteration 7's `feat/repeat-octave`. `:show-duration` on a score,
 group or member (ADR 0074) since `feat/show-duration`. `:pickup
 (from-end P)` in a piece without sections since `feat/pickup-from-end`.
 `section`, the piece's body and the pickup from the last section (ADR
-0073) since `feat/sections`, in a file with one piece.
-
-**Planned** for iteration 7, agreed and not built: several pieces in a
-file, with piece names and `:piece` on scores (ADR 0071). Every file
-written so far reads as before and gives the same figures.
+0073) since `feat/sections`. Several pieces in a file, with piece names
+and `:piece` on scores (ADR 0071), since `feat/several-pieces`: every
+file written before reads as before and gives the same figures.
 
 Everything in this document is **Implemented** unless it says otherwise.
 
@@ -102,8 +98,7 @@ off, so that `|`, `||` and `:key` are ordinary symbols. Comments use `;`.
 
 Music for the whole ensemble is written in sections (ADR 0073,
 **implemented** since `feat/sections`); a file may have several pieces
-(ADR 0071, **Planned**: piece names, `:piece`, and `piece` anywhere
-after the templates):
+(ADR 0071, **implemented** since `feat/several-pieces`):
 
 ```scheme
 (use TEMPLATE) ...                                         ; templates first
@@ -160,7 +155,8 @@ Optional settings are written as `:key value` pairs (ADR 0026):
 
 ### `(piece TITLE :key value ...)`
 
-Exactly one per file, first.
+One per file, or several, each named (below). Before
+`feat/several-pieces`, exactly one per file, first.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -169,7 +165,8 @@ Exactly one per file, first.
 
 A piece with a colotomy is its pickup plus whole cycles.
 
-**Planned** (iteration 7). Several pieces in a file (ADR 0071):
+(ADR 0071; **implemented** since `feat/several-pieces`.) Several pieces
+in a file:
 `(piece NAME TITLE :key value ... BODY ...)`.
 
 - NAME is a symbol before the title: `(piece gambangan-4 "Gambangan:
@@ -487,9 +484,9 @@ Rules:
 (ADR 0073, **implemented** since `feat/sections`) A `part` is written at
 the top level, as above, or inside a `section`. Top-level parts are
 allowed only when the piece has no sections; with sections, a top-level
-part is an error saying to put it in a section. **Planned** (ADR 0071):
-top-level parts only in a file with one piece; part names unique within
-each piece, not across the file.
+part is an error saying to put it in a section. (ADR 0071, since
+`feat/several-pieces`) Top-level parts only in a file with one piece;
+part names unique within each piece, not across the file.
 
 #### Tokens
 
@@ -750,7 +747,7 @@ How the music is printed (ADR 0031). A file may have several scores:
   or both, in either order.
 - A part that is in no group of a score is not printed in that score.
   This is how a part is written but not printed.
-- **Planned** (ADR 0071): `:piece NAME`, on the score, names the piece
+- (ADR 0071, since `feat/several-pieces`) `:piece NAME`, on the score, names the piece
   it prints. It may be left out when the file has one piece. An unknown
   piece, and a score without `:piece` in a file with several pieces, are
   errors. A score's parts are its piece's parts.
@@ -1012,7 +1009,7 @@ pitched and stroke groups alike:
   `:show-duration no` (strokes by default) counts for its one column,
   so the error matches the page (ADR 0074); two such notes starting
   together on one key with different written lengths are not a unison.
-- **Planned** (ADR 0071): score names are unique in the file, whatever
+- (ADR 0071, since `feat/several-pieces`) score names are unique in the file, whatever
   piece each prints.
 - (ADR 0056) `:part-marker` on a score, a part not in the
   group, an unknown key or symbol, a colour not `"#rrggbb"`, a size
@@ -1034,7 +1031,7 @@ with every option at its default.
 chosen score is named `FILE_NAME.pdf` (ADR 0040). `--all` draws every
 score, and `--list` lists their names (05, ADR 0061).
 
-**Planned** (ADR 0071): each piece without a score gets its own default
+(ADR 0071, since `feat/several-pieces`) Each piece without a score gets its own default
 score, named after the piece. A file with a single unnamed piece keeps
 `default`, as now. Score names stay unique in the file, so `--score`,
 `--all`, `--list` and file names work as before.

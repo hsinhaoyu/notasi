@@ -1,6 +1,6 @@
 # 03 — Reader and validation
 
-Status: implemented (iterations 2, 3 and 5): iteration 2's milestone 1 (`feat/music`), all
+Status: implemented (iterations 2, 3, 5 and 7): iteration 2's milestone 1 (`feat/music`), all
 five slices (see "Slices (iteration 2)"), and the **[scores]** cases
 and step 12 with milestone 2 (`feat/scores`, 04 "Slices (iteration
 2)"). No form or option raises `not-implemented` any more; the kind is
@@ -8,9 +8,8 @@ kept for later iterations. Tests in `tests/reader.scm`. The **[parts]**
 cases (ADR 0038) since iteration 3's `feat/syntax`, tests in
 `tests/syntax.scm`. The **[score-options]** cases and step 12's new
 settings since `feat/drawing-header`, `feat/drawing-lines` and
-`feat/drawing-rows` and `feat/drawing-output`. Iteration 7 in part:
-`(xN ...)` and `(octave N ...)` (ADR 0072) since `feat/repeat-octave`;
-`:show-duration` (ADR 0074) since `feat/show-duration`.
+`feat/drawing-rows` and `feat/drawing-output`. Iteration 7's reader,
+in its five milestones (see "Iteration 7").
 
 Everything in this document is **Implemented** unless it says
 otherwise. Since slices 1 and 2: steps 1, 2, 3 to 7, step 9 for
@@ -49,11 +48,10 @@ piece's body (ADR 0073) in a file with one piece: steps 2 and 9's
 sections, step 10's lengths, the pickup from the last section, the
 body's place in the check order, and the error cases under "The body"
 and "Sections", `pickup-needs-from-end`, and `part-outside-section`
-for a piece with a body.
-
-**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-several pieces in a file and `read-pieces-file` (ADR 0071), with the
-error cases tagged **[iteration 7]** not marked implemented.
+for a piece with a body. Since `feat/several-pieces`: several pieces
+in a file and `read-pieces-file`, `-port` and `-string` (ADR 0071),
+piece names, `:piece`, default scores per piece, and the rest of the
+error cases tagged **[iteration 7]**: iteration 7's reader is built.
 
 ## Responsibility
 
@@ -340,8 +338,9 @@ followed by its `kind`.
   `duplicate-piece` (line of the second `piece` form).
 - [v1] `piece` not the first form: `piece-not-first` (line of the first
   form in the file).
-- **Planned** ([iteration 7], ADR 0071): `duplicate-piece` and
-  `piece-not-first` are removed; see "Iteration 7".
+- [iteration 7] (ADR 0071, since `feat/several-pieces`):
+  `duplicate-piece` and `piece-not-first` are removed; see "Iteration
+  7".
 - [v1] `piece` title not a string: `bad-title`.
 - [v1] A form that is not a list, or whose head is not a known symbol
   (including the v1 form `text`): `unknown-form`.
@@ -774,9 +773,10 @@ The **[scores]** cases are built in milestone 2 (04, "Slices").
 
 ## Iteration 7
 
-**Planned** (ADRs 0071–0074), agreed and not built. The notation is in
-01, the records in 02, "Iteration 7". Every file written so far reads
-as before and gives the same piece, so its figures don't change.
+**Implemented** (ADRs 0071–0074), in iteration 7's five milestones.
+The notation is in 01, the records in 02, "Iteration 7". Every file
+written before reads as before and gives the same piece, so its
+figures don't change.
 
 ### Public interface
 
@@ -818,7 +818,11 @@ What changes in each step; steps 1, 3, 5 and 7 are as they are.
   instruments → colotomies → patterns → sections → pieces, each with its
   parts and then its scores.
 - **Steps 9 to 13 run once per piece**, in file order. Definitions are
-  checked once, before the first piece.
+  checked once, before the first piece. Decided for
+  `feat/several-pieces` (2026-11-30): a piece with no body in a file
+  with several pieces has no written parts (length 0, its generated
+  parts and default score), as a one-piece file with no parts reads; and
+  `part-on-two-instruments` is checked within each piece.
 - **Step 9, tokens** (`(notasi expand)`), **implemented** since
   `feat/repeat-octave`:
   - `(xN TOKEN ...)` is read exactly as `(rep N TOKEN ...)`, N the

@@ -72,7 +72,7 @@ sorted.  No names if DIR doesn't exist."
                    example-dirs)))
     (string-append dir "/" name ".nts")))
 (define (golden-path name) (string-append golden-dir "/" name ".json"))
-(define piece-suffix ".piece.json")
+(define piece-suffix "-piece.json")      ; ADR 0071 (was .piece.json)
 (define (piece-golden-path name)
   (string-append golden-dir "/" name piece-suffix))
 
@@ -87,9 +87,9 @@ sorted.  No names if DIR doesn't exist."
   (call-with-input-file path get-string-all #:encoding "UTF-8"))
 
 (define (read-example name)
-  "Example NAME's piece, or the exception reading it raised."
+  "Example NAME's pieces, a list, or the exception reading it raised."
   (guard (e (#t e))
-    (read-piece-file (example-path name))))
+    (read-pieces-file (example-path name))))
 
 (define (default-score-only? piece)
   (match (piece-scores piece)
@@ -97,14 +97,32 @@ sorted.  No names if DIR doesn't exist."
     (_ #f)))
 
 ;;; A figure: (GOLDEN-NAME PIECE SCORE).
-(define (figures-of name piece)
-  "The figures of example NAME, whose piece is PIECE."
-  (if (default-score-only? piece)
-      (list (list name piece (car (piece-scores piece))))
-      (map (lambda (score)
-             (list (string-append name "_" (symbol->string (score-name score)))
-                   piece score))
-           (piece-scores piece))))
+(define (figures-of name pieces)
+  "The figures of example NAME, whose pieces are PIECES: NAME.json for a
+single unnamed piece's `default' score, else NAME_SCORE.json for each
+score of each piece (04, \"Pieces and sections\")."
+  (match pieces
+    (((? (lambda (p) (and (not (piece-name p)) (default-score-only? p))) piece))
+     (list (list name piece (car (piece-scores piece)))))
+    (_
+     (append-map
+      (lambda (piece)
+        (map (lambda (score)
+               (list (string-append name "_" (symbol->string (score-name score)))
+                     piece score))
+             (piece-scores piece)))
+      pieces))))
+
+(define (saved-pieces-of name pieces)
+  "The saved pieces of example NAME, as (GOLDEN-NAME . PIECE): NAME for a
+file with one piece, NAME_PIECE for each piece of a file with several
+(02, \"Saving the piece\")."
+  (match pieces
+    ((piece) (list (cons name piece)))
+    (_ (map (lambda (piece)
+              (cons (string-append name "_" (symbol->string (piece-name piece)))
+                    piece))
+            pieces))))
 
 (define (figure-name f) (car f))
 
@@ -148,33 +166,42 @@ temporary file; the exception if it raises."
   (sort (append-map (lambda (dir) (names-in dir ".nts")) example-dirs)
         string<?))
 (define pieces (map (lambda (name) (cons name (read-example name))) examples))
-(define unreadable
-  (filter-map (match-lambda
-                ((name . p) (and (not (piece? p)) name)))
-              pieces))
-(define figures
-  (append-map (match-lambda
-                ((name . p) (if (piece? p) (figures-of name p) '())))
-              pieces))
-(define figure-names (map figure-name figures))
-(define goldens
-  ;; The figures' saved copies: every .json except the saved pieces.
-  (remove (lambda (name) (string-suffix? ".piece" name))
-          (names-in golden-dir ".json")))
-(define piece-goldens (names-in golden-dir piece-suffix))
-(define readable
-  (filter-map (match-lambda
-                ((name . p) (and (piece? p) (cons name p))))
-              pieces))
-(define piece-orphans
-  (lset-difference string=? piece-goldens examples))
-
+(define (pieces? x) (and (pair? x) (every piece? x)))
 (define (of-unreadable? golden)
   "Is GOLDEN a saved copy of an example that can't be read?"
   (any (lambda (name)
          (or (string=? golden name)
              (string-prefix? (string-append name "_") golden)))
        unreadable))
+(define unreadable
+  (filter-map (match-lambda
+                ((name . p) (and (not (pieces? p)) name)))
+              pieces))
+(define figures
+  (append-map (match-lambda
+                ((name . p) (if (pieces? p) (figures-of name p) '())))
+              pieces))
+(define figure-names (map figure-name figures))
+(define goldens
+  ;; The figures' saved copies: every .json except the saved pieces.
+  (remove (lambda (name) (string-suffix? "-piece" name))
+          (names-in golden-dir ".json")))
+(define piece-goldens (names-in golden-dir piece-suffix))
+(define readable
+  ;; Every saved piece, as (GOLDEN-NAME . PIECE).
+  (append-map (match-lambda
+                ((name . p) (if (pieces? p) (saved-pieces-of name p) '())))
+              pieces))
+(define piece-orphans
+  (remove of-unreadable?
+          (lset-difference string=? piece-goldens (map car readable))))
+(define clashes
+  ;; A figure whose file would be a saved piece's: a score called
+  ;; PIECE-piece (02, "Saving the piece").
+  (filter (lambda (name)
+            (member name (map (lambda (saved) (string-append (car saved) "-piece"))
+                              readable)))
+          figure-names))
 
 (define orphans
   (remove of-unreadable? (lset-difference string=? goldens figure-names)))
@@ -244,6 +271,12 @@ can't be read."
                                       " is missing (run make golden)")
             #f))))
    readable)
+  (for-each
+   (lambda (name)
+     (test-assert (string-append "a figure and a saved piece share a file name: "
+                                 (golden-path name) " (rename the score)")
+       #f))
+   clashes)
   (for-each
    (lambda (name)
      (test-assert (string-append "saved piece has an example: "

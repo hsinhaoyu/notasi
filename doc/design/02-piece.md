@@ -1,6 +1,6 @@
 # 02 — Piece
 
-Status: implemented (iterations 2, 3 and 5). `degree` (with `damped`) and
+Status: implemented (iterations 2, 3, 5 and 7). `degree` (with `damped`) and
 `instrument` (without `show-names?`) since `feat/music-syntax`; times as
 exact rationals in pulses, with `part-end` and `events-at` taking a
 time, since `feat/music-durations`; `pickup`, `colotomies`,
@@ -27,11 +27,11 @@ is built. Saving the piece (ADR 0058) since `feat/save-piece`, in
 `(notasi export-piece)`. Spans of patterns used inside `octave` since
 iteration 7's `feat/repeat-octave`. The group's members as `member`
 records carrying `show-duration?` (ADR 0074), and the saved piece's
-version 2 with `show_duration`, since `feat/show-duration`. Tests in `tests/piece.scm` and `tests/export-piece.scm`.
-
-**Planned** for iteration 7, agreed and not built (see "Iteration 7"):
-the piece's `name`, a file read as a list of pieces (ADR 0071), and
-the saved piece's `name` and golden file names.
+version 2 with `show_duration`, since `feat/show-duration`. The
+piece's `name`, a file read as a list of pieces (ADR 0071), and the
+saved piece's `name` and golden file names, since
+`feat/several-pieces`: iteration 7's records are built. Tests in
+`tests/piece.scm` and `tests/export-piece.scm`.
 
 Everything in this document is **Implemented** unless it says otherwise.
 
@@ -498,9 +498,9 @@ The format, decided for `feat/save-piece`:
 
 ## Iteration 7
 
-**Planned** (ADRs 0071–0074), agreed and not built. Every file written
-so far gives the same records, except the saved piece's `version` and
-its golden files' names.
+**Implemented** (ADRs 0071–0074), in iteration 7's milestones. Every
+file written before gives the same records, except the saved piece's
+`version` and `name` and its golden files' names.
 
 A file and its pieces (ADR 0071):
 

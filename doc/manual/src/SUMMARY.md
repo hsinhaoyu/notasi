@@ -24,6 +24,7 @@
 # Printing
 
 - [Scores](scores.md)
+- [Several pieces in a file](several-pieces.md)
 
 # Templates
 

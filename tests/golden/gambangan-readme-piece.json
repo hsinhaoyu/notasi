@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "name": null,
   "title": "Gambangan excerpt: Reyong kotekan",
   "length": 8,
   "pickup": 0,
@@ -244,7 +245,7 @@
       "events": [
         {
           "start": 0,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -264,7 +265,7 @@
         },
         {
           "start": "3/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -274,7 +275,7 @@
         },
         {
           "start": "9/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dong3"]
         },
         {
@@ -289,12 +290,12 @@
         },
         {
           "start": "13/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["deng3"]
         },
         {
@@ -319,7 +320,7 @@
         },
         {
           "start": "11/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -329,7 +330,7 @@
         },
         {
           "start": "25/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -339,7 +340,7 @@
         },
         {
           "start": 7,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -372,7 +373,7 @@
         },
         {
           "start": "1/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -382,7 +383,7 @@
         },
         {
           "start": "5/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -392,7 +393,7 @@
         },
         {
           "start": 2,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -417,7 +418,7 @@
         },
         {
           "start": "15/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["ding3"]
         },
         {
@@ -427,7 +428,7 @@
         },
         {
           "start": "9/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -437,7 +438,7 @@
         },
         {
           "start": "21/4",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -447,7 +448,7 @@
         },
         {
           "start": 6,
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         },
         {
@@ -467,7 +468,7 @@
         },
         {
           "start": "15/2",
-          "dur": "1/4",
+          "dur": "1/2",
           "notes": ["dang2"]
         }
       ],
@@ -559,12 +560,12 @@
             {
               "part": "sangsih",
               "label": "sangsih",
-              "show_duration": true
+              "show_duration": false
             },
             {
               "part": "polos",
               "label": "polos",
-              "show_duration": true
+              "show_duration": false
             }
           ],
           "note_label": "none",

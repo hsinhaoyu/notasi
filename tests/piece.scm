@@ -200,7 +200,7 @@ setting at its default unless given."
 one score holding GROUPS."
   (make-piece title length 0 '() scales instruments '() parts
               (list (mk-score 'default groups #:title title #:to length))
-              '()))
+              '() #f))
 
 (define (lane-names group)
   (map note-name (group-row-keys group)))
@@ -401,7 +401,7 @@ one score holding GROUPS."
                          (list pat)
                          (list p)
                          (list full other)
-                         '())))
+                         '() #f)))
     (test-assert "predicate" (piece? pc))
     (test-equal "title" "Test" (piece-title pc))
     (test-equal "length" 8 (piece-length pc))
@@ -420,17 +420,17 @@ one score holding GROUPS."
       (score-groups (piece-score pc 'full))))
   (let* ((a (mk-score 'same '() #:title "first"))
          (b (mk-score 'same '() #:title "second"))
-         (pc (make-piece "T" 0 0 '() '() '() '() '() (list a b) '())))
+         (pc (make-piece "T" 0 0 '() '() '() '() '() (list a b) '() #f)))
     (test-eq "piece-score looks the name up: the first with it" a
       (piece-score pc 'same)))
   (test-eq "piece-score: a piece with no scores" #f
-    (piece-score (make-piece "T" 0 0 '() '() '() '() '() '() '()) 'default))
+    (piece-score (make-piece "T" 0 0 '() '() '() '() '() '() '() #f) 'default))
   (test-equal "length may be a fraction of a pulse" 9/2
     (piece-length (mk-piece "T" 9/2 '() '() '() '())))
   (test-equal "length stays exact" #t
     (exact? (piece-length (mk-piece "T" 1/3 '() '() '() '()))))
   (let* ((c (make-colotomy 'gilak 8 'kempli '() loc))
-         (pc (make-piece "Gilak" 17 1 (list (cons 0 c)) '() '() '() '() '() '())))
+         (pc (make-piece "Gilak" 17 1 (list (cons 0 c)) '() '() '() '() '() '() #f)))
     (test-equal "with a colotomy: pickup" 1 (piece-pickup pc))
     (test-equal "with a colotomy: colotomies are (start . colotomy)"
       (list (cons 0 c)) (piece-colotomies pc))
@@ -884,7 +884,7 @@ constructor of another arity fails the tests instead of the file."
 
 (define (colotomy-piece length pickup)
   (make-piece "Gilak" length pickup (list (cons 0 gilak))
-              (list gong-strokes) (list gong) '() '() '() '()))
+              (list gong-strokes) (list gong) '() '() '() '() #f))
 
 (define no-pickup (colotomy-piece 16 0))
 (define pickup-1 (colotomy-piece 17 1))
@@ -1050,7 +1050,7 @@ wrong count would stop the whole file instead of failing one test."
 
 (define (piece-with-info info)
   "A piece with nothing in it but INFO, its last argument."
-  (make-piece* "T" 0 0 '() '() '() '() '() '() info))
+  (make-piece* "T" 0 0 '() '() '() '() '() '() info #f))
 
 (test-group "[collapsed-terms] piece info"
   (test-equal "piece-info: the last argument of make-piece"
@@ -1066,12 +1066,12 @@ wrong count would stop the whole file instead of failing one test."
   (test-equal "the other fields are where they were"
     (list "Full" 8 1 '() '() '() '() '() '())
     (let ((pc (make-piece* "Full" 8 1 '() '() '() '() '() '()
-                          '((composer . "X")))))
+                          '((composer . "X")) #f)))
       (list (piece-title pc) (piece-length pc) (piece-pickup pc)
             (piece-colotomies pc) (piece-scales pc) (piece-instruments pc)
             (piece-patterns pc) (piece-parts pc) (piece-scores pc))))
-  (test-assert "make-piece without info raises"
-    (raises? (lambda () (make-piece* "T" 0 0 '() '() '() '() '() '())))))
+  (test-assert "make-piece without its name raises"
+    (raises? (lambda () (make-piece* "T" 0 0 '() '() '() '() '() '() '())))))
 
 ;;; ------------------------------------------------------------------
 ;;; Slice feat/collapsed-labels (iteration 5; 02, "Iteration 5", ADR
@@ -1725,6 +1725,41 @@ default, through make-group's order (02)."
    (lambda (name)
      (test-assert (format #f "~a is exported" name) (exported-by-piece? name)))
    '(make-member member? member-part member-label member-show-duration?)))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/several-pieces (02, "Iteration 7"; ADR
+;;; 0071): the piece record's `name`, a symbol, or #f for a single
+;;; unnamed piece, the last argument of make-piece, after info; accessor
+;;; piece-name.
+;;; Choices made where the docs are not explicit:
+;;; - make-piece with the ten arguments of before (no name) raises, as
+;;;   it did when info was added: the name is a field like the others.
+;;; piece-name is looked up with piece-proc, so while it doesn't exist
+;;; these tests fail and the rest of the file still runs.
+
+(define (named-piece name)
+  "A piece with nothing in it but NAME, after info."
+  (make-piece* "T" 0 0 '() '() '() '() '() '() '((composer . "X")) name))
+
+(test-group "iteration 7: several pieces: the piece's name"
+  (test-assert "piece-name is exported" (exported-by-piece? 'piece-name))
+  (test-eq "piece-name: the last argument of make-piece" 'gambangan-4
+    (guard (c (#t c)) ((piece-proc 'piece-name) (named-piece 'gambangan-4))))
+  (test-eq "piece-name: #f for a single unnamed piece" #f
+    (guard (c (#t c)) ((piece-proc 'piece-name) (named-piece #f))))
+  (test-equal "info stays before the name"
+    '((composer . "X"))
+    (guard (c (#t c)) (piece-info (named-piece 'p))))
+  (test-equal "the other fields are where they were"
+    (list "Full" 8 1 '() '() '() '() '() '() '() 'full)
+    (guard (c (#t c))
+      (let ((pc (make-piece* "Full" 8 1 '() '() '() '() '() '() '() 'full)))
+        (list (piece-title pc) (piece-length pc) (piece-pickup pc)
+              (piece-colotomies pc) (piece-scales pc) (piece-instruments pc)
+              (piece-patterns pc) (piece-parts pc) (piece-scores pc)
+              (piece-info pc) ((piece-proc 'piece-name) pc)))))
+  (test-assert "make-piece without the name raises"
+    (raises? (lambda () (make-piece* "T" 0 0 '() '() '() '() '() '() '())))))
 
 (define runner (test-runner-current))
 (test-end "piece")
