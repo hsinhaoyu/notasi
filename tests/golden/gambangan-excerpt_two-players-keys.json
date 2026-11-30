@@ -5,9 +5,9 @@
   "steps_per_pulse": 4,
   "sizes": {
     "font_size": null,
-    "label_width": "9.9em",
+    "label_width": "5.1em",
     "key_width": "0.0em",
-    "row_label_width": "4.6em",
+    "row_label_width": "2.0em",
     "cell_width": "2em",
     "cell_height": "2em"
   },
@@ -26,404 +26,410 @@
       "groups": [
         {
           "label": "Reyong",
-          "subtitle": "sangsih, polos",
-          "rows": ["Sangsih", "Polos"],
+          "subtitle": null,
+          "rows": ["e3", "o3", "i3", "a2", "u2"],
           "key_numbers": null,
           "voices": [
             {
-              "name": "sangsih",
-              "marker": null,
-              "events": [
-                {
-                  "start": 0,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "o",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 2,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 3,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "o",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 5,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 6,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "o",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 8,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 9,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "o",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 11,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 12,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "o",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 13,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 15,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 17,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 18,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 19,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "i",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 21,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 22,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "i",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 24,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 25,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "i",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 27,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 28,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "i",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 30,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "e",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 31,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "i",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                }
-              ]
-            },
-            {
-              "name": "polos",
+              "name": "chair1",
               "marker": null,
               "events": [
                 {
                   "start": 1,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 2,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 4,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 5,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 7,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 8,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 10,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 11,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 13,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 14,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 15,
                   "dur": 1,
-                  "row": 1,
-                  "text": "i",
-                  "fill": null,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 17,
                   "dur": 1,
-                  "row": 1,
-                  "text": "u",
-                  "fill": null,
+                  "row": 4,
+                  "text": "2",
+                  "fill": "#decbe4",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 18,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 20,
                   "dur": 1,
-                  "row": 1,
-                  "text": "u",
-                  "fill": null,
+                  "row": 4,
+                  "text": "2",
+                  "fill": "#decbe4",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 21,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 23,
                   "dur": 1,
-                  "row": 1,
-                  "text": "u",
-                  "fill": null,
+                  "row": 4,
+                  "text": "2",
+                  "fill": "#decbe4",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 24,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 26,
                   "dur": 1,
-                  "row": 1,
-                  "text": "u",
-                  "fill": null,
+                  "row": 4,
+                  "text": "2",
+                  "fill": "#decbe4",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 27,
                   "dur": 1,
-                  "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 29,
                   "dur": 1,
-                  "row": 1,
-                  "text": "u",
-                  "fill": null,
+                  "row": 4,
+                  "text": "2",
+                  "fill": "#decbe4",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
                   "start": 30,
                   "dur": 1,
+                  "row": 3,
+                  "text": "3",
+                  "fill": "#fed9a6",
+                  "text_color": "#222222",
+                  "continued": false
+                }
+              ]
+            },
+            {
+              "name": "chair2",
+              "marker": {
+                "symbol": "none",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": "#d62728",
+                "border_width": null
+              },
+              "events": [
+                {
+                  "start": 0,
+                  "dur": 1,
                   "row": 1,
-                  "text": "a",
-                  "fill": null,
+                  "text": "5",
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 2,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 3,
+                  "dur": 1,
+                  "row": 1,
+                  "text": "5",
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 5,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 6,
+                  "dur": 1,
+                  "row": 1,
+                  "text": "5",
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 8,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 9,
+                  "dur": 1,
+                  "row": 1,
+                  "text": "5",
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 11,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 12,
+                  "dur": 1,
+                  "row": 1,
+                  "text": "5",
+                  "fill": "#b3cde3",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 13,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 15,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 17,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 18,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 19,
+                  "dur": 1,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 21,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 22,
+                  "dur": 1,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 24,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 25,
+                  "dur": 1,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 27,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 28,
+                  "dur": 1,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 30,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "6",
+                  "fill": "#ccebc5",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 31,
+                  "dur": 1,
+                  "row": 2,
+                  "text": "4",
+                  "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
                 }
@@ -437,5 +443,5 @@
       ]
     }
   ],
-  "caption": null
+  "caption": "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
 }

@@ -358,7 +358,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-readme.nts",
-        "line": 8
+        "line": 4
       }
     },
     {
@@ -476,7 +476,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-readme.nts",
-        "line": 12
+        "line": 8
       }
     },
     {
@@ -585,13 +585,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/gambangan-readme.nts",
-            "line": 18
+            "line": 13
           }
         }
       ],
       "source": {
         "file": "examples/gallery/gambangan-readme.nts",
-        "line": 17
+        "line": 12
       }
     }
   ]

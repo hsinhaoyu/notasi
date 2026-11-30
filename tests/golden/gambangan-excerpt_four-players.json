@@ -5,9 +5,9 @@
   "steps_per_pulse": 4,
   "sizes": {
     "font_size": null,
-    "label_width": "8.7em",
-    "key_width": "0.0em",
-    "row_label_width": "2.0em",
+    "label_width": "5.1em",
+    "key_width": "2.0em",
+    "row_label_width": "1.5em",
     "cell_width": "2em",
     "cell_height": "2em"
   },
@@ -26,12 +26,12 @@
       "groups": [
         {
           "label": "Reyong",
-          "subtitle": "four players",
-          "rows": ["u4", "e4", "o4", "i4", "a3", "u3", "e3", "o3", "i3", "a2", "u2", "e2"],
-          "key_numbers": null,
+          "subtitle": null,
+          "rows": ["u", "e", "o", "i", "a", "u", "e", "o", "i", "a", "u", "e"],
+          "key_numbers": ["12", "11", "10", "9", "8", "7", "6", "5", "4", "3", "2", "1"],
           "voices": [
             {
-              "name": "polos",
+              "name": "chair1",
               "marker": null,
               "events": [
                 {
@@ -226,7 +226,7 @@
               ]
             },
             {
-              "name": "sangsih",
+              "name": "chair2",
               "marker": {
                 "symbol": "dot",
                 "symbol_size": null,
@@ -436,7 +436,7 @@
               ]
             },
             {
-              "name": "polos-high",
+              "name": "chair3",
               "marker": null,
               "events": [
                 {
@@ -631,7 +631,7 @@
               ]
             },
             {
-              "name": "sangsih-high",
+              "name": "chair4",
               "marker": {
                 "symbol": "dot",
                 "symbol_size": null,
@@ -848,5 +848,5 @@
       ]
     }
   ],
-  "caption": "Source: Colin McPhee (1940), doubled an octave higher."
+  "caption": "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
 }

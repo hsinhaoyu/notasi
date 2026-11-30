@@ -245,7 +245,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 35
+        "line": 3
       }
     },
     {
@@ -256,13 +256,13 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 41
+        "line": 8
       }
     }
   ],
   "parts": [
     {
-      "name": "sangsih",
+      "name": "chair2",
       "instrument": "reyong",
       "origin": "written",
       "events": [
@@ -391,11 +391,11 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 48
+        "line": 14
       }
     },
     {
-      "name": "polos",
+      "name": "chair1",
       "instrument": "reyong",
       "origin": "written",
       "events": [
@@ -519,7 +519,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 49
+        "line": 15
       }
     },
     {
@@ -575,10 +575,10 @@
   ],
   "scores": [
     {
-      "name": "full",
+      "name": "two-players",
       "title": "Gambangan (excerpt): reyong kotekan",
       "subtitle": null,
-      "caption": "Source: Colin McPhee (1940).",
+      "caption": "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)",
       "from": 0,
       "to": 8,
       "system_length": null,
@@ -596,18 +596,18 @@
         {
           "label": "Reyong",
           "short": "Reyong",
-          "subtitle": "sangsih, polos",
+          "subtitle": null,
           "labels": "first-long",
           "rows": "notes",
           "members": [
             {
-              "part": "sangsih",
-              "label": "sangsih",
+              "part": "chair1",
+              "label": "chair1",
               "show_duration": false
             },
             {
-              "part": "polos",
-              "label": "polos",
+              "part": "chair2",
+              "label": "chair2",
               "show_duration": false
             }
           ],
@@ -628,17 +628,152 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/gambangan-excerpt.nts",
-            "line": 67
+            "line": 34
           }
         }
       ],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 66
+        "line": 30
       }
     },
     {
-      "name": "voices",
+      "name": "two-players-show-duration",
+      "title": "Gambangan (excerpt): reyong kotekan",
+      "subtitle": null,
+      "caption": "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)",
+      "from": 0,
+      "to": 8,
+      "system_length": null,
+      "breaks": [],
+      "cycle_numbers": false,
+      "pulse_numbers": true,
+      "numbering": "gong-last",
+      "background": "grid",
+      "cycle_label": "Cycle",
+      "pulse_label": "Pulse",
+      "font_size": null,
+      "cell_width": "2em",
+      "cell_height": "2em",
+      "groups": [
+        {
+          "label": "Reyong",
+          "short": "Reyong",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "chair1",
+              "label": "chair1",
+              "show_duration": true
+            },
+            {
+              "part": "chair2",
+              "label": "chair2",
+              "show_duration": true
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/gambangan-excerpt.nts",
+            "line": 40
+          }
+        }
+      ],
+      "source": {
+        "file": "examples/gallery/gambangan-excerpt.nts",
+        "line": 37
+      }
+    },
+    {
+      "name": "two-players-keys",
+      "title": "Gambangan (excerpt): reyong kotekan",
+      "subtitle": null,
+      "caption": "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)",
+      "from": 0,
+      "to": 8,
+      "system_length": null,
+      "breaks": [],
+      "cycle_numbers": false,
+      "pulse_numbers": true,
+      "numbering": "gong-last",
+      "background": "grid",
+      "cycle_label": "Cycle",
+      "pulse_label": "Pulse",
+      "font_size": null,
+      "cell_width": "2em",
+      "cell_height": "2em",
+      "groups": [
+        {
+          "label": "Reyong",
+          "short": "Reyong",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "chair1",
+              "label": "chair1",
+              "show_duration": false
+            },
+            {
+              "part": "chair2",
+              "label": "chair2",
+              "show_duration": false
+            }
+          ],
+          "note_label": "key-number",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [
+            {
+              "part": "chair2",
+              "symbol": "none",
+              "symbol_size": null,
+              "symbol_color": null,
+              "border": "#d62728",
+              "border_width": null
+            }
+          ],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/gambangan-excerpt.nts",
+            "line": 47
+          }
+        }
+      ],
+      "source": {
+        "file": "examples/gallery/gambangan-excerpt.nts",
+        "line": 43
+      }
+    },
+    {
+      "name": "two-players-parts",
       "title": "Gambangan (excerpt): reyong kotekan",
       "subtitle": null,
       "caption": null,
@@ -659,18 +794,18 @@
         {
           "label": "Reyong",
           "short": "Reyong",
-          "subtitle": "sangsih, polos",
+          "subtitle": null,
           "labels": "first-long",
           "rows": "parts",
           "members": [
             {
-              "part": "sangsih",
-              "label": "Sangsih",
+              "part": "chair1",
+              "label": "chair1",
               "show_duration": false
             },
             {
-              "part": "polos",
-              "label": "Polos",
+              "part": "chair2",
+              "label": "chair2",
               "show_duration": false
             }
           ],
@@ -691,20 +826,20 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/gambangan-excerpt.nts",
-            "line": 71
+            "line": 59
           }
         }
       ],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 70
+        "line": 52
       }
     },
     {
-      "name": "marked",
+      "name": "two-players-parts-color",
       "title": "Gambangan (excerpt): reyong kotekan",
       "subtitle": null,
-      "caption": "Source: Colin McPhee (1940).",
+      "caption": null,
       "from": 0,
       "to": 8,
       "system_length": null,
@@ -722,23 +857,23 @@
         {
           "label": "Reyong",
           "short": "Reyong",
-          "subtitle": "sangsih (marked), polos",
+          "subtitle": null,
           "labels": "first-long",
-          "rows": "notes",
+          "rows": "parts",
           "members": [
             {
-              "part": "sangsih",
-              "label": "sangsih",
+              "part": "chair1",
+              "label": "chair1",
               "show_duration": false
             },
             {
-              "part": "polos",
-              "label": "polos",
+              "part": "chair2",
+              "label": "chair2",
               "show_duration": false
             }
           ],
-          "note_label": "none",
-          "note_label_octave": true,
+          "note_label": "pitch-display-name",
+          "note_label_octave": false,
           "fill": "colour",
           "holds": "none",
           "annotation": null,
@@ -747,29 +882,20 @@
           "key_numbers": false,
           "row_labels": "pitch-display-name",
           "display": [],
-          "part_marker": [
-            {
-              "part": "sangsih",
-              "symbol": "dot",
-              "symbol_size": null,
-              "symbol_color": null,
-              "border": null,
-              "border_width": null
-            }
-          ],
+          "part_marker": [],
           "scheme": "by-pitch",
           "palette": "pastel1",
           "colors": [],
           "background": "grid",
           "source": {
             "file": "examples/gallery/gambangan-excerpt.nts",
-            "line": 79
+            "line": 68
           }
         }
       ],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 78
+        "line": 62
       }
     }
   ]

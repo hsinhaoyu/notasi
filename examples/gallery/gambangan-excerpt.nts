@@ -27,31 +27,55 @@
 (piece gambangan-4 "Gambangan (excerpt): reyong kotekan, four players"
   kotekan-4)
 
-;; The kotekan in grid format: one row per kettle, colour only, the two
-;; parts together.
-(score full :piece gambangan :show-duration no :caption "Source: Colin McPhee (1940)."
-  (group "Reyong" :subtitle "sangsih, polos" :rows notes  sangsih polos))
+(score two-players
+  :piece gambangan 
+  :show-duration no 
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes  
+    chair1 chair2))
 
-;; Names in the cells, a row per part, as McPhee's two voices.
-(score voices :piece gambangan :show-duration no :note-label pitch-display-name :note-label-octave no :rows parts :fill none
-  (group "Reyong" :subtitle "sangsih, polos"
-    (sangsih :label "Sangsih") (polos :label "Polos")))
+(score two-players-show-duration
+  :piece gambangan 
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes  
+    chair1 chair2))
 
-;; The kotekan on one row per kettle, as in `full', with the two parts
-;; told apart: each sangsih note has a small dot, the polos notes are
-;; drawn as usual. Where they play the same kettle (ding, from
-;; the second bar), the marks show whose note it is.
-(score marked :piece gambangan :show-duration no :caption "Source: Colin McPhee (1940)."
-  (group "Reyong" :subtitle "sangsih (marked), polos" :rows notes
-         :part-marker ((sangsih :symbol dot))
-    sangsih polos))
+(score two-players-keys
+  :piece gambangan
+  :show-duration no
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes
+         :note-label key-number
+         :part-marker ((chair2 :border "#d62728"))
+    chair1 chair2))
 
-;; The four players on one row per kettle, as in `full': player 1 the
-;; polos, 2 the sangsih, 3 and 4 the same an octave higher. Players 2 and
-;; 4, the sangsih, are marked with a dot, as in `marked'. Every key of
-;; the reyong has a row, played or not (:keys all).
-(score four-players :piece gambangan-4 :show-duration no
-    :caption "Source: Colin McPhee (1940), doubled an octave higher."
-  (group "Reyong" :subtitle "four players" :rows notes :keys all
-         :part-marker ((sangsih :symbol dot) (sangsih-high :symbol dot))
-    polos sangsih polos-high sangsih-high))
+(score two-players-parts
+  :piece gambangan 
+  :show-duration no 
+  :note-label pitch-display-name 
+  :note-label-octave no 
+  :rows parts 
+  :fill none
+  (group "Reyong"
+    chair1 chair2))
+
+(score two-players-parts-color
+  :piece gambangan 
+  :show-duration no 
+  :note-label pitch-display-name 
+  :note-label-octave no 
+  :rows parts 
+  (group "Reyong"
+    chair1 chair2))
+
+(score four-players 
+  :piece gambangan-4 
+  :show-duration no
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong"
+    :rows notes
+    :keys all
+    :row-label-octave no
+    :key-numbers yes
+    :part-marker ((chair2 :symbol dot) (chair4 :symbol dot))
+    chair1 chair2 chair3 chair4))
