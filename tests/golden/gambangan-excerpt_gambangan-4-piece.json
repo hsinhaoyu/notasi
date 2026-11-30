@@ -916,13 +916,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/gambangan-excerpt.nts",
-            "line": 75
+            "line": 81
           }
         }
       ],
       "source": {
         "file": "examples/gallery/gambangan-excerpt.nts",
-        "line": 71
+        "line": 77
       }
     }
   ]

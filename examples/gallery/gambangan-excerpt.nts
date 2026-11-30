@@ -27,6 +27,7 @@
 (piece gambangan-4 "Gambangan (excerpt): reyong kotekan, four players"
   kotekan-4)
 
+;; Example 1: Only shows the onset of a note, to make the pattern easier to see. 
 (score two-players
   :piece gambangan 
   :show-duration no 
@@ -34,12 +35,14 @@
   (group "Reyong" :rows notes  
     chair1 chair2))
 
+;; Example 2: The duration of each note is stored, and can be displayed if needed.
 (score two-players-show-duration
   :piece gambangan 
   :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
   (group "Reyong" :rows notes  
     chair1 chair2))
 
+;; Example 3: Display the key number for the benefit of musicians.  Also use a dot marker to show the notes played by the two players.
 (score two-players-keys
   :piece gambangan
   :show-duration no
@@ -49,6 +52,17 @@
          :part-marker ((chair2 :border "#d62728"))
     chair1 chair2))
 
+;; Example 4: A compact view
+(score two-players-parts-color
+  :piece gambangan 
+  :show-duration no 
+  :note-label key-number
+  :note-label-octave no 
+  :rows parts 
+  (group "Reyong"
+    chair1 chair2))
+
+;; Example 5: Colors can be turned off if needed.
 (score two-players-parts
   :piece gambangan 
   :show-duration no 
@@ -59,15 +73,7 @@
   (group "Reyong"
     chair1 chair2))
 
-(score two-players-parts-color
-  :piece gambangan 
-  :show-duration no 
-  :note-label pitch-display-name 
-  :note-label-octave no 
-  :rows parts 
-  (group "Reyong"
-    chair1 chair2))
-
+;; Example 6: Show the score for the 4 players
 (score four-players 
   :piece gambangan-4 
   :show-duration no
