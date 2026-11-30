@@ -1,0 +1,18 @@
+(piece "Gambangan (excerpt): reyong kotekan")
+
+(use gong-kebyar)
+
+;; Two bars. `_' at the start of the second bar holds the note before
+;; it: McPhee ties it across the bar.
+(part :instrument reyong :name sangsih
+  o3:1/2 e3:1/4 o3 | - e3 o3:1/2 | e3:1/4 o3:1/2 e3:1/4 | o3 e3:1/2 e3:1/4 |
+  _ e3 e3 i3 | - e3 i3:1/2 | e3:1/4 i3:1/2 e3:1/4 | i3:1/2 e3:1/4 i3 |)
+
+(part :instrument reyong :name polos
+  -:1/4 a2 i3:1/2 | a2:1/4 i3:1/2 a2:1/4 | i3:1/2 a2:1/4 i3 | - i3 a2 i3 |
+  _ u2 a2:1/2 | u2:1/4 a2:1/2 u2:1/4 | a2:1/2 u2:1/4 a2 | - u2 a2:1/2 |)
+
+;; Both parts in one group, one row per kettle, each note drawn where
+;; it is struck.
+(score kotekan :show-duration no
+  (group "Reyong" :rows notes  sangsih polos))

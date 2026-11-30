@@ -197,8 +197,8 @@ examples" moved here from `CONTRIBUTING.md` (ADR 0069).
 | Who is notasi for? | user |
 | Installing: Guile, Typst, getting notasi; the details in the manual | claude |
 | Drawing a score: commands that work on `examples/gallery/jaya-semara.nts` right after installing | claude |
+| Documentation: the user manual, the tutorial in it, and CONTRIBUTING.md for developers | claude |
 | Using notasi in Emacs (08) | claude |
-| User manual: where it is | claude |
 | Contributing examples: the rule for `examples/contrib/` (below) | claude |
 | Licence: the code is MIT, the manual and examples CC BY 4.0 (below) | user |
 

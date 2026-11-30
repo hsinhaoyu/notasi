@@ -1,8 +1,10 @@
-# Drawing a score
+# The `notasi` command
 
-Once your piece reads without errors, notasi can draw it as a score: a
-grid with one row for each note an instrument plays and one column for
-each step of time, as fine as the shortest note.
+Everything you can do with `notasi` on the command line: drawing a
+piece's scores, choosing the file format, listing and saving what
+notasi read. A drawn score is a grid with one row for each note an
+instrument plays and one column for each step of time, as fine as the
+shortest note.
 
 ## What you need
 

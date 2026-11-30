@@ -674,7 +674,7 @@ With several pieces, every score says which one it prints:
 - **no instrument called …**: check the spelling of the instrument in a
   `part`.
 - **Typst 0.15.1 is needed to draw figures**: install Typst (see
-  [Drawing a score](drawing.md#what-you-need)).
+  [The `notasi` command](drawing.md#what-you-need)).
 - **template … uses itself, through a cycle of uses**: two templates
   load each other. Remove one of the `use` lines.
 - **a chord needs two or more notes …** / **a chord has the same note

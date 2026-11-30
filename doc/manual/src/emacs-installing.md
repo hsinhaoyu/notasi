@@ -8,39 +8,13 @@ You need three things: Emacs 29.1 or later, Guile 3.0 (which runs
 notasi), and Typst 0.15.1 (which draws the scores). notasi itself comes
 with the Emacs package.
 
-## Guile
+## Guile and Typst
 
-On a Mac, with [Homebrew](https://brew.sh):
+Install Guile and Typst as [Getting started](getting-started.md) shows,
+for a Mac or for Linux. You don't need to download notasi with `git`:
+the package does that.
 
-```text
-brew install guile
-```
-
-On Debian or Ubuntu:
-
-```text
-sudo apt install guile-3.0
-```
-
-## Typst
-
-notasi is tested with Typst 0.15.1 exactly, so install that version
-rather than the newest. Download it from Typst's releases on GitHub and
-put it in `~/.local/bin`. On a Mac with Apple silicon (M1 or later):
-
-```text
-curl -fsSL -o typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-apple-darwin.tar.xz
-tar -xf typst.tar.xz
-mkdir -p ~/.local/bin
-mv typst-aarch64-apple-darwin/typst ~/.local/bin/
-```
-
-On an Intel Mac, write `typst-x86_64-apple-darwin` instead of
-`typst-aarch64-apple-darwin`, both times; on Linux,
-`typst-x86_64-unknown-linux-musl`.
-
-`~/.local/bin` must be on your `PATH`, for your shell and for Emacs.
-Check with:
+`~/.local/bin` must be on your `PATH` for Emacs too. Check with:
 
 ```text
 typst --version

@@ -90,7 +90,7 @@ Iteration 8 (the user manual) is the exception (ADR 0076): no design-doc promoti
 
 `doc/manual/` is the user manual, for users rather than developers (ADR 0070), built with mdBook (ADR 0014). Claude writes it, as part of the work rather than at the end:
 
-- The manual has four chapters (ADR 0076): Gallery, Tutorial, Reference, Writing in Emacs. It never links to `doc/design/` or other developer documents.
+- The manual has five chapters (ADRs 0076, 0078): Gallery, Getting started (installing), Tutorial, Reference, Writing in Emacs. It never links to `doc/design/` or other developer documents.
 - **Reference follows the code.** Any change a user can see (notation, error messages, commands, output) updates its Reference page, and the error-message page for any new mistake, in the same PR. Behaviour that isn't implemented yet is never documented there.
 - **Gallery and Tutorial change only when the user asks.** "Add X to the gallery" is one PR: the `.nts` file, its golden files and images, and the page. Gallery pages link to the piece's file on `dev` (ADR 0077).
 - Read `doc/manual/STYLE.md` before writing a page. It sets the reader, the tone and the outline.

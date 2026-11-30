@@ -30,7 +30,7 @@ the default scores. `--all` draws each to `FILE_SCORE`, here
 
 `--save-piece` saves each piece to its own file, its name added before
 the ending: `--save-piece out.json` writes `out_short.json` and
-`out_long.json` (see [Drawing a score](drawing.md)).
+`out_long.json` (see [The `notasi` command](drawing.md)).
 
 ## The rules
 
@@ -38,6 +38,3 @@ the ending: `--save-piece out.json` writes `out_short.json` and
 - With several pieces, every score names its piece with `:piece`, and
   all the music is in sections: no `part` at the top level.
 - A piece's name can't contain `_`.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).

@@ -84,15 +84,17 @@ lilypond:
 
 clean:
 	rm -f *.log tests/*.log
-	rm -rf doc/manual/book doc/manual/src/figures
+	rm -rf doc/manual/book doc/manual/src/figures doc/manual/src/gallery
 
 # The user manual (doc/manual/), built with mdBook into doc/manual/book/.
 # Copy the committed images its pages show from examples/manual/images/
-# into figures/ (generated, not committed), then build the book: mdBook
-# alone, nothing is drawn (07, ADR 0052).
+# into figures/, and the gallery's from examples/gallery/images/ into
+# gallery/ (both generated, not committed), then build the book: mdBook
+# alone, nothing is drawn (07, ADRs 0052, 0076).
 manual-figures:
-	@mkdir -p $(MANUAL_SRC)/figures
+	@mkdir -p $(MANUAL_SRC)/figures $(MANUAL_SRC)/gallery
 	@cp $(MANUAL_EXAMPLES)/images/*.png $(MANUAL_SRC)/figures/
+	@cp examples/gallery/images/*.png $(MANUAL_SRC)/gallery/
 
 manual: manual-figures
 	mdbook build doc/manual

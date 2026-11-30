@@ -42,8 +42,8 @@ own instead.
 | `:labels first-long` / `long` / `short` | score or group | Which label to print: the long one on the first line and the short one after (the default), always the long one, or always the short one. |
 | `:note-label NAME` | score or group | What to write in each note's square: `none` (the default: colour only), `pitch-name` (`dong2`), `pitch-display-name` (`o2`) or `key-number` (its key on the instrument, counted from 1 at the lowest). Gongs and drums show their stroke (`G`, `P`, `K`). The gongs above use `pitch-display-name`. |
 | `:note-label-octave yes` / `no` | score or group | `no` leaves the octave number out of the label in each square: `o` instead of `o2`. `yes` unless you say. |
-| `:palette NAME` | score or group | The colours of the notes: `pastel1` (the default), `set2`, `dark2` and others, or a list of colours such as `("#e41a1c" "#377eb8")`. |
-| `:colors ((ding "#000000"))` | score or group | A colour for one pitch, in every octave. |
+| `:palette NAME` | score or group | The colours of the notes: `pastel1` (the default), `pastel2`, `set1`, `set2`, `set3`, `dark2`, `paired` or `accent`, or a list of colours such as `("#e41a1c" "#377eb8")`. See [Colours](colours.md). |
+| `:colors ((ding "#000000"))` | score or group | A colour for one pitch, in every octave. See [Colours](colours.md). |
 | `:cell-width "2em"`, `:cell-height "2em"` | score | The size of a square. |
 | `:background grid` / `vertical` / `horizontal` / `empty` | score or group | The lines behind the notes: pulse lines and lines between rows (`grid`, the default), pulse lines only (`vertical`), lines between rows only (`horizontal`), or neither (`empty`). The lines between groups and at each new cycle are always drawn. |
 
@@ -211,6 +211,3 @@ don't overwrite each other.
   drawn once).
 - `:from` must come before `:to`, and every position must be in the
   piece.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).

@@ -36,7 +36,7 @@ The same notation also works for a whole ensemble:
 
 ![](examples/gallery/images/jaya-semara_collapsed.png)
 
-The notation is concise, so repetitions and variations are quick to write, and the drawing is flexible, so one piece can be shown in different ways for different purposes.
+The notation is concise, so repetitions and variations are quick to write, and the drawing is flexible, so one piece can be shown in different ways for different purposes. Visit the [gallery](https://hsinhaoyu.github.io/notasi/gallery.html) to see more examples of notasi's output.
 
 ## Who is notasi for?
 <!-- owner: user -->
@@ -48,11 +48,11 @@ notasi is still in development. Its notation may change from one version to the 
 ## Installing
 <!-- owner: claude -->
 
-notasi needs [GNU Guile](https://www.gnu.org/software/guile/) 3.0 and [Typst](https://typst.app/) 0.15.1, the version it is tested with. The manual gives the commands to [install them](https://hsinhaoyu.github.io/notasi/emacs-installing.html) on macOS and Linux.
+notasi needs [GNU Guile](https://www.gnu.org/software/guile/) 3.0 and [Typst](https://typst.app/) 0.15.1, the version it is tested with. The manual's [Getting started](https://hsinhaoyu.github.io/notasi/getting-started.html) gives the commands to install them on macOS and Linux, a check that everything works, and how to set up a folder of your own with a `notasi` command that works anywhere.
 
 Then get notasi itself:
 
-    git clone https://github.com/hsinhaoyu/notasi.git
+    git clone -b dev https://github.com/hsinhaoyu/notasi.git
     cd notasi
 
 ## Drawing a score
@@ -66,22 +66,22 @@ From the `notasi` folder, draw one of the examples:
     scripts/notasi render examples/gallery/jaya-semara.nts --all           # writes examples/gallery/jaya-semara_full.pdf, examples/gallery/jaya-semara_kotekan.pdf, examples/gallery/jaya-semara_collapsed.pdf
     scripts/notasi render examples/gallery/jaya-semara.nts -o jaya-semara.png # writes jaya-semara.png
 
-The first score is drawn unless you name one; `--all` draws them all. [Drawing a score](https://hsinhaoyu.github.io/notasi/drawing.html) in the manual has the rest.
+The first score is drawn unless you name one; `--all` draws them all. [The `notasi` command](https://hsinhaoyu.github.io/notasi/drawing.html) in the manual has every option.
+
+## Documentation
+<!-- owner: claude -->
+
+A [tutorial](https://hsinhaoyu.github.io/notasi/tutorial.html) is included in the [user manual](https://hsinhaoyu.github.io/notasi/). To work on notasi itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Using notasi in Emacs
 <!-- owner: claude -->
 
-A notasi file is plain text, so you can write it in any text editor and draw it with the commands above. If you use the [Emacs](https://www.gnu.org/software/emacs/) editor, notasi also comes with an add-on for it, `notasi-mode`: it colours the notation as you type, marks mistakes on their lines, and shows the drawn score beside the text, redrawn a moment after you stop typing. The manual's chapter [Writing in Emacs](https://hsinhaoyu.github.io/notasi/emacs-installing.html) says how to install it and use it.
-
-## User manual
-<!-- owner: claude -->
-
-The user manual is at <https://hsinhaoyu.github.io/notasi/>. To work on notasi itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+A notasi file is plain text, so you can write it in any text editor and draw it with the commands above. If you use the [Emacs](https://www.gnu.org/software/emacs/) editor, notasi also comes with an add-on for it, `notasi-mode`: it colours the notation as you type, marks mistakes on their lines, and shows the drawn score beside the text, redrawn a moment after you stop typing. The manual's chapter [Writing in Emacs](https://hsinhaoyu.github.io/notasi/emacs.html) says how to install it and use it.
 
 ## Contributing examples
 <!-- owner: claude -->
 
-Other people's pieces go in `examples/contrib/`, one file each, by pull request.
+To share a piece, add it as a file in `examples/contrib/` and open a pull request.
 
 By adding a file to `examples/contrib/`, you license it under CC BY 4.0 and confirm you have the right to: it's your own transcription or composition, or its source allows it.
 

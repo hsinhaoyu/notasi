@@ -48,6 +48,4 @@ a longer one (see [Scores](scores.md#rows-of-names)).
   in a digit.
 - A scale and a stroke set can't share a name.
 
-Next, use them to define [instruments](instruments.md). The full
-rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).
+Next, use them to define [instruments](instruments.md).

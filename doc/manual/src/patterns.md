@@ -102,6 +102,3 @@ annotation row is not shown.
 
 When notasi finds a mistake inside a pattern, it says which pattern, and
 where it was used.
-
-The full rules are in the
-[notation reference](https://github.com/hsinhaoyu/notasi/blob/dev/doc/design/01-notation.md).
