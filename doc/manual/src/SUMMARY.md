@@ -20,6 +20,7 @@
     - [Several parts on one instrument](parts.md)
     - [Several pieces in a file](several-pieces.md)
   - [Scores](scores.md)
+    - [Colours](colours.md)
   - [Drawing a score](drawing.md)
   - [Using templates](templates.md)
   - [Error messages](errors.md)

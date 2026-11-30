@@ -1,0 +1,12 @@
+(piece "Colours of your own")
+
+(use gong-kebyar)
+
+(part :instrument jublag  i2 o2 e2 u2 a2 u2 e2 o2)
+
+;; Five colours of your own, one for each pitch in scale order, and
+;; dong in black whatever the palette says.
+(score own :note-label pitch-display-name
+    :palette ("#1b9e77" "#d95f02" "#7570b3" "#e7298a" "#66a61e")
+    :colors ((dong "#000000"))
+  (group "Jublag" jublag))
