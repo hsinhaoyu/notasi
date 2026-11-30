@@ -11,7 +11,8 @@
 ;;; `rep', built on fragments (03, step 9).  Slice 5
 ;;; (feat/music-patterns): pattern uses, `:step', spans and the chain
 ;;; of uses in errors.  Iteration 7's feat/repeat-octave: `(xN ...)' as
-;;; `rep', and `(octave N SOURCE)' (ADR 0072).
+;;; `rep', and `(octave N SOURCE)' (ADR 0072).  feat/sections: segments,
+;;; a section's part in a part's line (ADR 0073).
 
 (define-module (notasi expand)
   #:use-module (notasi piece)
@@ -22,7 +23,9 @@
   #:use-module (srfi srfi-11)
   #:export (expand-tokens
             expand-part
+            expand-section-part
             check-pattern
+            make-segment
 
             &expansion-error
             expansion-error?
@@ -221,6 +224,16 @@ FAIL is called for a bad duration."
   (lead     fragment-lead)
   (last     fragment-last)
   (uses     fragment-uses))          ; the uses its lead hold lies in
+
+;;; One use of a section in a part's line: the TOKENS of the part's
+;;; `part' form in that section, written at LINE.  A segment is placed
+;;; like a pattern use with no span: its tokens start at one pulse, and a
+;;; leading `_' holds the note before it.
+(define-record-type <segment>
+  (make-segment tokens line)
+  segment?
+  (tokens segment-tokens)
+  (line   segment-line))
 
 ;;; What expansion knows besides the tokens: the instrument and its note
 ;;; table, the meter for `||' (or #f), the patterns (an alist from name
@@ -681,6 +694,12 @@ hold; inside a `rep' or a pattern it becomes the fragment's lead."
        (match (expand-use token time offset context)
          (#f (loop rest time duration previous events checks spans lead))
          (fragment (place fragment 1 rest))))
+      (((? segment? segment) . rest)
+       (with-line (segment-line segment)
+                  (lambda ()
+                    (place (expand-fragment (segment-tokens segment) 1
+                                            (+ offset time) #f context)
+                           1 rest))))
       (((? text-form? token) . rest)
        ;; Free text (ADR 0057): takes no time, and the duration and what
        ;; came before stay as they were, so `_' after it holds the note
@@ -742,11 +761,28 @@ hold; inside a `rep' or a pattern it becomes the fragment's lead."
                   "~s is not a note, a chord, a repeat, a pattern, `_', `-', `/', `|' or `||'"
                   token)))))))
 
+;;; ------------------------------------------------------------------
+;;; Sections (ADR 0073; 03, "Step 9, sections")
+
+(define (with-line line thunk)
+  "Call THUNK; an &expansion-error it raises without a line of its own
+gets LINE, the `part' form its music was written in."
+  (guard (e ((and (expansion-error? e) (not (expansion-error-line e)))
+             (raise-exception
+              (make-exception
+               (make-expansion-error (expansion-error-kind e)
+                                     (expansion-error-time e)
+                                     (expansion-error-uses e)
+                                     line)
+               (make-exception-with-message (exception-message e))))))
+    (thunk)))
+
 (define (top-context instrument cycle pickup patterns checking?)
   (make-context instrument (note-name-table instrument)
                 (and cycle (cons cycle pickup)) patterns 0 0 checking? '()))
 
-(define* (expand-part tokens instrument #:key cycle (pickup 0) (patterns '()))
+(define* (expand-part tokens instrument #:key cycle (pickup 0) (patterns '())
+                      lead-hold?)
   "Turn TOKENS, a part's music on INSTRUMENT, into timed events.  Return
 (values EVENTS LENGTH SPANS TEXTS): event records with exact rational
 starts and durations in pulses, sorted by start; the written length in
@@ -755,16 +791,23 @@ sorted by start; and a free-text for each `(text ...)', sorted by start,
 in the order written at one time.  CYCLE and PICKUP are the piece's
 colotomy length and pickup, for `||' checks; without CYCLE, `||' is an
 error.  PATTERNS is an alist from a pattern's name to (PATTERN .
-TOKENS).  Raise an &expansion-error on a mistake."
+TOKENS).  Raise an &expansion-error on a mistake.
+
+With LEAD-HOLD?, for a part whose pickup is taken from the end of its
+music (03, step 9), a leading `_' is not an error: it holds the note
+the pickup ends with, and a fifth value is returned, the length of that
+hold in pulses (0 without one)."
   (let* ((fragment (parameterize ((current-uses '()))
-                     (expand-fragment tokens 1 0 #t
+                     (expand-fragment tokens 1 0 (not lead-hold?)
                                       (top-context instrument cycle pickup
                                                    patterns #f))))
          (written (reverse (fragment-spans fragment))))
-    (values (reverse-map (match-lambda
-                           ((start duration notes)
-                            (make-event start duration notes)))
-                         (fragment-events fragment))
+    (apply
+     values
+     (reverse-map (match-lambda
+                    ((start duration notes)
+                     (make-event start duration notes)))
+                  (fragment-events fragment))
             (fragment-length fragment)
             (sort (filter-map (match-lambda
                                 ((_ _ 'text . _) #f)
@@ -780,7 +823,8 @@ TOKENS).  Raise an &expansion-error on a mistake."
                                        (_ #f))
                                      written)
                          (lambda (a b)
-                           (< (free-text-start a) (free-text-start b)))))))
+                           (< (free-text-start a) (free-text-start b))))
+            (if lead-hold? (list (fragment-lead fragment)) '()))))
 
 (define* (expand-tokens tokens instrument #:key cycle (pickup 0) (patterns '()))
   "Like `expand-part', returning (EVENTS . LENGTH)."
@@ -788,6 +832,18 @@ TOKENS).  Raise an &expansion-error on a mistake."
       (lambda () (expand-part tokens instrument #:cycle cycle #:pickup pickup
                               #:patterns patterns))
     (lambda (events length spans texts) (cons events length))))
+
+(define* (expand-section-part tokens instrument
+                              #:key (offset 0) cycle (pickup 0) (patterns '()))
+  "Expand TOKENS, a part's music in one section, as the section is used
+at OFFSET pulses into the piece: from one pulse, a leading `_' being a
+lead rather than an error, with `|' and `||' checked at their place in
+the piece.  Return its length in pulses.  Raise an &expansion-error,
+with times in the piece, on a mistake."
+  (parameterize ((current-uses '()))
+    (fragment-length
+     (expand-fragment tokens 1 offset #f
+                      (top-context instrument cycle pickup patterns #f)))))
 
 (define* (check-pattern tokens instrument #:key (patterns '()))
   "Check a pattern's body TOKENS where it is defined, against its

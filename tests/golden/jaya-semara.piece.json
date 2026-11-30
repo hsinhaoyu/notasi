@@ -261,7 +261,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 33
+        "line": 35
       }
     },
     {
@@ -272,7 +272,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 37
+        "line": 39
       }
     },
     {
@@ -283,7 +283,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 41
+        "line": 43
       }
     },
     {
@@ -294,7 +294,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 46
+        "line": 48
       }
     },
     {
@@ -305,7 +305,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 52
+        "line": 54
       }
     },
     {
@@ -316,7 +316,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 54
+        "line": 56
       }
     },
     {
@@ -327,7 +327,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 56
+        "line": 58
       }
     },
     {
@@ -338,7 +338,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 64
+        "line": 66
       }
     },
     {
@@ -349,7 +349,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 69
+        "line": 71
       }
     }
   ],
@@ -665,7 +665,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 83
+        "line": 89
       }
     },
     {
@@ -979,7 +979,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 84
+        "line": 90
       }
     },
     {
@@ -1056,7 +1056,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 85
+        "line": 91
       }
     },
     {
@@ -1173,7 +1173,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 86
+        "line": 92
       }
     },
     {
@@ -1250,7 +1250,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 87
+        "line": 93
       }
     },
     {
@@ -1307,7 +1307,321 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 88
+        "line": 94
+      }
+    },
+    {
+      "name": "kantilan-polos",
+      "instrument": "kantilan",
+      "origin": "written",
+      "events": [
+        {
+          "start": 0,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "1/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": 1,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "5/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "3/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": 2,
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "5/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": 3,
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "13/4",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "7/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": 4,
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "9/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": 5,
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "21/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "11/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 6,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "13/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 7,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "29/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "15/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": 8,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "17/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": 9,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "37/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "19/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": 10,
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "21/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": 11,
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "45/4",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "23/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": 12,
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "25/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": 13,
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "53/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "27/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 14,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "29/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": 15,
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "61/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "31/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": 16,
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "33/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        }
+      ],
+      "spans": [
+        {
+          "pattern": "polos-1",
+          "short": "1",
+          "long": "Norot polos on 1",
+          "annotation": null,
+          "start": 1,
+          "end": 3,
+          "depth": 1
+        },
+        {
+          "pattern": "polos",
+          "short": "norot",
+          "long": "Norot kotekan, polos",
+          "annotation": null,
+          "start": 1,
+          "end": 9,
+          "depth": 0
+        },
+        {
+          "pattern": "polos-1",
+          "short": "6",
+          "long": "Norot polos on 6",
+          "annotation": null,
+          "start": 3,
+          "end": 5,
+          "depth": 1
+        },
+        {
+          "pattern": "polos-3",
+          "short": "3",
+          "long": "Norot polos on 3",
+          "annotation": null,
+          "start": 5,
+          "end": 7,
+          "depth": 1
+        },
+        {
+          "pattern": "polos-1",
+          "short": "2",
+          "long": "Norot polos on 2",
+          "annotation": null,
+          "start": 7,
+          "end": 9,
+          "depth": 1
+        },
+        {
+          "pattern": "polos-1",
+          "short": "1",
+          "long": "Norot polos on 1",
+          "annotation": null,
+          "start": 9,
+          "end": 11,
+          "depth": 1
+        },
+        {
+          "pattern": "polos",
+          "short": "norot",
+          "long": "Norot kotekan, polos",
+          "annotation": null,
+          "start": 9,
+          "end": 17,
+          "depth": 0
+        },
+        {
+          "pattern": "polos-1",
+          "short": "6",
+          "long": "Norot polos on 6",
+          "annotation": null,
+          "start": 11,
+          "end": 13,
+          "depth": 1
+        },
+        {
+          "pattern": "polos-3",
+          "short": "3",
+          "long": "Norot polos on 3",
+          "annotation": null,
+          "start": 13,
+          "end": 15,
+          "depth": 1
+        },
+        {
+          "pattern": "polos-1",
+          "short": "2",
+          "long": "Norot polos on 2",
+          "annotation": null,
+          "start": 15,
+          "end": 17,
+          "depth": 1
+        }
+      ],
+      "texts": [],
+      "source": {
+        "file": "examples/gallery/jaya-semara.nts",
+        "line": 95
       }
     },
     {
@@ -1502,7 +1816,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 99
+            "line": 106
           }
         },
         {
@@ -1535,7 +1849,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 100
+            "line": 107
           }
         },
         {
@@ -1568,7 +1882,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 101
+            "line": 108
           }
         },
         {
@@ -1601,7 +1915,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 102
+            "line": 109
           }
         },
         {
@@ -1634,7 +1948,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 103
+            "line": 110
           }
         },
         {
@@ -1672,13 +1986,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 104
+            "line": 111
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 97
+        "line": 104
       }
     },
     {
@@ -1742,7 +2056,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 111
+            "line": 118
           }
         },
         {
@@ -1775,13 +2089,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 114
+            "line": 121
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 109
+        "line": 116
       }
     },
     {
@@ -1833,7 +2147,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 123
+            "line": 130
           }
         },
         {
@@ -1873,7 +2187,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 124
+            "line": 131
           }
         },
         {
@@ -1906,7 +2220,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 127
+            "line": 134
           }
         },
         {
@@ -1939,7 +2253,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 129
+            "line": 136
           }
         },
         {
@@ -1972,7 +2286,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 130
+            "line": 137
           }
         },
         {
@@ -2010,13 +2324,109 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 131
+            "line": 138
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 121
+        "line": 128
+      }
+    },
+    {
+      "name": "kantilan",
+      "title": "Kantilan: the polos an octave higher",
+      "subtitle": null,
+      "caption": null,
+      "from": 1,
+      "to": 9,
+      "system_length": null,
+      "breaks": [],
+      "cycle_numbers": false,
+      "pulse_numbers": true,
+      "numbering": "gong-last",
+      "background": "grid",
+      "cycle_label": "Cycle",
+      "pulse_label": "Pulse",
+      "font_size": null,
+      "cell_width": "2em",
+      "cell_height": "2em",
+      "groups": [
+        {
+          "label": "Gangsa kantilan",
+          "short": "Gangsa kantilan",
+          "subtitle": null,
+          "labels": "long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "kantilan-polos",
+              "label": "kantilan-polos",
+              "show_duration": true
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/jaya-semara.nts",
+            "line": 144
+          }
+        },
+        {
+          "label": "Gangsa pemade",
+          "short": "Gangsa pemade",
+          "subtitle": null,
+          "labels": "long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "polos",
+              "label": "polos",
+              "show_duration": true
+            },
+            {
+              "part": "sangsih",
+              "label": "sangsih",
+              "show_duration": true
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/jaya-semara.nts",
+            "line": 145
+          }
+        }
+      ],
+      "source": {
+        "file": "examples/gallery/jaya-semara.nts",
+        "line": 142
       }
     }
   ]

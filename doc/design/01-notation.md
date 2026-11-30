@@ -1,8 +1,8 @@
 # 01 — Notation language
 
 Status: implemented (iterations 2, 3 and 5; iteration 7 in part:
-`(xN ...)`, `(octave N ...)`, `:show-duration` and `:pickup (from-end
-P)` without sections).
+`(xN ...)`, `(octave N ...)`, `:show-duration`, `:pickup (from-end
+P)`, and `section` with the piece's body).
 The music below is read since milestone 1 (`feat/music`): options,
 `part`, pitches, strokes and instruments, durations, `rep`, colotomies
 and patterns; scores, groups and every printing option since
@@ -30,11 +30,11 @@ no migration: they are unknown keys or values, errors like any other.
 since iteration 7's `feat/repeat-octave`. `:show-duration` on a score,
 group or member (ADR 0074) since `feat/show-duration`. `:pickup
 (from-end P)` in a piece without sections since `feat/pickup-from-end`.
+`section`, the piece's body and the pickup from the last section (ADR
+0073) since `feat/sections`, in a file with one piece.
 
 **Planned** for iteration 7, agreed and not built: several pieces in a
-file, with piece names and `:piece` on scores (ADR 0071); `section` and
-the piece's body (ADR 0073), with the pickup taken from the last
-section. Every file
+file, with piece names and `:piece` on scores (ADR 0071). Every file
 written so far reads as before and gives the same figures.
 
 Everything in this document is **Implemented** unless it says otherwise.
@@ -100,8 +100,10 @@ off, so that `|`, `||` and `:key` are ordinary symbols. Comments use `;`.
   contains only `piece`, `use`, patterns, parts and scores.
 - Everything except `score` describes the music.
 
-**Planned** (ADRs 0071, 0073): a file may have several pieces, and
-music for the whole ensemble is written in sections:
+Music for the whole ensemble is written in sections (ADR 0073,
+**implemented** since `feat/sections`); a file may have several pieces
+(ADR 0071, **Planned**: piece names, `:piece`, and `piece` anywhere
+after the templates):
 
 ```scheme
 (use TEMPLATE) ...                                         ; templates first
@@ -176,8 +178,8 @@ A piece with a colotomy is its pickup plus whole cycles.
 - A second piece when a piece has no name, and two pieces with one name,
   are errors.
 
-The body (ADR 0073): after the title and options, the piece's form, as
-sections in order:
+The body (ADR 0073, **implemented** since `feat/sections`): after the
+title and options, the piece's form, as sections in order:
 
 ```scheme
 (piece jaya-semara "Jaya Semara: pangecet" :colotomy bapang-16 :pickup (from-end 1)
@@ -191,8 +193,7 @@ sections in order:
   A piece with no body takes the parts written at the top level.
 
 The pickup taken from the end, `:pickup (from-end P)`, **implemented**
-since `feat/pickup-from-end` for a piece without sections (the bullet
-about sections is **Planned**, with `section`):
+since `feat/pickup-from-end`, and with sections since `feat/sections`:
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -480,11 +481,12 @@ Rules:
   `pemade` has two parts; give them names with `:name`".
 - Part names are unique in the piece, generated parts included.
 
-**Planned** (ADRs 0071, 0073): a `part` is written at the top level, as
-above, or inside a `section`. Top-level parts are allowed only in a file
-with one piece, and only when that piece has no sections; anywhere else
-a top-level part is an error saying to put it in a section. Part names
-are unique within each piece, not across the file.
+(ADR 0073, **implemented** since `feat/sections`) A `part` is written at
+the top level, as above, or inside a `section`. Top-level parts are
+allowed only when the piece has no sections; with sections, a top-level
+part is an error saying to put it in a section. **Planned** (ADR 0071):
+top-level parts only in a file with one piece; part names unique within
+each piece, not across the file.
 
 #### Tokens
 
@@ -673,7 +675,8 @@ patterns.
 
 ### `(section NAME PART ...)`
 
-**Planned** (ADR 0073). A span of music for the whole ensemble, such as
+(ADR 0073; **implemented** since `feat/sections`.) A span of music for
+the whole ensemble, such as
 a gong cycle, written once and joined and repeated in a piece's body:
 
 ```scheme

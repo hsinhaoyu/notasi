@@ -18,6 +18,7 @@
 - [Notes, rests and holds](notes-rests-and-holds.md)
 - [Chords](chords.md)
 - [Patterns](patterns.md)
+- [Sections](sections.md)
 - [Several parts on one instrument](parts.md)
 
 # Printing

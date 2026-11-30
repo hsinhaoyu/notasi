@@ -172,7 +172,7 @@ relative to some %load-path entry."
 ;;; Step 2: dispatch
 
 (define known-heads
-  '(piece use scale strokes instrument colotomy pattern part score))
+  '(piece use scale strokes instrument colotomy pattern part section score))
 
 ;;; Known forms that later slices of iteration 2 build.
 (define not-yet-heads '())
@@ -307,19 +307,24 @@ as (KEY . STRING) in the order written."
 
 (define (parse-piece-form form)
   "The title and options of the `piece' form FORM, a (DATUM . LINE), as
-(TITLE . OPTIONS), OPTIONS an alist."
+(TITLE . OPTIONS), OPTIONS an alist.  The items after the options are
+the piece's body (ADR 0073), checked with the piece's parts."
   (match form
     ((('piece (? string? title) . items) . line)
      (match (split-options items line)
-       ((options . ())
-        (cons title (check-options options piece-options "a piece" line)))
-       ((_ . (item . _))
-        (syntax-error 'bad-option line
-                      "after the title, a piece takes only options, not ~s"
-                      item))))
+       ((options . body)
+        (reject-keys body line)
+        (cons title (check-options options piece-options "a piece" line)))))
     ((_ . line)
      (syntax-error 'bad-title line
                    "the piece needs a title string: (piece \"Title\" ...)"))))
+
+(define (piece-body form)
+  "The body of the well-formed `piece' FORM: the items after its title
+and options."
+  (match form
+    ((('piece _ . items) . line)
+     (cdr (split-options items line)))))
 
 ;;; ------------------------------------------------------------------
 ;;; Selecting forms
@@ -347,7 +352,8 @@ in file order."
 ;;; Item 6: the shape and options of scale, strokes, instrument and part
 ;;; forms
 
-(define definition-heads '(scale strokes instrument colotomy pattern part score))
+(define definition-heads
+  '(scale strokes instrument colotomy pattern part section score))
 
 (define (note-name? x)
   (and (symbol? x) (not (key? x))))
@@ -548,8 +554,29 @@ value."
   (syntax-error 'bad-form line
                 "a score needs a name and its groups: (score NAME :key value ... (group \"LABEL\" PART ...) ...)"))
 
+(define (check-section-shape form)
+  "A `section' FORM: a name, then one or more `part' forms (ADR 0073)."
+  (match form
+    ((('section (? symbol? name) item ..1) . line)
+     (=> bad)
+     (if (and (not (key? name))
+              (every (lambda (item) (and (pair? item) (eq? (car item) 'part)))
+                     (cddr (car form))))
+         (for-each check-part-shape (section-part-forms form))
+         (bad)))
+    ((_ . line)
+     (syntax-error 'bad-form line
+                   "a section is a name and its parts: (section NAME (part :instrument INSTRUMENT TOKEN ...) ...)"))))
+
+(define (section-part-forms form)
+  "The `part' forms of a well-formed `section' FORM, as (DATUM . LINE)."
+  (match form
+    ((('section _ . parts) . line)
+     (map (lambda (part) (cons part (list-line part line))) parts))))
+
 (define (check-definition-shape form)
   (match form
+    ((('section . _) . _) (check-section-shape form))
     ((('colotomy . _) . _) (check-colotomy-shape form))
     ((('score . _) . _) (check-score-shape form))
     ((('pattern . _) . _) (check-pattern-shape form))
@@ -957,24 +984,35 @@ error's time: the pulses the music is moved by in the piece."
 ;;; #f (03, step 9).
 (define current-from-end (make-parameter #f))
 
-(define (take-pickup-from-end p length events spans texts)
+(define (take-pickup-from-end p length events spans texts lead line name)
   "A part written as LENGTH pulses of whole cycles, with its pickup of P
 pulses taken from its end (03, step 9): its EVENTS in the last P pulses
 copied to the front, one still sounding there cut to start at the
 pickup's start, and every event, pattern span and free text moved P
-pulses later.  Spans and texts aren't copied.  Return (values EVENTS
-SPANS TEXTS)."
+pulses later.  Spans and texts aren't copied.  LEAD is the length of a
+leading `_' in the written music, which holds the note the pickup ends
+with; with none there, it is `hold-without-note' for the part NAME at
+LINE.  Return (values EVENTS SPANS TEXTS)."
   (let* ((from (- length p))
          (copies (filter-map
                   (lambda (e)
                     (let ((start (event-start e))
                           (end (+ (event-start e) (event-duration e))))
                       (and (> end from)
-                           (let ((cut (max start from)))
-                             (make-event (- cut from) (- end cut)
+                           (let ((cut (max start from))
+                                 ;; The note sounding at the end goes on
+                                 ;; through the leading `_'.
+                                 (held (if (= end length) lead 0)))
+                             (make-event (- cut from) (+ (- end cut) held)
                                          (event-notes e))))))
                   events))
          (later (lambda (t) (+ t p))))
+    (when (and (positive? lead)
+               (not (any (lambda (e)
+                           (= (+ (event-start e) (event-duration e)) length))
+                         events)))
+      (part-error 'hold-without-note line name p
+                  "a part cannot start with `_' (hold) when its music ends in silence: the pickup has no note to hold"))
     (values
      (append copies
              (map (lambda (e)
@@ -1012,30 +1050,222 @@ before it, after its instrument and before its tokens.  Return
                 (part-error 'undefined-instrument line name #f
                             "no instrument called `~a'" instrument-name))))
        (check-name)
-       (call-with-values
-           (lambda ()
-             (call-with-expansion
-              (lambda ()
-                (match (current-meter)
-                  (#f (expand-part tokens instrument
-                                   #:patterns (current-patterns)))
-                  ((cycle . pickup)
-                   ;; With (from-end P), `||' is checked against the
-                   ;; written cycles, before the pickup is taken.
-                   (expand-part tokens instrument
-                                #:cycle cycle
-                                #:pickup (if (current-from-end) 0 pickup)
-                                #:patterns (current-patterns)))))
-              line name #:offset (or (current-from-end) 0)))
-         (lambda (events written spans texts)
-           (let-values (((events spans texts)
-                         (match (current-from-end)
-                           (#f (values events spans texts))
-                           (p (take-pickup-from-end p written events
-                                                    spans texts)))))
-             (cons (make-part name instrument events 'written spans texts
-                              (location line))
-                   written))))))))
+       (part-from-tokens name instrument tokens line)))))
+
+(define (part-from-tokens name instrument tokens line)
+  "Expand TOKENS, the music of the part NAME on INSTRUMENT written at
+LINE, in the piece's meter, taking the pickup from the end when the
+piece does.  Return (PART . STEPS), STEPS being its written length."
+  ;; With a pickup taken from the end, a leading `_' holds the note the
+  ;; pickup ends with (03, step 9).
+  (define lead-hold? (and=> (current-from-end) positive?))
+  (call-with-values
+      (lambda ()
+        (call-with-expansion
+         (lambda ()
+           (match (current-meter)
+             (#f (expand-part tokens instrument
+                              #:patterns (current-patterns)))
+             ((cycle . pickup)
+              ;; With (from-end P), `||' is checked against the
+              ;; written cycles, before the pickup is taken.
+              (expand-part tokens instrument
+                           #:cycle cycle
+                           #:pickup (if (current-from-end) 0 pickup)
+                           #:patterns (current-patterns)
+                           #:lead-hold? lead-hold?))))
+         line name #:offset (or (current-from-end) 0)))
+    (lambda* (events written spans texts #:optional (lead 0))
+      (let-values (((events spans texts)
+                    (match (current-from-end)
+                      (#f (values events spans texts))
+                      (p (take-pickup-from-end p written events
+                                               spans texts lead
+                                               line name)))))
+        (cons (make-part name instrument events 'written spans texts
+                         (location line))
+              written)))))
+
+;;; ------------------------------------------------------------------
+;;; Sections and the piece's body (ADR 0073; 03, "Step 9, sections")
+
+(define (body-repeat-count head)
+  "The N of a repeat in the body headed HEAD: `rep' (N follows), `xN'
+(its digits), else #f."
+  (match head
+    ('rep 'rep)
+    ((? symbol?)
+     (let ((s (symbol->string head)))
+       (and (> (string-length s) 1)
+            (char=? (string-ref s 0) #\x)
+            (string-every (string->char-set "0123456789") s 1)
+            (string->number (substring s 1)))))
+    (_ #f)))
+
+(define (body-section-uses body sections line)
+  "The section names BODY plays, in order, its repeats written out.
+SECTIONS is an alist from a section's name to its form; LINE is the
+piece's."
+  (append-map
+   (lambda (token)
+     (match token
+       ((? symbol? name)
+        (if (assq name sections)
+            (list name)
+            (syntax-error 'undefined-section line
+                          "there is no section called `~a'" name)))
+       (((= body-repeat-count (? identity count)) . items)
+        (let ((list-at (list-line token line)))
+          (match (cons count items)
+            (((? exact-integer? n) . (? pair? body))
+             (=> bad)
+             (if (and (positive? n) (list? body))
+                 (concatenate (make-list n (body-section-uses body sections line)))
+                 (bad)))
+            (('rep (? exact-integer? n) . body)
+             (=> bad)
+             (if (and (positive? n) (pair? body) (list? body))
+                 (concatenate (make-list n (body-section-uses body sections line)))
+                 (bad)))
+            (_ (syntax-error 'bad-rep list-at
+                             "a repeat in the body is (xN SECTION ...) or (rep N SECTION ...), N a whole number above zero: ~s"
+                             token)))))
+       (_ (syntax-error 'bad-body line
+                        "the piece's body holds only section names, (xN ...) and (rep N ...), not ~s"
+                        token))))
+   body))
+
+(define (sectioned-parts uses sections instruments)
+  "Build the piece's parts from USES, the section names its body plays in
+order (03, \"Step 9, sections\").  Each section is checked at its first
+use: its parts' names and instruments, and their lengths, measured where
+the section is used.  Then each part, in order of first appearance, is
+one line: its music in each section that has it, and a rest as long as
+the section in each that doesn't.  Return a list of (PART . LENGTH)."
+  ;; A piece with a body has no written pickup: none, or one taken from
+  ;; the end after the music is built, so sections are measured from 0.
+  (define (measure tokens instrument offset line name)
+    (call-with-expansion
+     (lambda ()
+       (match (current-meter)
+         (#f (expand-section-part tokens instrument #:offset offset
+                                  #:patterns (current-patterns)))
+         ((cycle . _)
+          (expand-section-part tokens instrument #:offset offset
+                               #:cycle cycle #:pickup 0
+                               #:patterns (current-patterns)))))
+     line name #:offset (or (current-from-end) 0)))
+  ;; Walk the uses: LENGTHS maps a section to its length; PARTS maps a
+  ;; part's name to (INSTRUMENT SECTION . FIRST-FORM), in order of
+  ;; first appearance (reversed).
+  (let loop ((todo uses) (offset 0) (lengths '()) (parts '()))
+    (match todo
+      (()
+       (let ((total (fold + 0 (map (lambda (name) (assq-ref lengths name))
+                                   uses))))
+         (map (match-lambda
+                ((name instrument _ . first-form)
+                 (let ((tokens
+                        (append-map
+                         (lambda (section)
+                           (match (find (lambda (form)
+                                          (eq? (part-form-name form) name))
+                                        (section-part-forms
+                                         (assq-ref sections section)))
+                             (#f (rest-tokens (assq-ref lengths section)))
+                             (form (list (make-segment (cddr (split-part form))
+                                                       (cdr form))))))
+                         uses)))
+                   (match (part-from-tokens name instrument tokens
+                                            (cdr first-form))
+                     ((part . _) (cons part total))))))
+              (reverse parts))))
+      ((section . rest)
+       (match (assq section lengths)
+         ((_ . length) (loop rest (+ offset length) lengths parts))
+         (#f
+          (let check ((forms (section-part-forms (assq-ref sections section)))
+                      (done '()) (parts parts) (first #f))
+            (match forms
+              (()
+               (let ((length (cadr first)))
+                 (check-section-cycles section length (car first) (cddr first))
+                 (loop rest (+ offset length) (acons section length lengths)
+                       parts)))
+              ((form . more)
+               (check-part-names form done)
+               (match (split-part form)
+                 ((written-instrument _ . tokens)
+                  (let* ((line (cdr form))
+                         (name (part-form-name form))
+                         (instrument
+                          (or (assq-ref instruments written-instrument)
+                              (part-error 'undefined-instrument line name #f
+                                          "no instrument called `~a'"
+                                          written-instrument)))
+                         (parts
+                          (match (assq name parts)
+                            (#f (acons name (cons* instrument section form)
+                                       parts))
+                            ((_ other other-section . _)
+                             (unless (eq? other instrument)
+                               (part-error 'part-on-two-instruments line name #f
+                                           "is on `~a' in section `~a', but on `~a' in section `~a'; a part keeps one instrument"
+                                           (instrument-name instrument) section
+                                           (instrument-name other) other-section))
+                             parts)))
+                         (length (measure tokens instrument offset line name)))
+                    (match first
+                      (#f #t)
+                      ((first-name first-length . _)
+                       (unless (= length first-length)
+                         (part-error 'unequal-length line name #f
+                                     "lasts ~a pulses, but part `~a' lasts ~a; every part of section `~a' must have the same length"
+                                     length first-name first-length section))))
+                    (check more (cons form done) parts
+                           (or first (cons* name length line)))))))))))))))
+
+(define (check-piece-body body section-forms options from-end? part-forms
+                          line)
+  "Checks 13 for a piece with BODY: its pickup is (from-end P) or none
+(`pickup-needs-from-end'), its body plays only sections
+(`bad-body', `undefined-section', `bad-rep'), and it has no parts at
+the top level (`part-outside-section').  Return the section names the
+body plays, in order, or #f for a piece with no body."
+  (and (pair? body)
+       (let ((pickup (assq-ref options 'pickup)))
+         (when (and pickup (not from-end?))
+           (syntax-error 'pickup-needs-from-end line
+                         "a piece with sections takes its pickup from the end: write :pickup (from-end ~a), and write the sections as whole cycles"
+                         pickup))
+         (let ((uses (body-section-uses
+                      body
+                      (map (lambda (form) (cons (cadr (car form)) form))
+                           section-forms)
+                      line)))
+           (match part-forms
+             (() uses)
+             ((form . _)
+              (part-error 'part-outside-section (cdr form)
+                          (part-form-name form) #f
+                          "a piece with sections takes its parts from them; put this part in a section")))))))
+
+(define (rest-tokens length)
+  "A rest of LENGTH pulses, as part tokens: `-:LENGTH', or none."
+  (if (zero? length)
+      '()
+      (list (string->symbol (string-append "-:" (number->string length))))))
+
+(define (check-section-cycles section length first-name line)
+  "With a colotomy, a section is whole cycles (03, step 10), checked at
+its first part, at LINE."
+  (match (current-meter)
+    (#f #t)
+    ((cycle . _)
+     (unless (integer? (/ length cycle))
+       (part-error 'incomplete-cycle line first-name #f
+                   "section `~a' lasts ~a pulses, which is not a whole number of ~a-pulse cycles"
+                   section length cycle)))))
 
 ;;; ------------------------------------------------------------------
 ;;; Item 11: patterns, checked where they are defined
@@ -2002,6 +2232,10 @@ so a file with several problems always reports the same one."
            (pickup (cadr meter))
            (from-end? (caddr meter))
            (part-forms (forms-with-heads forms '(part)))
+           (body (piece-body piece-form))
+           (uses (check-piece-body body (forms-with-heads forms '(section))
+                                   (cdr piece) from-end? part-forms
+                                   (cdr piece-form)))
            (parts+lengths
             (parameterize ((current-meter
                             (and colotomy
@@ -2011,14 +2245,20 @@ so a file with several problems always reports the same one."
                             (map (lambda (entry)
                                    (cons (pattern-name (car entry)) entry))
                                  patterns+tokens)))
-              (let loop ((todo part-forms) (done '()) (built '()))
-                (match todo
-                  (() (reverse built))
-                  ((form . rest)
-                   (let ((part+length
-                          (build-part form (named instruments instrument-name)
-                                      (lambda () (check-part-names form done)))))
-                     (loop rest (cons form done) (cons part+length built))))))))
+              (if uses
+                  (sectioned-parts uses
+                                   (map (lambda (form) (cons (cadr (car form)) form))
+                                        (forms-with-heads forms '(section)))
+                                   (named instruments instrument-name))
+                  (let loop ((todo part-forms) (done '()) (built '()))
+                    (match todo
+                      (() (reverse built))
+                      ((form . rest)
+                       (let ((part+length
+                              (build-part form (named instruments instrument-name)
+                                          (lambda () (check-part-names form done)))))
+                         (loop rest (cons form done)
+                               (cons part+length built)))))))))
            ;; With (from-end P), the parts are written as whole cycles
            ;; and the piece is P pulses longer.
            (written-length (check-equal-lengths parts+lengths))

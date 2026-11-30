@@ -208,8 +208,10 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
       (list status (get-output-string out) (get-output-string err)))))
 
 ;;; The targets: example name and its scores, as the targets name them.
+;;; Jaya Semara's kantilan score is iteration 7's (its acceptance test 1:
+;;; a kantilan part written with (octave 1 @polos)).
 (define targets
-  '(("jaya-semara" (full kotekan collapsed))
+  '(("jaya-semara" (full kotekan collapsed kantilan))
     ("baris" (full polos-alone sangsih-alone kendang-composite colour
               collapsed))))
 

@@ -5091,6 +5091,53 @@ parts) plus LINES, laid out with its first score, or #f."
     (test-equal "the texts by written duration" '(("i" "o'" "e") ("d" "dug"))
       (and fig (list (texts fig 0 0 0) (texts fig 0 1 0))))))
 
+
+;;; Iteration 7, milestone feat/sections (ADR 0073; 02, "Iteration 7":
+;;; sections are used up by expansion, and layout can't tell how a part
+;;; was written): a piece with sections lays out exactly as the same
+;;; piece written out by hand at the top level, parts in order of first
+;;; appearance, `-:N` where a section lacks a part. Both figures come
+;;; from the default score. Each section's parts start with an explicit
+;;; duration, so whether the duration in force carries across a section
+;;; boundary doesn't matter here.
+(define (sections-piece options body . sections)
+  (apply piece-of (string-append "(piece \"J\" " options " " body ")")
+         "(use gong-kebyar)" sections))
+
+(define sections-a-b
+  (list "(section A"
+        "  (part :instrument pemade :name polos o3:2 e3 u3 a3)"
+        "  (part :instrument pemade :name sangsih -:4 i3:4)"
+        "  (part :instrument jublag i2:4 o2:4))"
+        "(section B"
+        "  (part :instrument pemade :name polos (x2 e3:1 u3 a3 i4))"
+        "  (part :instrument jublag e2:8))"))
+
+(test-group "iteration 7: sections lay out as the piece written out"
+  (for-each
+   (match-lambda
+     ((name options body . hand-parts)
+      (let ((sectioned (apply sections-piece options body sections-a-b))
+            (hand (apply piece-of (string-append "(piece \"J\" " options ")")
+                         "(use gong-kebyar)" hand-parts)))
+        (test-assert (string-append name ": the hand-written piece reads") (piece? hand))
+        (test-assert (string-append name ": the piece with sections reads") (piece? sectioned))
+        (test-equal (string-append name ": the same figure")
+          (and hand (layout-or-false (layout hand)))
+          (and sectioned (layout-or-false (layout sectioned))))
+        (test-equal (string-append name ": the same JSON")
+          (and hand (layout-or-false (json-string (layout hand))))
+          (and sectioned (layout-or-false (json-string (layout sectioned))))))))
+   (list (list "A (x2 B), gilak" ":colotomy gilak" "A (x2 B)"
+               "(part :instrument pemade :name polos o3:2 e3 u3 a3 (x2 (x2 e3:1 u3 a3 i4)))"
+               "(part :instrument pemade :name sangsih -:4 i3:4 -:16)"
+               "(part :instrument jublag i2:4 o2:4 e2:8 e2:8)")
+         (list "B A, gilak, from-end 1: sangsih last, first in A"
+               ":colotomy gilak :pickup (from-end 1)" "B A"
+               "(part :instrument pemade :name polos (x2 e3:1 u3 a3 i4) o3:2 e3 u3 a3)"
+               "(part :instrument jublag e2:8 i2:4 o2:4)"
+               "(part :instrument pemade :name sangsih -:8 -:4 i3:4)"))))
+
 (test-end "layout")
 
 (remove-demo-dir)

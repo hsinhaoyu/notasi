@@ -26,8 +26,10 @@
 ;;;
 ;;; Choices made where the docs are not explicit (or disagree):
 ;;; - A piece form with anything after its title that is not a
-;;;   `:key value` pair (a number, a bare symbol, a v1 list option) is
-;;;   `bad-option`, as in v1: the piece form has no body.
+;;;   `:key value` pair is its body (ADR 0073, since feat/sections),
+;;;   checked after the definitions: a number, a string or a list is
+;;;   `bad-body`, a bare symbol that names no section
+;;;   `undefined-section`.
 ;;; - `:alias`, `:display` and `:damped` with a value of the wrong kind
 ;;;   are `bad-pitch` (03, "Definitions"), although 03's "Options" names
 ;;;   `:alias 3` as a `bad-option` example. A key with no value is
@@ -840,24 +842,26 @@ none (what v1 called piece-groups)."
   (test-equal "bad-title comes before a score error" '(bad-title 1)
     (string-error (lines "(piece 1)" score-form))))
 
-(test-group "bad-option"
-  ;; `piece` takes no options in this slice, so a bad-option is anything
-  ;; after the title that is not a `:key value` pair. A key with no value
-  ;; is not tested here: every key is unknown until slice 4, and which of
-  ;; the two errors comes first is not fixed (part options test it).
+(test-group "a stray item after the piece's options: its body"
+  ;; Since feat/sections (ADR 0073), what follows the options is the
+  ;; piece's body, which holds only section names, (xN ...) and (rep N
+  ;; ...): a stray value is `bad-body`, a stray name `undefined-section`,
+  ;; at the piece form's line.
   (for-each
    (match-lambda
-     ((name str)
-      (test-equal name '(bad-option 1) (string-error str))))
-   (list (list "a value with no key: a number" "(piece \"P\" 4)")
-         (list "a value with no key: a string" "(piece \"P\" \"subtitle\")")
-         (list "a v1 option without its colon" "(piece \"P\" steps-per-pulse 4)")
-         (list "a v1 list option" "(piece \"P\" (steps-per-pulse 4))")))
-  (test-equal "bad option on line 2" '(bad-option 2)
+     ((name expected str)
+      (test-equal name expected (string-error str))))
+   (list (list "a value with no key: a number" '(bad-body 1) "(piece \"P\" 4)")
+         (list "a value with no key: a string" '(bad-body 1)
+               "(piece \"P\" \"subtitle\")")
+         (list "a v1 option without its colon: a name, no such section"
+               '(undefined-section 1) "(piece \"P\" steps-per-pulse 4)")
+         (list "a v1 list option" '(bad-body 1) "(piece \"P\" (steps-per-pulse 4))")))
+  (test-equal "bad-body on line 2" '(bad-body 2)
     (string-error (lines ";; c" "(piece \"P\" 4)")))
-  (test-equal "an option on the next line: the piece form's line" '(bad-option 1)
+  (test-equal "an item on the next line: the piece form's line" '(bad-body 1)
     (string-error (lines "(piece \"P\"" "  4)")))
-  (test-equal "bad-option comes before a score error" '(bad-option 1)
+  (test-equal "bad-body comes before a score error" '(bad-body 1)
     (string-error (lines "(piece \"P\" 4)" score-form))))
 
 (test-group "unknown-option"
@@ -1671,7 +1675,8 @@ so a test using it fails rather than passing on #f."
           (lines "(piece \"P\")" "(scale)" "(group \"G\" a)"))
     (list "bad-title comes before bad-form" '(bad-title 1)
           (lines "(piece 1)" "(scale)"))
-    (list "bad-option comes before undefined-scale" '(bad-option 1)
+    (list "the body is checked after the definitions: undefined-scale first"
+          '(undefined-scale 2)
           (lines "(piece \"P\" 4)" "(instrument x s ding1)"))
     ;; Item 5: use.
     (list "a template's scale is defined for the piece's instruments" 'no-error
@@ -3605,7 +3610,8 @@ canonicalized, or the raised object (or no-error) unchanged."
             (string-in dir "(piece \"P\")" "(use \"bf.nts\")" "(group \"G\" p)"))
       (list "bad-title before template-not-found" (at 'bad-title #f 1)
             (string-in dir "(piece 1)" "(use \"nope.nts\")"))
-      (list "bad-option before a template's error" (at 'bad-option #f 1)
+      (list "the body is checked after the templates: their error first"
+            (at 'bad-form (in-vicinity dir "bf.nts") 1)
             (string-in dir "(piece \"P\" 4)" "(use \"bf.nts\")"))
       ;; 5.1: the piece's use forms before loading any template.
       (list "use-not-first before bad-form of an earlier use"
@@ -9401,10 +9407,694 @@ and return ugal's events, or #f."
          (list "unequal-length still comes first" '(unequal-length 13 b)
                ":colotomy gilak :pickup (from-end 1)"
                "(part :instrument ugal :name a 1:8)" "(part :instrument ugal :name b 1:9)")
-         (list "a part can't start with _" '(hold-without-note 12 p)
-               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p _ 1:7)")
+         ;; Decided for feat/sections (2026-11-30): a leading `_' holds
+         ;; the note the pickup ends with, so it needs a note at the end.
+         (list "a leading _ when the music ends in silence" '(hold-without-note 12 p)
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p _ 1:6 -)")
          (list "_ after - is still an error" '(hold-without-note 12 p)
-               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:6 - _)"))))
+               ":colotomy gilak :pickup (from-end 1)" "(part :instrument ugal :name p 1:6 - _)")))
+  (test-equal "a leading _ holds the pickup's note into the first cycle"
+    '((0 2 (0)) (2 7 (0)))
+    (from-end-ugal ":colotomy gilak :pickup (from-end 1)" "_ 1:7"))
+  (test-equal "a leading _ with (from-end 0): no pickup, so an error"
+    '(hold-without-note 12 ugal)
+    (error-kind+line+part (colo+ ":colotomy gilak :pickup (from-end 0)"
+                                 "(part :instrument ugal _ 1:7)"))))
+
+;;; ------------------------------------------------------------------
+;;; Iteration 7, milestone feat/sections (ADR 0073): `section`, the
+;;; piece's body, the union of parts, silence and `_` at a section's
+;;; start, `(from-end P)` from the last section, and their errors.
+;;; Written from 01-notation.md ("The body (ADR 0073)", "(section NAME
+;;; PART ...)", the `part` rules for top-level parts and the pickup's
+;;; bullet about sections), 02-piece.md ("Iteration 7": sections leave
+;;; no trace in the piece) and 03-reader.md ("Iteration 7": steps 2, 6,
+;;; 9 and 10, "Check order", the paragraph on unused sections, and the
+;;; error cases under "Files and pieces", "The body", "Sections" and
+;;; "The pickup"); not from the implementation. The file has one
+;;; piece, with no name: piece names are the next milestone's.
+;;; Fixtures: sec-lines (the piece form on line 1, with the body after
+;;; its options; sections from line 12) and colo-lines with an
+;;; instrument `jub` on line 12 (sections from line 13).
+;;; Choices made where the docs are not explicit:
+;;; - Whether the duration in force carries across a section boundary
+;;;   (03 says the line is expanded once, from time 0, but each section's
+;;;   length is checked on its own) is not tested: a part's first token
+;;;   in a section has an explicit duration wherever the duration in
+;;;   force before it (a section's last, or a rest for a missing
+;;;   section) is not 1.
+;;; - Many results are checked against the same piece written out by
+;;;   hand at the top level, with `-:N` where a section lacks a part
+;;;   and the parts in order of first appearance (02: "layout can't
+;;;   tell how a part was written").
+;;; - An error in a section's part tokens has the time in the piece, in
+;;;   the first use of its section (03, "Step 9, sections": the line is
+;;;   expanded once, from time 0). hold-without-note at a section's
+;;;   start has the section's start as its time.
+;;; - misplaced-cycle-check and misplaced-pulse-check in a section are
+;;;   at the time in the piece where the check stands.
+;;; - The body's errors are at the piece's line (1): bad-body ("at the
+;;;   `piece`"), undefined-section (an atom has no line of its own), and
+;;;   bad-rep when the rep is on the piece's line; a bad-rep on a later
+;;;   line of the piece form is at its own line, as for xN in a part.
+;;; - `(xa A)` in the body is bad-body (not unknown-token, which is a
+;;;   part token's error): it is a list that is neither `(xN ...)` nor
+;;;   `(rep N ...)`.
+;;; - A plain `:pickup 0` with a body is pickup-needs-from-end too: 01
+;;;   says a piece with sections has `(from-end P)` or no pickup.
+;;; - parts-need-names is checked within one section only (03: "In one
+;;;   section"): a part named after `reyong` in one section and a part
+;;;   `r1` on reyong in another read.
+;;; - part-on-two-instruments is "at the later part": tests write the
+;;;   sections in body order, so later in the file and later in the body
+;;;   agree.
+;;; - Section shape errors are tested with no body (and no parts), so
+;;;   only check 6 can find them; an unused section is checked for its
+;;;   shape and name only, so its bad notes, unknown instruments and
+;;;   `_` are not errors.
+;;; - Which `part` form a part record's location names, the order of
+;;;   two errors in different parts of different sections, and the
+;;;   order of the body's errors among themselves or against the pickup's
+;;;   are not tested.
+;;; - unequal-length and parts-need-names in a section: kind and line
+;;;   (and part for unequal-length and incomplete-cycle), not time.
+
+(define sec-lines
+  (list "(scale selisir (ding :alias (i nding)) (dong :alias o)"  ; 2
+        "  (deng :alias e) (dung :alias u) (dang :alias a))"      ; 3
+        "(strokes gong-strokes G P)"                              ; 4
+        "(strokes kempli-strokes K)"                              ; 5
+        "(instrument reyong selisir e1 u1 a1 i2 o2 e2 u2 a2)"     ; 6
+        "(instrument ugal selisir o1 e1 u1 a1 i2 o2)"             ; 7
+        "(instrument gong gong-strokes G P)"                      ; 8
+        "(instrument kempli kempli-strokes K)"                    ; 9
+        "(pattern two :instrument reyong 1 2)"                    ; 10
+        "(pattern pu :instrument ugal 1 2)"))                     ; 11
+
+(define (sec+ body . more)
+  "A piece \"S\" with BODY (a string) after its title on line 1,
+sec-lines, then the lines MORE from line 12."
+  (apply lines (string-append "(piece \"S\" " body ")") (append sec-lines more)))
+
+(define (read-sec+ body . more)
+  (try-read-string (apply sec+ body more)))
+
+(define (colosec+ options . more)
+  "colo+ with OPTIONS (the body after them), an instrument jub on line
+12, then the lines MORE from line 13."
+  (apply colo+ options "(instrument jub selisir o1 e1 u1 a1)" more))
+
+(define (read-colosec+ options . more)
+  (try-read-string (apply colosec+ options more)))
+
+(define (written-names pc)
+  (and pc (map part-name (written-parts pc))))
+
+(define (written-group-names pc)
+  "The part names of PC's default groups, without the generated kempli's."
+  (and pc (remove (lambda (names) (equal? names '(kempli)))
+                  (map group-part-names (default-groups pc)))))
+
+(define (same-piece-tests name sectioned hand)
+  "SECTIONED and HAND are pieces (or #f): check HAND reads, then that
+both have the same pickup, length and parts' events."
+  (test-assert (string-append name ": the hand-written piece reads") (piece? hand))
+  (test-assert (string-append name ": the piece with sections reads") (piece? sectioned))
+  (test-equal (string-append name ": pickup and length")
+    (and hand (list (piece-pickup hand) (piece-length hand)))
+    (and sectioned (list (piece-pickup sectioned) (piece-length sectioned))))
+  (test-equal (string-append name ": every part's events")
+    (piece-triples hand) (piece-triples sectioned)))
+
+;;; Two sections: A has reyong and ugal (2 pulses), B reyong only (3).
+(define sec-ab
+  (list "(section A"                              ; 12
+        "  (part :instrument reyong 1 2)"         ; 13
+        "  (part :instrument ugal 3:2))"          ; 14
+        "(section B"                              ; 15
+        "  (part :instrument reyong 3 4 5))"))    ; 16
+
+(define (read-ab body)
+  (apply read-sec+ body sec-ab))
+
+(test-group "iteration 7: sections: the body joins its sections"
+  (let ((pc (read-ab "A B A")))
+    (test-assert "reads" (piece? pc))
+    (test-equal "reyong: A's tokens, B's, A's"
+      '((0 1 (0)) (1 1 (1)) (2 1 (2)) (3 1 (3)) (4 1 (4)) (5 1 (0)) (6 1 (1)))
+      (and pc (part-triples pc 'reyong)))
+    (test-equal "ugal: silent in B"
+      '((0 2 (2)) (5 2 (2)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "the piece's length: the sum of its sections'" 7
+      (and pc (piece-length pc)))
+    (test-equal "no pickup" 0 (and pc (piece-pickup pc))))
+  (for-each
+   (match-lambda
+     ((name body reyong ugal length)
+      (let ((pc (read-ab body)))
+        (test-equal (string-append name ": length") length
+          (and pc (piece-length pc)))
+        (same-piece-tests name pc
+                          (read-sec+ ""
+                                     (string-append "(part :instrument reyong " reyong ")")
+                                     (string-append "(part :instrument ugal " ugal ")"))))))
+   (list (list "A B A" "A B A" "1 2 3 4 5 1 2" "3:2 -:3 3:2" 7)
+         (list "(x2 A) B" "(x2 A) B" "1 2 1 2 3 4 5" "3:2 3:2 -:3" 7)
+         (list "(rep 2 A B)" "(rep 2 A B)" "1 2 3 4 5 1 2 3 4 5" "3:2 -:3 3:2 -:3" 10)
+         (list "nested: (x2 (x2 A) B)" "(x2 (x2 A) B)"
+               "1 2 1 2 3 4 5 1 2 1 2 3 4 5" "3:2 3:2 -:3 3:2 3:2 -:3" 14)
+         (list "B (x3 A): a part first silent" "B (x3 A)"
+               "3 4 5 1 2 1 2 1 2" "-:3 3:2 3:2 3:2" 9)
+         (list "one section" "A" "1 2" "3:2" 2)
+         (list "(x1 A)" "(x1 A)" "1 2" "3:2" 2)
+         (list "(rep 1 (rep 2 B))" "(rep 1 (rep 2 B)) A"
+               "3 4 5 3 4 5 1 2" "-:6 3:2" 8)))
+  (let ((pc (read-ab "B")))
+    (test-equal "a part of no used section is not a part of the piece" '(reyong)
+      (written-names pc)))
+  (test-equal "the body on the lines after the title" '(reyong ugal)
+    (written-names
+     (try-read-string
+      (apply lines "(piece \"S\""
+             (append (list "  (x2 A)" "  B)") sec-lines sec-ab))))))
+
+(test-group "iteration 7: sections: the union of parts"
+  (define (read-union body)
+    (read-sec+ body
+               "(section A"                                ; 12
+               "  (part :instrument ugal 1:1)"             ; 13
+               "  (part :instrument reyong :name r2 2))"   ; 14
+               "(section B"                                ; 15
+               "  (part :instrument gong G:1)"             ; 16
+               "  (part :instrument reyong :name r2 3)"    ; 17
+               "  (part :instrument reyong :name r1 4:1))")) ; 18
+  (for-each
+   (match-lambda
+     ((body expected)
+      (let ((pc (read-union body)))
+        (test-equal (string-append body ": the piece's parts in order of first appearance")
+          expected (written-names pc))
+        (test-equal (string-append body ": the default score's groups in that order")
+          (map list expected) (written-group-names pc)))))
+   (list (list "A B" '(ugal r2 gong r1))
+         (list "B A" '(gong r2 r1 ugal))
+         (list "B" '(gong r2 r1))
+         (list "(x2 B) A" '(gong r2 r1 ugal))))
+  (let ((pc (read-union "A B")))
+    (test-equal "matched by :name: r2 in both sections is one part"
+      '((0 1 (1)) (1 1 (2)))
+      (and pc (part-triples pc 'r2)))
+    (test-equal "a part of B only: silent in A" '((1 1 (0)))
+      (and pc (part-triples pc 'gong)))
+    (test-equal "each part's instrument" '(ugal reyong gong reyong)
+      (and pc (map (lambda (p) (instrument-name (part-instrument p)))
+                   (written-parts pc)))))
+  (let ((pc (read-sec+ "A B"
+                       "(section A"
+                       "  (part :instrument ugal 1))"
+                       "(section B"
+                       "  (part :instrument ugal :name ugal 2))")))
+    (test-equal "matched by name: the instrument's name and :name the same"
+      '((ugal (0 1 (0)) (1 1 (1))))
+      (and pc (map (lambda (p) (cons (part-name p) (map event-triple (part-events p))))
+                   (written-parts pc)))))
+  (let ((pc (read-sec+ "A B"
+                       "(section A"
+                       "  (part :instrument reyong 1))"
+                       "(section B"
+                       "  (part :instrument reyong :name r1 2))")))
+    (test-equal "parts-need-names is within one section: reyong and r1 on reyong read"
+      '(reyong r1) (written-names pc)))
+  (let ((pc (read-sec+ "A B"
+                       "(section A"
+                       "  (part :instrument reyong :name p 1 2)"
+                       "  (part :instrument reyong :name q 3 4))"
+                       "(section B"
+                       "  (part :instrument reyong :name q 5)"
+                       "  (part :instrument reyong :name p 6))")))
+    (test-equal "within a section, the order written; later sections add nothing new"
+      '(p q) (written-names pc))
+    (test-equal "p" '((0 1 (0)) (1 1 (1)) (2 1 (5)))
+      (and pc (part-triples pc 'p)))
+    (test-equal "q" '((0 1 (2)) (1 1 (3)) (2 1 (4)))
+      (and pc (part-triples pc 'q)))))
+
+(test-group "iteration 7: sections: silence and _ at a section's start"
+  (define (read-holds body)
+    (read-sec+ body
+               "(section A"                       ; 12
+               "  (part :instrument ugal 1 2))"   ; 13
+               "(section B"                       ; 14
+               "  (part :instrument ugal _ 3))")) ; 15
+  (test-equal "_ holds the note from the section before"
+    '((0 1 (0)) (1 2 (1)) (3 1 (2)))
+    (and=> (read-holds "A B") (lambda (pc) (part-triples pc 'ugal))))
+  (test-equal "_ in a repeated section holds the note from its last repetition"
+    '((0 1 (0)) (1 2 (1)) (3 2 (2)) (5 1 (2)))
+    (and=> (read-holds "A (x2 B)") (lambda (pc) (part-triples pc 'ugal))))
+  (test-equal "_ at the start of the piece: hold-without-note at the part"
+    '(hold-without-note 15 ugal 0)
+    (error-fields (sec+ "B" "(section A" "  (part :instrument ugal 1 2))"
+                        "(section B" "  (part :instrument ugal _ 3))")))
+  (let ((sections
+         (list "(section A"                       ; 12
+               "  (part :instrument reyong 1 2))" ; 13
+               "(section B"                       ; 14
+               "  (part :instrument reyong 3 4)"  ; 15
+               "  (part :instrument ugal _ 1))"   ; 16
+               "(section C"                       ; 17
+               "  (part :instrument reyong 1 2)"  ; 18
+               "  (part :instrument ugal 1 -))"   ; 19
+               "(section D"                       ; 20
+               "  (part :instrument reyong 1 2)"  ; 21
+               "  (part :instrument ugal 1 _))"   ; 22
+               "(section E"                       ; 23
+               "  (part :instrument reyong 1 2)"  ; 24
+               "  (part :instrument ugal _ _))")))  ; 25
+    (define (ugal-of body)
+      (and=> (apply read-sec+ body sections) (lambda (pc) (part-triples pc 'ugal))))
+    (define (error-of body)
+      (error-fields (apply sec+ body sections)))
+    (test-equal "a note sounding at a section's end is damped where the next lacks the part"
+      '((0 2 (0)) (4 2 (0)))
+      (ugal-of "D A D"))
+    (test-equal "held across the boundary when the next section starts with _"
+      '((0 4 (0)))
+      (ugal-of "D E"))
+    (test-equal "held, then damped by a section without the part"
+      '((0 4 (0)) (6 2 (0)))
+      (ugal-of "D E A D"))
+    (test-equal "_ then a note: the hold ends at the note" '((0 3 (0)) (3 1 (0)))
+      (ugal-of "D B"))
+    (test-equal "_ after a section where the part is silent: hold-without-note"
+      '(hold-without-note 16 ugal 2)
+      (error-of "A B"))
+    (test-equal "_ after a section ending in -: hold-without-note"
+      '(hold-without-note 16 ugal 2)
+      (error-of "C B"))
+    (test-equal "_ after silence, the section with _ used later: its time"
+      '(hold-without-note 25 ugal 4)
+      (error-of "D A E"))
+    (test-equal "_ at the start of the piece, in the first section"
+      '(hold-without-note 16 ugal 0)
+      (error-of "B D"))))
+
+(test-group "iteration 7: sections: | and || against the piece's time"
+  (define pulse-sections
+    (list "(section A"                       ; 12
+          "  (part :instrument ugal 1:1/2))" ; 13
+          "(section B"                       ; 14
+          "  (part :instrument ugal | 2:1))")) ; 15
+  (test-equal "| half a pulse into the piece: misplaced-pulse-check at B's part"
+    '(misplaced-pulse-check 15 ugal 1/2)
+    (error-fields (apply sec+ "A B" pulse-sections)))
+  (test-assert "| a pulse into the piece is fine"
+    (piece? (apply read-sec+ "A A B" pulse-sections)))
+  (test-assert "| at the start of the piece is fine"
+    (piece? (apply read-sec+ "B A" pulse-sections)))
+  (let ((cycle-sections
+         (list "(section A"                            ; 13
+               "  (part :instrument ugal 1:8 ||))"     ; 14
+               "(section B"                            ; 15
+               "  (part :instrument ugal || 1:4 || 1:4))" ; 16
+               "(section C"                            ; 17
+               "  (part :instrument ugal || 2:8 ||))"))) ; 18
+    (test-equal "|| in the middle of a cycle, B used second"
+      '(misplaced-cycle-check 16 ugal 12)
+      (error-fields (apply colosec+ ":colotomy gilak A B" cycle-sections)))
+    (test-equal "the same section used first"
+      '(misplaced-cycle-check 16 ugal 4)
+      (error-fields (apply colosec+ ":colotomy gilak B A" cycle-sections)))
+    (test-assert "|| at a section's start and end, used second and third"
+      (piece? (apply read-colosec+ ":colotomy gilak A C (x2 C) A" cycle-sections)))
+    (test-assert "with (from-end 1): against the written music's cycles"
+      (piece? (apply read-colosec+ ":colotomy gilak :pickup (from-end 1) A C"
+                     cycle-sections)))))
+
+(test-group "iteration 7: sections: patterns, xN and octave in a section"
+  (let ((pc (read-sec+ "A B"
+                       "(section A"                                      ; 12
+                       "  (part :instrument reyong (x2 @two))"           ; 13
+                       "  (part :instrument ugal (rep 2 3) 4:2))"        ; 14
+                       "(section B"                                      ; 15
+                       "  (part :instrument reyong (octave 1 @pu))"      ; 16
+                       "  (part :instrument ugal @pu))")))               ; 17
+    (test-assert "reads" (piece? pc))
+    (test-equal "reyong: (x2 @two), then (octave 1 @pu)"
+      '((0 1 (0)) (1 1 (1)) (2 1 (0)) (3 1 (1)) (4 1 (4)) (5 1 (5)))
+      (and pc (part-triples pc 'reyong)))
+    (test-equal "ugal: rep, then @pu"
+      '((0 1 (2)) (1 1 (2)) (2 2 (3)) (4 1 (0)) (5 1 (1)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "the spans are at their times in the piece"
+      '((two "two" "two" 0 2 0) (two "two" "two" 2 4 0) (pu "pu" "pu" 4 6 0))
+      (and pc (part-span-rows pc 'reyong))))
+  (let ((pc (read-sec+ "(x2 A)"
+                       "(section A"
+                       "  (part :instrument reyong @two))")))
+    (test-equal "a section used twice: a span for each use"
+      '((two "two" "two" 0 2 0) (two "two" "two" 2 4 0))
+      (and pc (part-span-rows pc 'reyong)))))
+
+(test-group "iteration 7: sections: errors in a section's tokens"
+  (define token-sections
+    (list "(section A"                          ; 12
+          "  (part :instrument reyong 1 2)"     ; 13
+          "  (part :instrument ugal 1 9))"      ; 14
+          "(section B"                          ; 15
+          "  (part :instrument reyong 3 4 5))"  ; 16
+          "(section C"                          ; 17
+          "  (part :instrument ugal :name u2 xx))")) ; 18
+  (for-each
+   (match-lambda
+     ((name body expected)
+      (test-equal name expected (error-fields (apply sec+ body token-sections)))))
+   (list (list "at the part form's line, in the first use" "A B A"
+               '(note-out-of-range 14 ugal 1))
+         (list "the section used second: its time in the piece" "B A B A"
+               '(note-out-of-range 14 ugal 4))
+         (list "inside (x2 ...) in the body" "B (x2 A)"
+               '(note-out-of-range 14 ugal 4))
+         (list "unknown-note" "B C" '(unknown-note 18 u2 3))))
+  (test-equal "an unused section's bad notes are not checked" '(reyong)
+    (written-names (apply read-sec+ "B" token-sections)))
+  (test-equal "wrong-instrument for a pattern in a section, used second"
+    '(wrong-instrument 15 reyong 2)
+    (error-fields (sec+ "A B"
+                        "(section A"                        ; 12
+                        "  (part :instrument reyong 1 2))"  ; 13
+                        "(section B"                        ; 14
+                        "  (part :instrument reyong @pu))"))))  ; 15
+
+(test-group "iteration 7: sections: lengths"
+  (test-equal "sections of different lengths without a colotomy" 5
+    (and=> (read-ab "A B") piece-length))
+  (test-equal "unequal-length: at the part, against the section's first part"
+    '(unequal-length 14 ugal)
+    (error-kind+line+part
+     (sec+ "A" "(section A"                      ; 12
+           "  (part :instrument reyong 1 2)"     ; 13
+           "  (part :instrument ugal 1))")))     ; 14
+  (test-equal "unequal-length in the second section"
+    '(unequal-length 17 ugal)
+    (error-kind+line+part
+     (sec+ "A B" "(section A"                    ; 12
+           "  (part :instrument reyong 1 2)"     ; 13
+           "  (part :instrument ugal 1 2))"      ; 14
+           "(section B"                          ; 15
+           "  (part :instrument reyong 1)"       ; 16
+           "  (part :instrument ugal 1 2))")))   ; 17
+  (let ((sections
+         (list "(section A"                              ; 13
+               "  (part :instrument ugal 1:8))"          ; 14
+               "(section C"                              ; 15
+               "  (part :instrument ugal 1:4))"          ; 16
+               "(section D"                              ; 17
+               "  (part :instrument ugal :name a 1:8)"   ; 18
+               "  (part :instrument ugal :name b 1:4))"))) ; 19
+    (for-each
+     (match-lambda
+       ((name options expected)
+        (test-equal name expected
+          (error-kind+line+part (apply colosec+ options sections)))))
+     (list (list "with a colotomy, a section not whole cycles: incomplete-cycle"
+                 ":colotomy gilak A C" '(incomplete-cycle 16 ugal))
+           (list "each section whole cycles, though the piece is" ":colotomy gilak C C"
+                 '(incomplete-cycle 16 ugal))
+           (list "with (from-end 1)" ":colotomy gilak :pickup (from-end 1) C C"
+                 '(incomplete-cycle 16 ugal))
+           (list "unequal-length in a section with a colotomy" ":colotomy gilak A D"
+                 '(unequal-length 19 b))))
+    (test-equal "unused sections' lengths are not checked" 8
+      (and=> (apply read-colosec+ ":colotomy gilak A" sections) piece-length))))
+
+(test-group "iteration 7: sections: with a colotomy"
+  (define colo-sections
+    (list "(section A"                          ; 13
+          "  (part :instrument ugal 1:8))"      ; 14
+          "(section B"                          ; 15
+          "  (part :instrument ugal 1:6 2:2)"   ; 16
+          "  (part :instrument jub 3:8))"))     ; 17
+  (for-each
+   (match-lambda
+     ((name options body ugal jub)
+      (same-piece-tests
+       name
+       (apply read-colosec+ (string-append options " " body) colo-sections)
+       (read-colosec+ options
+                      (string-append "(part :instrument ugal " ugal ")")
+                      (string-append "(part :instrument jub " jub ")")))))
+   (list (list "A B: the generated parts span the piece" ":colotomy gilak" "A B"
+               "1:8 1:6 2:2" "-:8 3:8")
+         (list "(x2 A) B" ":colotomy gilak" "(x2 A) B"
+               "1:8 1:8 1:6 2:2" "-:16 3:8")
+         (list "B A: jub silent in A" ":colotomy gilak" "B A"
+               "1:6 2:2 1:8" "3:8 -:8")
+         (list "pair: cycles of 4, its two colotomy parts" ":colotomy pair" "B A"
+               "1:6 2:2 1:8" "3:8 -:8")
+         (list "from-end 1, A B" ":colotomy gilak :pickup (from-end 1)" "A B"
+               "1:8 1:6 2:2" "-:8 3:8")
+         (list "from-end 1, B A" ":colotomy gilak :pickup (from-end 1)" "B A"
+               "1:6 2:2 1:8" "3:8 -:8")
+         (list "from-end 3, A (x2 B)" ":colotomy gilak :pickup (from-end 3)" "A (x2 B)"
+               "1:8 1:6 2:2 1:6 2:2" "-:8 3:8 3:8")
+         (list "from-end 8, B A" ":colotomy gilak :pickup (from-end 8)" "B A"
+               "1:6 2:2 1:8" "3:8 -:8")))
+  (test-equal "A B: the length" 16
+    (and=> (apply read-colosec+ ":colotomy gilak A B" colo-sections) piece-length))
+  (test-equal "(x2 A) B: the gong part covers the piece"
+    (and=> (read-colosec+ ":colotomy gilak" "(part :instrument ugal 1:24)")
+           (lambda (pc) (part-triples pc 'gong)))
+    (and=> (apply read-colosec+ ":colotomy gilak (x2 A) B" colo-sections)
+           (lambda (pc) (part-triples pc 'gong)))))
+
+(test-group "iteration 7: sections: the pickup from the end of the last section"
+  (define colo-sections
+    (list "(section A"                          ; 13
+          "  (part :instrument ugal 1:8))"      ; 14
+          "(section B"                          ; 15
+          "  (part :instrument ugal 1:6 2:2)"   ; 16
+          "  (part :instrument jub 3:8))"))     ; 17
+  (define (fe body)
+    (apply read-colosec+ (string-append ":colotomy gilak :pickup (from-end 1) " body)
+           colo-sections))
+  (let ((pc (fe "A B")))
+    (test-equal "pickup P, length P plus the written length" '(1 17)
+      (and pc (list (piece-pickup pc) (piece-length pc))))
+    (test-equal "the pickup from the last section, B: ugal's last pulse"
+      '((0 1 (1)) (1 8 (0)) (9 6 (0)) (15 2 (1)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "a note sounding into the last pulse is cut at the pickup's start"
+      '((0 1 (2)) (9 8 (2)))
+      (and pc (part-triples pc 'jub))))
+  (let ((pc (fe "B A")))
+    (test-equal "the last section in body order, A"
+      '((0 1 (0)) (1 6 (0)) (7 2 (1)) (9 8 (0)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "a part silent in the last section has a silent pickup"
+      '((1 8 (2)))
+      (and pc (part-triples pc 'jub))))
+  (test-equal "the last section inside (x2 ...): (x2 A B) ends with B"
+    '((0 1 (2)) (9 8 (2)) (25 8 (2)))
+    (and=> (fe "(x2 A B)") (lambda (pc) (part-triples pc 'jub))))
+  (test-equal "B (x2 A): ends with A, jub silent"
+    '((1 8 (2)))
+    (and=> (fe "B (x2 A)") (lambda (pc) (part-triples pc 'jub))))
+  (for-each
+   (match-lambda
+     ((name options)
+      (test-equal name '(pickup-needs-from-end 1)
+        (string-error (apply colosec+ options colo-sections)))))
+   (list (list "a plain :pickup with a body" ":colotomy gilak :pickup 1 A B")
+         (list "a whole cycle" ":colotomy gilak :pickup 8 A")
+         (list ":pickup 0 is a plain :pickup too" ":colotomy gilak :pickup 0 A")
+         (list ":pickup before :colotomy" ":pickup 1 :colotomy gilak A"))))
+
+(test-group "iteration 7: sections: a piece with no body"
+  (let ((pc (read-sec+ ""
+                       "(section A"                          ; 12
+                       "  (part :instrument ugal 1 99))"     ; 13
+                       "(section B"                          ; 14
+                       "  (part :instrument nowhere _ 1))"   ; 15
+                       "(part :instrument reyong 1 2)"       ; 16
+                       "(part :instrument ugal 3:2)")))      ; 17
+    (test-assert "reads: unused sections are checked only for shape and name" (piece? pc))
+    (test-equal "its parts are the top-level ones" '(reyong ugal) (written-names pc))
+    (test-equal "their events" '((0 2 (2)))
+      (and pc (part-triples pc 'ugal)))
+    (test-equal "its length" 2 (and pc (piece-length pc))))
+  (test-equal "the sections' parts are not the piece's" '()
+    (written-names (read-sec+ "" "(section A" "  (part :instrument ugal 1))")))
+  (test-equal "a used section's sibling, unused: not checked" '(reyong)
+    (written-names (read-sec+ "A"
+                              "(section A" "  (part :instrument reyong 1))"
+                              "(section B" "  (part :instrument nowhere 1 2))"))))
+
+(test-group "iteration 7: sections: part-outside-section"
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (string-error (apply sec+ "A" more)))))
+   (list (list "a top-level part after the sections" '(part-outside-section 14)
+               "(section A" "  (part :instrument reyong 1))"
+               "(part :instrument ugal 1)")
+         (list "a top-level part before the sections" '(part-outside-section 12)
+               "(part :instrument ugal 1)"
+               "(section A" "  (part :instrument reyong 1))")
+         (list "a top-level part of the same name as a section's"
+               '(part-outside-section 14)
+               "(section A" "  (part :instrument reyong 1))"
+               "(part :instrument reyong 1)"))))
+
+(test-group "iteration 7: sections: part-on-two-instruments"
+  (for-each
+   (match-lambda
+     ((name expected . more)
+      (test-equal name expected (error-kind+line+part (apply sec+ "A B" more)))))
+   (list (list "one :name on two instruments, at the later part"
+               '(part-on-two-instruments 15 p)
+               "(section A"                            ; 12
+               "  (part :instrument ugal :name p 1))"  ; 13
+               "(section B"                            ; 14
+               "  (part :instrument reyong :name p 1))") ; 15
+         (list "a :name that is another part's instrument's name"
+               '(part-on-two-instruments 15 ugal)
+               "(section A"                            ; 12
+               "  (part :instrument ugal 1))"          ; 13
+               "(section B"                            ; 14
+               "  (part :instrument reyong :name ugal 1))") ; 15
+         (list "the second section's later part"
+               '(part-on-two-instruments 16 r)
+               "(section A"                            ; 12
+               "  (part :instrument ugal :name r 1))"  ; 13
+               "(section B"                            ; 14
+               "  (part :instrument reyong :name s 1)" ; 15
+               "  (part :instrument gong :name r G))"))) ; 16
+  (test-equal "the same name on one instrument in two sections reads" '(p)
+    (written-names (read-sec+ "A B"
+                              "(section A" "  (part :instrument ugal :name p 1))"
+                              "(section B" "  (part :instrument ugal :name p 2))"))))
+
+(test-group "iteration 7: sections: parts-need-names in a section"
+  (for-each
+   (match-lambda
+     ((name . more)
+      (test-equal name '(parts-need-names 14) (string-error (apply sec+ "A" more)))))
+   (list (list "neither has a name"
+               "(section A"                            ; 12
+               "  (part :instrument reyong 1)"         ; 13
+               "  (part :instrument reyong 2))")       ; 14
+         (list "the first has none"
+               "(section A"
+               "  (part :instrument reyong 1)"
+               "  (part :instrument reyong :name r2 2))")
+         (list "the second has none"
+               "(section A"
+               "  (part :instrument reyong :name r1 1)"
+               "  (part :instrument reyong 2))"))))
+
+(test-group "iteration 7: sections: the body's errors"
+  (define one-section
+    (list "(section A" "  (part :instrument reyong 1))"))
+  (for-each
+   (match-lambda
+     ((name body)
+      (test-equal name '(bad-body 1) (string-error (apply sec+ body one-section)))))
+   (list (list "a string" "\"x\"")
+         (list "a number" "5")
+         (list "a number after a section" "A 5")
+         (list "a note list" "(1 2)")
+         (list "a pattern use" "(@ two)")
+         (list "a boolean" "#t")
+         (list "x and a letter is not xN" "(xa A)")
+         (list "a section form" "(A)")))
+  (test-equal "bad-body at the piece, the token on a later line" '(bad-body 1)
+    (string-error (apply lines "(piece \"S\"" "  A \"x\")"
+                         (append sec-lines one-section))))
+  (for-each
+   (match-lambda
+     ((name body)
+      (test-equal name '(undefined-section 1) (string-error (apply sec+ body one-section)))))
+   (list (list "a name no section defines" "C")
+         (list "after a defined one" "A C")
+         (list "inside (x2 ...)" "(x2 C)")
+         (list "inside (rep 2 ...)" "(rep 2 A C)")
+         (list "a pattern's name" "two")))
+  (test-equal "a section name with no sections at all" '(undefined-section 1)
+    (string-error (sec+ "A")))
+  (for-each
+   (match-lambda
+     ((name body)
+      (test-equal name '(bad-rep 1) (string-error (apply sec+ body one-section)))))
+   (list (list "(x0 A)" "(x0 A)")
+         (list "(x2) with nothing to repeat" "(x2)")
+         (list "(rep 0 A)" "(rep 0 A)")
+         (list "(rep -1 A)" "(rep -1 A)")
+         (list "(rep A): no count" "(rep A)")
+         (list "(rep 2) with nothing to repeat" "(rep 2)")
+         (list "(rep 1.5 A)" "(rep 1.5 A)")
+         (list "nested" "(x2 A (x0 A))")))
+  (test-equal "bad-rep on a later line of the piece form: its line" '(bad-rep 2)
+    (string-error (apply lines "(piece \"S\"" "  A (x0 A))"
+                         (append sec-lines one-section)))))
+
+(test-group "iteration 7: sections: a section's shape"
+  (for-each
+   (match-lambda
+     ((name . more)
+      (test-equal name '(bad-form 12) (string-error (apply sec+ "" more)))))
+   (list (list "no name" "(section)")
+         (list "no name, a part" "(section (part :instrument reyong 1))")
+         (list "a string name" "(section \"A\" (part :instrument reyong 1))")
+         (list "a number name" "(section 5 (part :instrument reyong 1))")
+         (list "no parts" "(section A)")
+         (list "an item that is not a list" "(section A (part :instrument reyong 1) 1)")
+         (list "a symbol item" "(section A reyong)")
+         (list "a pattern inside" "(section A (pattern p :instrument reyong 1))")
+         (list "a score inside" "(section A (part :instrument reyong 1) (score s (group \"R\" reyong)))")
+         (list "a section inside" "(section A (section B (part :instrument reyong 1)))")
+         (list "the bad item on a later line: the section's line"
+               "(section A" "  (part :instrument reyong 1)" "  (scale s a))")))
+  (test-equal "a used section's bad shape" '(bad-form 12)
+    (string-error (sec+ "A" "(section A 1)")))
+  (test-equal "duplicate section names: at the second" '(duplicate-definition 14)
+    (string-error (sec+ "" "(section A" "  (part :instrument reyong 1))"
+                        "(section A (part :instrument ugal 1))")))
+  (test-equal "a duplicate used in the body: still duplicate-definition" '(duplicate-definition 13)
+    (string-error (sec+ "A" "(section A (part :instrument reyong 1))"
+                        "(section A (part :instrument reyong 2))")))
+  (test-assert "a section may share a pattern's name"
+    (piece? (read-sec+ "two" "(section two (part :instrument reyong 1))"))))
+
+(test-group "iteration 7: sections: templates and use"
+  (let* ((dir (fresh-dir))
+         (t (put-file dir "sec.nts" "(scale s a)"
+                      "(section A (part :instrument x 1))" "(scale s2 a)")))
+    (put-file dir "t.nts" "(scale ts a)")
+    (error-tests
+     (list (list "a section in a template: not-in-template" (at 'not-in-template t 2)
+                 (string-in dir "(piece \"P\")" "(use \"sec.nts\")"))
+           (list "use after a section: use-not-first" (at 'use-not-first #f 3)
+                 (string-in dir "(piece \"P\")" "(section A (part :instrument x 1))"
+                            "(use \"t.nts\")"))))))
+
+(test-group "iteration 7: sections: each section starts at one pulse"
+  ;; Decided for feat/sections (2026-11-30, 03 "Step 9, sections"): the
+  ;; duration in force doesn't carry across a section boundary.
+  (let ((sections (list "(section C (part :instrument ugal 1:2 2:2))"   ; 12
+                        "(section D (part :instrument ugal 3 4 5 6))"  ; 13
+                        "(section E (part :instrument ugal _ 1 1 1))"))) ; 14
+    (test-equal "D after C: its notes a pulse each, not two"
+      '((0 2 (0)) (2 2 (1)) (4 1 (2)) (5 1 (3)) (6 1 (4)) (7 1 (5)))
+      (and=> (apply read-sec+ "C D" sections)
+             (lambda (pc) (part-triples pc 'ugal))))
+    (test-equal "the same section, alone: the same length"
+      4 (and=> (apply read-sec+ "D" sections) piece-length))
+    (test-equal "_ at E's start holds C's last note for one pulse"
+      '((0 2 (0)) (2 3 (1)) (5 1 (0)) (6 1 (0)) (7 1 (0)))
+      (and=> (apply read-sec+ "C E" sections)
+             (lambda (pc) (part-triples pc 'ugal))))))
 
 (define runner (test-runner-current))
 (test-end "reader")

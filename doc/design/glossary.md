@@ -62,8 +62,8 @@ in one sweep.
 | **annotation** | Text written on a pattern, shown in the annotation row | `annotation` | remark, comment |
 | **free text** | `(text ...)` in a part, shown in the annotation row | `free-text`, `part-texts` | |
 | **piece name** | **Planned** (ADR 0071). The symbol before a piece's title, `gambangan-4`; scores name their piece by it (`:piece`) | | |
-| **section** | **Planned** (ADR 0073). A span of music for the whole ensemble: named parts of equal length, joined and repeated in a piece's body | `section` | gongan |
-| **body** | **Planned** (ADR 0073). The sections a piece plays, in order, after its title and options: `(x2 A) B A` | | |
+| **section** | (ADR 0073.) A span of music for the whole ensemble: named parts of equal length, joined and repeated in a piece's body | `section` | gongan |
+| **body** | (ADR 0073.) The sections a piece plays, in order, after its title and options: `(x2 A) B A` | | |
 | **octave shift** | (ADR 0072.) `(octave N @NAME)`: a pattern played N octaves higher, or lower when N is negative | | transposition |
 
 ## Scores and drawing
