@@ -192,9 +192,11 @@ group                                  every setting filled in (ADR 0033)
   subtitle      : string | #f
   labels        : symbol               long | short | first-long
   rows          : symbol               notes | parts | compact
-  members       : list of (part . row-label)
-                                       row-label: a string, the part's
-                                       name unless `:label` gave one
+  members       : list of member       in the order written; each a
+                                       part, its row label (the part's
+                                       name unless `:label` gave one)
+                                       and its show-duration? (see
+                                       "Iteration 7", ADR 0074)
   note-label    : symbol               none | pitch-name |
                                        pitch-display-name | key-number
   note-label-octave? : boolean         octave numbers in note labels
@@ -459,7 +461,7 @@ The format, decided for `feat/save-piece`:
   in JSON and `#f` in the s-expression. Symbols are JSON strings.
 - **The fields**, in order (each definition also has `source`, last,
   `{file, line}` with `file` null for a piece read from a string):
-  - piece: `version` (1), `title`, `length`, `pickup`, `info` (an
+  - piece: `version` (2 since `feat/show-duration`; 1 before), `title`, `length`, `pickup`, `info` (an
     object, keys in the order written), `colotomies`, `scales`,
     `instruments`, `patterns`, `parts`, `scores`;
   - a colotomy entry: `start`, `name`, `length`, `timekeeper`, `parts`
@@ -479,7 +481,7 @@ The format, decided for `feat/save-piece`:
     `numbering`, `background`, `cycle_label`, `pulse_label`,
     `font_size`, `cell_width`, `cell_height`, `groups`, `source`;
   - group: `label`, `short`, `subtitle`, `labels`, `rows`, `members`
-    (each `part`, `label`), `note_label`, `note_label_octave`, `fill`,
+    (each `part`, `label`, `show_duration`), `note_label`, `note_label_octave`, `fill`,
     `holds`, `annotation` (null, or `part`, `position`, `align`,
     `level`, `text`, `label`), `keys` (`"used"`, `"all"`, or `[LOW,
     HIGH]` key names), `row_label_octave`, `key_numbers`, `row_labels`,
@@ -487,7 +489,7 @@ The format, decided for `feat/save-piece`:
     `symbol`, `symbol_size`, `symbol_color`, `border`, `border_width`),
     `scheme`, `palette` (a name, or a list of colours), `colors` (each
     `pitch`, `color`), `background`, `source`.
-  The s-expression is `(piece (version 1) (title "...") ...)`, each
+  The s-expression is `(piece (version 2) (title "...") ...)`, each
   list of records a list of tagged records (`(parts (part (name polos)
   ...) ...)`), each record `(TAG (FIELD VALUE) ...)`.
 - **Golden files**: `tests/golden/NAME.piece.json`, one per example in

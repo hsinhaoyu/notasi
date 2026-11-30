@@ -101,7 +101,8 @@ pattern spans, **Implemented** (`feat/scores-range`).
 The piece's times are rationals in pulses (ADR 0025); the figure counts
 in columns. For each score, layout takes the **step**: the largest
 duration that divides 1 pulse and every time the score prints, which is
-every start and end of an event in the range, `from`, `to`, every
+every start and end of an event in the range (only the start of a note
+drawn one column wide, ADR 0074), `from`, `to`, every
 break and the system length, and, for each annotation row, its part's
 pattern-span edges at its level and every free text's start (and end,
 with a length) in the range (since `feat/collapsed-annotation`; before,
@@ -208,8 +209,9 @@ Layout works out every header number and every line, for every column:
   alone.
 - With `holds` `dash`, every column a note is held after its first gets
   an event of one column with text `"-"`, `fill` `null`, in the note's
-  row, so a sung line reads `nang - - ni'`. (ADR 0042) Only
-  pitched notes are held; a stroke gets no dashes.
+  row, so a sung line reads `nang - - ni'`. (ADRs 0042, 0074) Only
+  pitched notes drawn as long as they sound are held; a stroke, or a
+  note drawn one column wide, gets no dashes.
 - (ADR 0042) An event of a stroke instrument is one column
   wide (`dur` 1), starting where the stroke starts, whatever its
   written duration; its text is still chosen by the written duration
@@ -459,8 +461,9 @@ rows.
 into one line, with a row added where different keys sound together.
 
 - Two notes **sound together** when their boxes, as drawn, overlap: a
-  pitched note from its start to its end, a stroke for its one column
-  (ADR 0042). Only notes in the score's range count.
+  note from its start to its end, or its one column when drawn one
+  column wide (`show-duration?` false: strokes by default; ADRs 0042,
+  0074). Only notes in the score's range count.
 - **Rows are assigned by key**, once for the whole score: the keys the
   group plays in the score's range are taken in row order (highest
   pitch first; strokes in instrument order, as `group-row-keys` gives
