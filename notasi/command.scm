@@ -239,10 +239,12 @@ Both return status 1."
              1))
     (thunk)))
 
-(define (written-scores piece)
-  "PIECE's scores written in the file, in order; '() when it has only
-its default score."
-  (filter score-location (piece-scores piece)))
+(define (listed? entry)
+  "Is ENTRY, (PIECE . SCORE), a score `--list' names?  All but a single
+unnamed piece's `default'."
+  (match entry
+    ((piece . score)
+     (or (piece-name piece) (not (eq? (score-name score) 'default))))))
 
 (define (check-save-piece value)
   "VALUE of --save-piece: a .json or .scm file, or - (ADR 0058)."
@@ -252,21 +254,49 @@ its default score."
     (usage! "--save-piece saves to a .json or .scm file, or - for standard output, not "
             value)))
 
-(define (with-piece piece-path save proc)
-  "Read the piece in PIECE-PATH, save it to SAVE when given (before
-anything is drawn, so it is saved even when a drawing fails), and call
-PROC with it.  With SAVE \"-\", the JSON is all that goes to standard
-output: PROC's paths and names are not printed."
-  (let ((piece (read-piece-file piece-path)))
-    (when save (save-piece piece save))
-    (if (equal? save "-")
-        (with-output-to-port (%make-void-port "w") (lambda () (proc piece)))
-        (proc piece))))
+(define (piece-save-path save piece)
+  "Where --save-piece SAVE saves PIECE, one of several (ADR 0075): SAVE
+with _PIECE before its extension."
+  (let ((dot (string-rindex save #\.)))
+    (string-append (substring save 0 dot) "_"
+                   (symbol->string (piece-name piece))
+                   (substring save dot))))
 
-(define (chosen-score piece piece-path name)
-  "PIECE's score NAME (a string), or its first score without NAME."
+(define (save-pieces pieces save)
+  "Save PIECES, a file's, for --save-piece SAVE: one piece to SAVE, each
+of several to SAVE_PIECE.EXT; several to - is an error (ADR 0075)."
+  (match pieces
+    ((piece) (save-piece piece save))
+    (_ (when (string=? save "-")
+         (raise-exception
+          (make-exception
+           (make-error)
+           (make-exception-with-message
+            (format #f "this file has ~a pieces: save them to a file, --save-piece FILE.json, which writes FILE_PIECE.json for each"
+                    (length pieces))))))
+       (for-each (lambda (piece) (save-piece piece (piece-save-path save piece)))
+                 pieces))))
+
+(define (with-pieces piece-path save proc)
+  "Read the pieces in PIECE-PATH, save them to SAVE when given (before
+anything is drawn, so they are saved even when a drawing fails), and
+call PROC with the file's scores, a list of (PIECE . SCORE) (see
+`file-scores').  With SAVE \"-\", the JSON is all that goes to standard
+output: PROC's paths and names are not printed."
+  (let ((pieces (read-pieces-file piece-path)))
+    (when save (save-pieces pieces save))
+    (if (equal? save "-")
+        (with-output-to-port (%make-void-port "w")
+          (lambda () (proc (file-scores pieces))))
+        (proc (file-scores pieces)))))
+
+(define (chosen-score scores piece-path name)
+  "The file's score NAME (a string) among SCORES, as (PIECE . SCORE), or
+its first score without NAME."
   (if name
-      (or (piece-score piece (string->symbol name))
+      (or (find (lambda (entry)
+                  (eq? (score-name (cdr entry)) (string->symbol name)))
+                scores)
           (raise-exception
            (make-exception
             (make-error)
@@ -274,7 +304,7 @@ output: PROC's paths and names are not printed."
              (format #f "~a has no score called `~a'" piece-path name))
             (make-exception-with-irritants
              (list (string->symbol name) piece-path)))))
-      (car (piece-scores piece))))
+      (car scores)))
 
 (define (draw-one piece-path plan)
   (let* ((score (assq-ref plan 'score))
@@ -285,16 +315,18 @@ output: PROC's paths and names are not printed."
                                  "." format))))
     (report-problems
      (lambda ()
-       (with-piece piece-path (assq-ref plan 'save-piece)
-         (lambda (piece)
-           (render-score piece (chosen-score piece piece-path score) out
-                         #:ppi (assq-ref plan 'ppi))
+       (with-pieces piece-path (assq-ref plan 'save-piece)
+         (lambda (scores)
+           (match (chosen-score scores piece-path score)
+             ((piece . chosen)
+              (render-score piece chosen out #:ppi (assq-ref plan 'ppi))))
            (say (current-output-port) out)
            0))))))
 
 (define (draw-all piece-path plan)
-  "Draw every score of the piece, each to its own file; a score that
-fails is reported, and the others are still drawn."
+  "Draw every score of the file, each to its own file: NAME_SCORE, or
+NAME for a single unnamed piece's `default'; a score that fails is
+reported, and the others are still drawn."
   (let ((format (assq-ref plan 'format))
         (output (assq-ref plan 'output))
         (base (strip-nts piece-path)))
@@ -308,49 +340,44 @@ fails is reported, and the others are still drawn."
                            "." format))))
     (report-problems
      (lambda ()
-       (with-piece piece-path (assq-ref plan 'save-piece)
-         (lambda (piece)
-           (let* ((written (written-scores piece))
-                  (jobs (if (null? written)
-                            (list (cons (car (piece-scores piece)) #f))
-                            (map (lambda (score)
-                                   (cons score
-                                         (symbol->string (score-name score))))
-                                 written))))
-             (when output (make-folders output))
-             (fold (lambda (job status)
-                     (let* ((out (out-path (cdr job)))
-                            (drawn (report-problems
-                                    (lambda ()
-                                      (render-score piece (car job) out
-                                                    #:ppi (assq-ref plan 'ppi))
-                                      (say (current-output-port) out)
-                                      0))))
-                       (max status drawn)))
-                   0 jobs))))))))
+       (with-pieces piece-path (assq-ref plan 'save-piece)
+         (lambda (scores)
+           (when output (make-folders output))
+           (fold (lambda (entry status)
+                   (let* ((out (out-path (and (listed? entry)
+                                              (symbol->string
+                                               (score-name (cdr entry))))))
+                          (drawn (report-problems
+                                  (lambda ()
+                                    (render-score (car entry) (cdr entry) out
+                                                  #:ppi (assq-ref plan 'ppi))
+                                    (say (current-output-port) out)
+                                    0))))
+                     (max status drawn)))
+                 0 scores)))))))
 
 (define (draw-one-file piece-path plan)
   (let ((out (or (assq-ref plan 'output)
                  (string-append (strip-nts piece-path) ".pdf"))))
     (report-problems
      (lambda ()
-       (with-piece piece-path (assq-ref plan 'save-piece)
-         (lambda (piece)
-           (render-one-file piece (piece-scores piece) out)
+       (with-pieces piece-path (assq-ref plan 'save-piece)
+         (lambda (scores)
+           (render-scores-one-file scores out)
            (say (current-output-port) out)
            0))))))
 
 (define (list-scores piece-path save)
-  "Print the names of the piece's scores, one per line, in the order
-written, and draw nothing; save the piece to SAVE when given."
+  "Print the names of the file's scores, one per line, in the order of
+`file-scores', and draw nothing; save the pieces to SAVE when given."
   (report-problems
    (lambda ()
-     (with-piece piece-path save
-       (lambda (piece)
-         (for-each (lambda (score)
+     (with-pieces piece-path save
+       (lambda (scores)
+         (for-each (lambda (entry)
                      (say (current-output-port)
-                          (symbol->string (score-name score))))
-                   (written-scores piece))
+                          (symbol->string (score-name (cdr entry)))))
+                   (filter listed? scores))
          0)))))
 
 (define (render-command args)
