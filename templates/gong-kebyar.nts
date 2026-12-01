@@ -1,0 +1,48 @@
+(use selisir)
+
+;; Stroke sets.  Following Gold's symbols, the gongs are one instrument:
+;; G gong wadon, GL gong lanang, P kempur, T klentong.
+(strokes kempli-strokes  K)
+(strokes gong-strokes  G GL P T)
+(strokes kendang-strokes  dag dug du)
+
+;; Pitched instruments, lowest first.  Octave numbers are shared by all
+;; instruments: o2 on the ugal and o2 on the jublag are the same pitch.
+(instrument jegogan   selisir  i1 o1 e1 u1 a1)
+(instrument jublag    selisir  i2 o2 e2 u2 a2)
+(instrument calung    selisir  i2 o2 e2 u2 a2)     ; another name for the jublag
+(instrument panyacah  selisir  i3 o3 e3 u3 a3)
+(instrument ugal      selisir  o1 e1 u1 a1 i2 o2 e2 u2 a2 i3)
+(instrument pemade    selisir  o2 e2 u2 a2 i3 o3 e3 u3 a3 i4)    ; gangsa pemade
+(instrument kantilan  selisir  o3 e3 u3 a3 i4 o4 e4 u4 a4 i5)    ; gangsa kantilan
+(instrument trompong  selisir  a1 i2 o2 e2 u2 a2 i3 o3 e3 u3)
+(instrument reyong    selisir  e2 u2 a2 i3 o3 e3 u3 a3 i4 o4 e4 u4)
+
+;; Stroke instruments.  A score shows their names with :note-label.
+(instrument kempli  kempli-strokes   K)
+(instrument gong    gong-strokes     G GL P T)
+(instrument kendang kendang-strokes  dag dug du)
+
+(colotomy gilak 8
+  (part :instrument gong  -:3 GL:1 P - P G))
+
+;; Gilak with one gong, 8 pulses: gong on 4 and 8, kempur on 5 and 7.
+;; Used in Tenzer
+(colotomy gilak-2 8
+  (part :instrument gong  -:3 G:1 P - P G))
+
+;; Bapang, 8 pulses: kempur on 2 and 6, klentong on 4, gong on 8
+;; (Gold, figure 5.11, p. 110).
+(colotomy bapang-8 8
+  (part :instrument gong  - P - T - P - G))
+
+;; Bapang, 16 pulses: kempur on 4 and 12, klentong on 8, gong on 16
+;; (Gold, p. 58, Jaya Semara's pangecet; p. 142).
+(colotomy bapang-16 16
+  (part :instrument gong  -:3 P:1 -:3 T:1 -:3 P:1 -:3 G:1))
+
+;; Gegaboran, 16 pulses: the strokes of bapang-16 (Gold, figure 5.11,
+;; p. 110).  The two meters differ in drumming, mood and genre, which a
+;; colotomy doesn't record; name the one you mean.
+(colotomy gegaboran 16
+  (part :instrument gong  -:3 P:1 -:3 T:1 -:3 P:1 -:3 G:1))

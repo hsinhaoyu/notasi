@@ -1,0 +1,8 @@
+(piece "Gambangan: the sangsih, by key number")
+
+(use gong-kebyar)
+
+;; The same bar, each note written as its key on the reyong, counted
+;; from the lowest kettle: 5 is dong (o3), 6 is deng (e3).
+(part :instrument reyong :name sangsih
+  5:1/2 6:1/4 5 | - 6 5:1/2 | 6:1/4 5:1/2 6:1/4 | 5 6:1/2 6:1/4 |)

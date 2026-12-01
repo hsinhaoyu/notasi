@@ -1,0 +1,1 @@
+pickup-needs-from-end.nts:1: a piece with sections takes its pickup from the end: write :pickup (from-end 1), and write the sections as whole cycles

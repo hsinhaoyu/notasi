@@ -1,0 +1,9 @@
+(piece "Gambangan: the sangsih")
+
+(use gong-kebyar)
+
+;; One bar of the sangsih, four pulses: each note with its length,
+;; 1/2 (an eighth) or 1/4 (a sixteenth). A note with no length takes
+;; the length of the note before it.
+(part :instrument reyong :name sangsih
+  o3:1/2 e3:1/4 o3 | - e3 o3:1/2 | e3:1/4 o3:1/2 e3:1/4 | o3 e3:1/2 e3:1/4 |)

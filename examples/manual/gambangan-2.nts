@@ -1,0 +1,10 @@
+(piece "Gambangan: sangsih and polos")
+
+(use gong-kebyar)
+
+(part :instrument reyong :name sangsih
+  o3:1/2 e3:1/4 o3 | - e3 o3:1/2 | e3:1/4 o3:1/2 e3:1/4 | o3 e3:1/2 e3:1/4 |)
+
+;; The polos fills the gaps the sangsih leaves.
+(part :instrument reyong :name polos
+  -:1/4 a2 i3:1/2 | a2:1/4 i3:1/2 a2:1/4 | i3:1/2 a2:1/4 i3 | - i3 a2 i3 |)

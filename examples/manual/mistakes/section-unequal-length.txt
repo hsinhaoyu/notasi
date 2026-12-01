@@ -1,0 +1,1 @@
+section-unequal-length.nts:6: part `jublag': lasts 6 pulses, but part `ugal' lasts 8; every part of section `A' must have the same length

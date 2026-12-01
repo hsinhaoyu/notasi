@@ -1,0 +1,14 @@
+(piece "Held notes")
+
+(use gong-kebyar)
+
+;; The jublag's melody: each note rings for two pulses.
+(part :instrument jublag  i2:2 o2 e2 u2)
+
+;; As long as each note sounds (the default for pitched notes)...
+(score held :note-label pitch-display-name
+  (group "Jublag" jublag))
+
+;; ...or one column wide, where each note is struck.
+(score struck :note-label pitch-display-name :show-duration no
+  (group "Jublag" jublag))

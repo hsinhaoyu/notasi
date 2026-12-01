@@ -1,0 +1,18 @@
+(use gong-kebyar)
+
+;; Two gong cycles of the ugal's melody, written once.
+(section A
+  (part :instrument ugal  o2 i2 e2 o2 | a1 o2 i2 a1 ||))
+(section B
+  (part :instrument ugal  e2 u2 a2 u2 | e2 o2 i2 o2 ||))
+
+;; Two pieces made from them.
+(piece short "Gilak, once" :colotomy gilak
+  A)
+(piece long "Gilak, three cycles" :colotomy gilak
+  (x2 A) B)
+
+;; A score for the first piece; the second gets its default score,
+;; named after it: long.
+(score ugal :piece short :note-label pitch-display-name
+  (group "Ugal" ugal))

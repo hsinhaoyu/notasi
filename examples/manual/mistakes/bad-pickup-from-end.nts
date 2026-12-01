@@ -1,0 +1,3 @@
+(piece "Gilak" :colotomy gilak :pickup (from-end 1/2))
+(use gong-kebyar)
+(part :instrument ugal  o2 i2 e2 o2 | a1 o2 i2 a1 ||)

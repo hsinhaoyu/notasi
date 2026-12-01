@@ -1,0 +1,1 @@
+bad-pickup-from-end.nts:1: :pickup (from-end P) needs P, a whole number of pulses from 0 to 8 (one cycle), not (from-end 1/2)
