@@ -30,9 +30,9 @@ notasi render gambangan.nts
 Each kettle the part plays has a row, and each note is a box as long as
 it sounds. notasi adds the kempli, the steady beat, by itself.
 
-## Where the note names come from
+## Where the pitch names come from
 
-The note names aren't built into notasi: `(use gong-kebyar)` brings
+The pitch names aren't built into notasi: `(use gong-kebyar)` brings
 them in, with the instruments. It is a **template**, a file of scales
 and instruments any piece can load. Its scale, selisir, names the five
 pitches `i o e u a` (ding, dong, deng, dung, dang), and each instrument

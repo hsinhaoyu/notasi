@@ -2,7 +2,7 @@
 
 ;; Author: Hsin-Hao Yu
 ;; URL: https://github.com/hsinhaoyu/notasi
-;; Version: 0.4.0
+;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: languages
 
@@ -221,7 +221,7 @@ Set the match data to it, and `notasi-mode--face' to its face."
 
 ;;;; The preview: settings and state
 
-(defconst notasi-mode-version "0.4.0"
+(defconst notasi-mode-version "0.1.0"
   "The package's version, as in its Version: header.")
 
 (defconst notasi-mode--load-file (or load-file-name buffer-file-name)

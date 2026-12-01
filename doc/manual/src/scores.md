@@ -44,6 +44,7 @@ own instead.
 | `:note-label-octave yes` / `no` | score or group | `no` leaves the octave number out of the label in each square: `o` instead of `o2`. `yes` unless you say. |
 | `:palette NAME` | score or group | The colours of the notes: `pastel1` (the default), `pastel2`, `set1`, `set2`, `set3`, `dark2`, `paired` or `accent`, or a list of colours such as `("#e41a1c" "#377eb8")`. See [Colours](colours.md). |
 | `:colors ((ding "#000000"))` | score or group | A colour for one pitch, in every octave. See [Colours](colours.md). |
+| `:scheme by-pitch` | score or group | How notes are coloured. `by-pitch`, each pitch its own colour, the same in every octave, is the only scheme, and the default. |
 | `:cell-width "2em"`, `:cell-height "2em"` | score | The size of a square. |
 | `:background grid` / `vertical` / `horizontal` / `empty` | score or group | The lines behind the notes: pulse lines and lines between rows (`grid`, the default), pulse lines only (`vertical`), lines between rows only (`horizontal`), or neither (`empty`). The lines between groups and at each new cycle are always drawn. |
 

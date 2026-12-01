@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release dev to main at the end of an iteration (or as a fix) - build one commit with dev's files minus the dev-only paths, open a PR into main, and tag it after the merge.
+description: Release dev to main when the user decides (a new version or a fix) - build one commit with dev's files minus the dev-only paths, open a PR into main, and tag it after the merge.
 disable-model-invocation: true
 ---
 
@@ -46,16 +46,17 @@ with notasi and the same version tag (ADR 0050).
 2. **CI.** Check `origin/dev`'s CI (`gh run list --branch dev --limit 1`).
    If it isn't green, stop and say so.
 
-3. **Which release.** Ask the user, unless they said:
-   - which iteration it completes, or whether it's a fix release;
-   - the tag, suggesting `v0.N.0` for iteration N (from its folder,
-     `doc/iterations/NN-*`), or the next `.PATCH` after the latest tag
-     on `main` for a fix.
+3. **Which release.** Versions are numbered by release, not by
+   iteration (ADR 0081). Ask the user, unless they said, for the tag:
+   the next minor version after the latest tag on `main` (`v0.2.0`
+   after `v0.1.x`) for a release with new features, or the next
+   `.PATCH` for a fix; `v0.1.0` for the first release.
 
-   For an iteration, check that its README's status is `building` and
-   that the Verify phase is done: its acceptance test passes and
-   `/doc-audit` has been run since its last milestone. Suggest either if
-   it hasn't.
+   Check that `notasi-version` in `notasi/command.scm` and the Emacs
+   package's `Version:` (`editors/emacs/notasi-mode.el`) are the tag's
+   number without the `v`. If not, stop: they are set on `dev` first,
+   in a `doc/…` or `chore/…` PR. Suggest `/doc-audit` if it hasn't been
+   run since the last release.
 
 4. **Build the release commit** in a separate worktree, so the user's
    working tree isn't touched:
@@ -97,12 +98,13 @@ with notasi and the same version tag (ADR 0050).
      fixes>" <commit>`, and `git push origin <tag>`;
    - delete the `release/<tag>` branch locally (GitHub deletes its copy
      on merge);
-   - for an iteration release, close the iteration's GitHub milestones
-     (`Iteration N · …`) whose PRs are all merged:
-     `gh api -X PATCH repos/{owner}/{repo}/milestones/<number> -f state=closed`;
-   - for an iteration release, remind the user to set the iteration's
-     `Status:` to `done` on `dev` (a `doc/…` PR), and to move the
-     build order in `doc/design/README.md` on.
+   - offer a GitHub Release for the tag (`gh release create <tag>
+     --title "notasi <version>" --notes-file …`), with short notes:
+     what changed for users since the last release, and links to the
+     manual and its "Getting started";
+   - close the GitHub milestones (`Iteration N · …`) whose PRs are all
+     merged, if any are open:
+     `gh api -X PATCH repos/{owner}/{repo}/milestones/<number> -f state=closed`.
 
 `dev` survives every release: nothing is merged from it, and it is
 protected. Never delete `dev`.

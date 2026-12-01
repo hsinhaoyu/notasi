@@ -35,7 +35,7 @@ With `use-package`, put them in its `:custom` section instead:
 ```elisp
 (use-package notasi-mode
   :vc (:url "https://github.com/hsinhaoyu/notasi"
-       :lisp-dir "editors/emacs" :branch "dev")
+       :lisp-dir "editors/emacs" :branch "main")
   :custom
   (notasi-preview-delay 2))
 ```

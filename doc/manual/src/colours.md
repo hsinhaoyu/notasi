@@ -37,5 +37,5 @@ sets the colour of single pitches, whatever the palette says:
   a group, for that group only.
 - `:colors` names a pitch without its octave (`dong`), so it colours
   that pitch in every octave.
-- `:fill none` leaves the colour out altogether and writes only the
-  notes' names (see [Scores](scores.md)).
+- `:fill none` leaves the colour out altogether, so only the note
+  labels show (see [Scores](scores.md)).

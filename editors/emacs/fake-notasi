@@ -7,7 +7,7 @@
 # the contract does (doc/design/08-emacs.md, "Testing").
 #
 #   fake-notasi --version
-#       prints "notasi 0.4.0-dev" and exits 0.
+#       prints "notasi 0.1.0" and exits 0.
 #   fake-notasi render FILE [--score NAME] -o OUT    (options in any order)
 #       writes a small SVG to OUT, prints OUT on one line to standard
 #       output and exits 0; or, when FILE's text contains MISTAKE,
@@ -23,7 +23,7 @@
 #
 # For the tests, these environment variables, when set:
 #   FAKE_NOTASI_VERSION  the version --version prints (to act as an
-#                        older notasi, e.g. 0.3.0)
+#                        older notasi, e.g. 0.0.9)
 #   FAKE_NOTASI_LOG      a file to which each run appends one line: the
 #                        working folder, then each argument, separated
 #                        by tabs
@@ -48,7 +48,7 @@ usage() {
 
 case "$1" in
     --version)
-        echo "notasi ${FAKE_NOTASI_VERSION:-0.4.0-dev}"
+        echo "notasi ${FAKE_NOTASI_VERSION:-0.1.0}"
         exit 0 ;;
     render) shift ;;
     *) usage "expected render or --version" ;;

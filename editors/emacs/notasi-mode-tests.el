@@ -119,10 +119,10 @@ FACES is the value of a `face' property: nil, a face or a list."
     (should (eq (package-desc-name (package-buffer-info)) 'notasi-mode))))
 
 (ert-deftest notasi-mode-test-package-version ()
-  "The package's version is notasi's, 0.4.0."
+  "The package's version is notasi's, 0.1.0."
   (with-temp-buffer
     (insert-file-contents notasi-mode-tests--package-file)
-    (should (equal (package-desc-version (package-buffer-info)) '(0 4 0)))))
+    (should (equal (package-desc-version (package-buffer-info)) '(0 1 0)))))
 
 (ert-deftest notasi-mode-test-version-constant-matches-header ()
   "`notasi-mode-version', which the version check compares with, is the
@@ -1242,8 +1242,8 @@ notasi's message with the real file's name for the hidden file's."
 ;;;;; notasi --version
 
 (defconst notasi-mode-tests--older-message
-  "This notasi (0.3.0) is older than notasi-mode (0.4.0)"
-  "What the preview says when notasi 0.3.0 is found.")
+  "This notasi (0.0.9) is older than notasi-mode (0.1.0)"
+  "What the preview says when notasi 0.0.9 is found.")
 
 (ert-deftest notasi-mode-test-older-notasi-said-and-still-draws ()
   "An older notasi is said in the preview, and the score is still drawn."
@@ -1255,11 +1255,11 @@ notasi's message with the real file's name for the hidden file's."
              (should (string-search notasi-mode-tests--older-message
                                     (notasi-mode-tests--says preview)))
              (should (notasi-mode-tests--shown (plist-get ctx :file)))))
-         :program program :env '("FAKE_NOTASI_VERSION=0.3.0"))
+         :program program :env '("FAKE_NOTASI_VERSION=0.0.9"))
       (delete-directory (file-name-directory program) t))))
 
 (ert-deftest notasi-mode-test-same-version-not-said ()
-  "notasi 0.4.0-dev is not older than the package: nothing is said."
+  "notasi 0.1.0, the same version, is not older than the package: nothing is said."
   (let ((program (notasi-mode-tests--copy-fake)))
     (unwind-protect
         (notasi-mode-tests--with-piece
@@ -1274,7 +1274,7 @@ notasi's message with the real file's name for the hidden file's."
       (delete-directory (file-name-directory program) t))))
 
 (ert-deftest notasi-mode-test-versions-compared-as-numbers ()
-  "notasi 0.10.0 is newer than 0.4.0: versions are compared as numbers."
+  "notasi 0.10.0 is newer than 0.1.0: versions are compared as numbers."
   (let ((program (notasi-mode-tests--copy-fake)))
     (unwind-protect
         (notasi-mode-tests--with-piece
@@ -2793,7 +2793,7 @@ fresh Emacs loading a copy of the package from outside any clone."
 (defconst notasi-mode-tests--vc-plist
   '(:url "https://github.com/hsinhaoyu/notasi"
     :lisp-dir "editors/emacs"
-    :branch "dev")
+    :branch "main")
   "What the configuration must install the package from.")
 
 (defun notasi-mode-tests--file-text (file)

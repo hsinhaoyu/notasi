@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-GNU Guile 3.0 project for notating and visualizing Balinese gamelan music. `(notasi piece)`, `(notasi reader)`, `(notasi expand)`, `(notasi json-writer)`, `(notasi style)` and `(notasi layout)` are implemented (iteration 7, sections and octaves, is done, tagged v0.7.0-dev; iteration 8, the user manual, is building, in small `doc/manual-…` PRs (ADR 0076)), `(notasi typst)` writes figure files and draws them with Typst (`render-piece`), `(notasi export-piece)` saves the piece as JSON or an s-expression, and `scripts/notasi render` draws a piece from the command line (and saves it with `--save-piece`); `editors/emacs/notasi-mode.el` is the Emacs package (08): the major mode, the preview, and its chapter in the manual; the rest of the Typst backend and the later milestones are built in the order given under "Build order" in `doc/design/README.md`.
+GNU Guile 3.0 project for notating and visualizing Balinese gamelan music. `(notasi piece)`, `(notasi reader)`, `(notasi expand)`, `(notasi json-writer)`, `(notasi style)` and `(notasi layout)` are implemented (iteration 8, the user manual, is done, and notasi's first release is v0.1.0 (ADR 0081)), `(notasi typst)` writes figure files and draws them with Typst (`render-piece`), `(notasi export-piece)` saves the piece as JSON or an s-expression, and `scripts/notasi render` draws a piece from the command line (and saves it with `--save-piece`); `editors/emacs/notasi-mode.el` is the Emacs package (08): the major mode, the preview, and its chapter in the manual; the rest of the Typst backend and the later milestones are built in the order given under "Build order" in `doc/design/README.md`.
 
 ## Commands
 
@@ -76,15 +76,15 @@ Work is organised in iterations (ADRs 0023, 0024). An iteration is a goal plus a
 2. **Decide**: the design ideas are promoted into `doc/design/` and ADRs with `/promote-design`, one PR per design doc, in dependency order (01; 02 and 03; 04 and 05; 06 and the build order). Each ADR lands with the first design doc it changes.
 3. **Build**: milestones and slices, with `/start-milestone`.
 4. **Verify**: the acceptance test, and `/doc-audit`.
-5. **Close**: `/release`, and a version tag.
+5. **Close**: the iteration's `Status:` becomes `done`. Releasing is separate (see "Versions").
 
-An iteration's `Status:` is `deciding` (phases 1–2), `building` (3–4) or `done` (released). `tests/iterations.scm` checks it. While it is `deciding`, no milestone starts: promotion must be complete first, so no one builds from a half-updated design. Promotion is the only step that reads design ideas. `/promote-design` has `disable-model-invocation`, so the user runs it.
+An iteration's `Status:` is `deciding` (phases 1–2), `building` (3–4) or `done`. `tests/iterations.scm` checks it. While it is `deciding`, no milestone starts: promotion must be complete first, so no one builds from a half-updated design. Promotion is the only step that reads design ideas. `/promote-design` has `disable-model-invocation`, so the user runs it.
 
-Versions: one minor version per iteration (iteration N is v0.N.0), with v0.N.x for fixes. Iteration 1 was released as v0.1.x.
+Versions are numbered by release, not by iteration (ADR 0081): v0.1.0 was the first, at the end of iteration 8; v0.1.x are fixes and v0.2.0 the next release with new features, made with `/release` when the user decides. Iterations close without a tag. `notasi-version` in `notasi/command.scm` and the Emacs package's `Version:` are the last release's.
 
 Deferred work is in `doc/iterations/backlog.md`.
 
-Iteration 8 (the user manual) is the exception (ADR 0076): no design-doc promotion and no `/start-milestone` milestones, but small `doc/manual-…` PRs, a page or a few at a time; Claude drafts, the user reads the built manual (`mdbook serve`, or CI's), then it is merged.
+Iteration 8 (the user manual) was the exception (ADR 0076): no design-doc promotion and no `/start-milestone` milestones, but small `doc/manual-…` PRs, a page or a few at a time; Claude drafts, the user reads the built manual (`mdbook serve`, or CI's), then it is merged. Manual edits since work the same way.
 
 ## User manual
 

@@ -177,3 +177,9 @@ In the Emacs package (08):
 - **Showing sections in a score:** labels over each section, or a repeated section printed once, with each section use recorded in the piece (name, start, end) as pattern uses are ([sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md)).
 - **Sections that depart from the colotomy** ([sections](07-sections-and-octaves/design_ideas/2026-11-28-sections.md)).
 - **Copying a part with changes** ("the jublag, but this note differs") ([octaves](07-sections-and-octaves/design_ideas/2026-11-28-octave.md)).
+
+## Later, from iteration 8
+
+- **Follow "Getting started" by hand on a Linux machine** with nothing installed, as iteration 8's acceptance test item 4 asked. CI already installs Guile and Typst and runs everything on Linux; what hasn't been tried is a person following the page.
+- **Split the error messages into pages by topic** (iteration 8's acceptance test item 6): today one Reference page, with a heading for each topic.
+- **The Baris tutorial**, a fuller worked piece after Gambangan (iteration 8's goal).

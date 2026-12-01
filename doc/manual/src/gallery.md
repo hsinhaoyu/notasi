@@ -29,7 +29,7 @@ For musicians learning to play the piece, it is sometimes more convenient to sho
 
 And sometimes even the colours are a distraction (`:fill none`):
 
-![One row per player, the notes' names without colour](gallery/gambangan-excerpt_two-players-parts.png)
+![One row per player, with key numbers, without colour](gallery/gambangan-excerpt_two-players-parts.png)
 
 The figures above show only the notes of two players. The last figure shows the whole range of the _reyong_. The third and fourth players often play the same parts as the first and second, an octave higher, and notasi's `octave` form makes these easy to write, as `(octave 1 @polos)`:
 
@@ -61,9 +61,9 @@ When each instrument's notes, which never overlap, are drawn on a single row, it
 
 ![The whole ensemble, each instrument on one row](gallery/baris_ensemble-compact.png)
 
-Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row. It also adds an annotation row under the _reyong_, which can hold comments, such as the syllables sung for the _reyong_'s repeated figure:
+Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row. It also adds an annotation row under the _reyong_, which can hold annotations, such as the syllables sung for the _reyong_'s repeated figure:
 
-![Each instrument on one row with its notes' names, and the reyong's figures named](gallery/baris_collapsed.png)
+![Each instrument on one row with its pitch names, and the reyong's figures named](gallery/baris_collapsed.png)
 
 ## Jaya Semara
 
@@ -87,4 +87,4 @@ Next, the whole cycle for the whole ensemble. The _gangsa kantilan_ plays the _p
 
 Finally, the same cycle with each part on a single row:
 
-![Each part on one row, with its notes' names](gallery/jaya-semara_collapsed.png)
+![Each part on one row, with its pitch names](gallery/jaya-semara_collapsed.png)

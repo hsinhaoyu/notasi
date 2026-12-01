@@ -52,7 +52,7 @@ notasi needs [GNU Guile](https://www.gnu.org/software/guile/) 3.0 and [Typst](ht
 
 Then get notasi itself:
 
-    git clone -b dev https://github.com/hsinhaoyu/notasi.git
+    git clone https://github.com/hsinhaoyu/notasi.git
     cd notasi
 
 ## Drawing a score

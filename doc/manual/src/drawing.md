@@ -40,8 +40,8 @@ This is what you get:
 - The **title** is at the top.
 - Each **group** is a block of rows, with its label on the left. Without
   a [score](scores.md), each part is a group of its own, labelled with
-  its name. Each row is one note of the instrument, highest at the top,
-  labelled with the note's name.
+  its name. Each row is one key of the instrument, highest at the top,
+  labelled with its pitch name.
 - Each **column** is one step of time: a whole pulse, or a part of one
   when the piece has shorter notes. The numbers along the top, in the
   row labelled "Pulse", count pulses, within each gong cycle when the
@@ -75,7 +75,7 @@ scripts/notasi render gilak.nts -o gilak.svg
 ```
 
 The ending of the name (`.pdf`, `.png` or `.svg`) chooses the kind of
-file. Or choose it with `--format`, and keep the usual name:
+file. `--output` is the long way of writing `-o`. Or choose it with `--format`, and keep the usual name:
 
 ```text
 scripts/notasi render gilak.nts --format png
@@ -187,4 +187,10 @@ between versions of notasi.
 scripts/notasi --version
 ```
 
-prints notasi's version, for example `notasi 0.7.0-dev`.
+prints notasi's version, for example `notasi 0.1.0`, and
+
+```text
+scripts/notasi --help
+```
+
+lists every option, with a line on what each one does.

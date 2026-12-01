@@ -15,9 +15,9 @@
   #:export (run-notasi notasi-version))
 
 (define notasi-version
-  ;; notasi's version (05, "The command line as a contract"): the
-  ;; version being built, with -dev until it is tagged.
-  "0.7.0-dev")
+  ;; notasi's version (05, "The command line as a contract"): the last
+  ;; release's, which dev keeps until the next release (ADR 0081).
+  "0.1.0")
 
 (define usage
   "usage: notasi render PIECE.nts [--score NAME | --all [--one-file]]

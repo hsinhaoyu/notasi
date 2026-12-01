@@ -40,7 +40,11 @@ status and milestones. Each milestone is one feature branch with tests,
 or, when its design doc has a "Slices" section, one branch per slice
 (see CLAUDE.md for the workflow).
 
-### Iteration 1: first drawings (done, v0.1.x)
+Iterations close without a version tag: versions are numbered by
+release (ADR 0081), and v0.1.0, the first, came at the end of
+iteration 8.
+
+### Iteration 1: first drawings (done)
 
 See [its README](../iterations/01-first-drawings/README.md).
 
@@ -50,7 +54,7 @@ See [its README](../iterations/01-first-drawings/README.md).
 4. `feat/typst-backend`: three slices, see
    [05-typst-backend.md](05-typst-backend.md#slices)
 
-### Iteration 2: Gold's Jaya Semara and Tenzer's Baris (done, tagged v0.2.0-dev)
+### Iteration 2: Gold's Jaya Semara and Tenzer's Baris (done)
 
 See [its README](../iterations/02-gold-and-tenzer/README.md).
 
@@ -61,7 +65,7 @@ See [its README](../iterations/02-gold-and-tenzer/README.md).
 3. **Implemented.** `feat/targets`: the acceptance test: Jaya Semara and Baris as
    examples
 
-### Iteration 3: refining the examples (done, tagged v0.3.0-dev)
+### Iteration 3: refining the examples (done)
 
 See [its README](../iterations/03-refining-the-examples/README.md).
 
@@ -72,7 +76,7 @@ See [its README](../iterations/03-refining-the-examples/README.md).
 3. **Implemented.** `feat/examples`: the acceptance test: Jaya Semara and Baris refined,
    and Baris's colour score
 
-### Iteration 4: writing music in Emacs (done, tagged v0.4.0-dev)
+### Iteration 4: writing music in Emacs (done)
 
 See [its README](../iterations/04-emacs-mode/README.md).
 
@@ -84,7 +88,7 @@ See [its README](../iterations/04-emacs-mode/README.md).
    chapter, and the install on a fresh Emacs (the acceptance test's run by
    hand is deferred, see the backlog)
 
-### Iteration 5: collapsed scores and the gallery (done, tagged v0.5.0-dev)
+### Iteration 5: collapsed scores and the gallery (done)
 
 See [its README](../iterations/05-collapsed-and-gallery/README.md).
 
@@ -96,7 +100,7 @@ See [its README](../iterations/05-collapsed-and-gallery/README.md).
 5. **Implemented.** `feat/gallery`: the acceptance test: Jaya Semara and Baris in the
    gallery
 
-### Iteration 6: a workflow for the README (done, tagged v0.6.0-dev)
+### Iteration 6: a workflow for the README (done)
 
 See [its README](../iterations/06-readme-workflow/README.md).
 
@@ -111,7 +115,7 @@ See [its README](../iterations/06-readme-workflow/README.md).
 `feat/readme-sync`, the `/readme-sync` skill and a README step in
 `/doc-audit`, was dropped (ADR 0068).
 
-### Iteration 7: sections and octaves (done, tagged v0.7.0-dev)
+### Iteration 7: sections and octaves (done)
 
 See [its README](../iterations/07-sections-and-octaves/README.md).
 
@@ -124,6 +128,12 @@ See [its README](../iterations/07-sections-and-octaves/README.md).
    0073); Jaya Semara rewritten with them
 5. **Implemented.** `feat/several-pieces`: several pieces in a file (ADRs
    0071, 0075); Gambangan with two pieces
+
+### Iteration 8: the user manual (done, released as v0.1.0)
+
+See [its README](../iterations/08-user-manual/README.md). No
+milestones (ADR 0076): the manual was written in small `doc/manual-…`
+PRs, with the Gallery's Baris and Jaya Semara rewritten along the way.
 
 ### Deferred
 

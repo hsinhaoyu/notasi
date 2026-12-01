@@ -2,7 +2,10 @@
 
 notasi needs two programs: **Guile 3.0**, which runs notasi, and
 **Typst 0.15.1**, which draws the scores. notasi itself is a folder you
-download with `git`.
+download with `git`: you get its latest release.
+
+This manual is updated as notasi is developed, so now and then it
+describes something the latest release doesn't have yet.
 
 ## Installing on a Mac
 
@@ -36,7 +39,7 @@ Then download notasi into your home folder. The first time you run
 `git`, macOS may offer to install its command line tools: say yes.
 
 ```text
-git clone -b dev https://github.com/hsinhaoyu/notasi.git ~/notasi
+git clone https://github.com/hsinhaoyu/notasi.git ~/notasi
 ```
 
 ## Installing on Linux
@@ -73,7 +76,7 @@ export PATH="$HOME/.local/bin:$PATH"
 Then download notasi:
 
 ```text
-git clone -b dev https://github.com/hsinhaoyu/notasi.git ~/notasi
+git clone https://github.com/hsinhaoyu/notasi.git ~/notasi
 ```
 
 ## Check that it works
@@ -156,7 +159,7 @@ nothing else in your folder.
 
 ## Updating
 
-To get the newest notasi:
+To get the latest release:
 
 ```text
 cd ~/notasi
