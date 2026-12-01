@@ -41,12 +41,20 @@ golden:
 # The committed drawings (07, ADR 0052): every score of every gallery
 # file into examples/gallery/images/, and each image a manual page links
 # (figures/NAME.png for the example's first score, figures/NAME_SCORE.png
-# for its score SCORE) into examples/manual/images/.  Each folder is
+# for its score SCORE) into examples/manual/images/; a figure with its
+# own examples/manual/NAME.typ is compiled from that.  Each folder is
 # emptied first.  Needs Guile and Typst.  The committed images are the
 # ones CI draws on Linux; images drawn elsewhere are for looking only.
 # The images of the gallery's LilyPond files (NAME.ly, ADR 0064) are
 # left alone: `make lilypond' draws them.
 IMAGES_PPI = 144
+# A figure that isn't a score, such as a chart of the template's keys,
+# is a Typst file of its own, examples/manual/NAME.typ, compiled with
+# Typst alone.  It gets the font a score would (notasi's sans-serif
+# fonts, ADR 0045), as --input font.
+TYPST ?= typst
+FIGURE_FONT = $(shell for f in Helvetica Arial "DejaVu Sans" "Liberation Sans"; do \
+  $(TYPST) fonts 2>/dev/null | grep -qx "$$f" && { echo "$$f"; break; }; done)
 NOTASI = scripts/notasi
 MANUAL_SRC = doc/manual/src
 MANUAL_EXAMPLES = examples/manual
@@ -62,6 +70,11 @@ images:
 	    -o examples/gallery/images/ >/dev/null || exit 1; \
 	done
 	@for f in $$(grep -oh 'figures/[a-z0-9_-]*\.png' $(MANUAL_SRC)/*.md | sed 's|figures/||; s|\.png$$||' | sort -u); do \
+	  if [ -f $(MANUAL_EXAMPLES)/$$f.typ ]; then \
+	    $(TYPST) compile --input font="$(FIGURE_FONT)" --ppi $(IMAGES_PPI) \
+	      $(MANUAL_EXAMPLES)/$$f.typ $(MANUAL_EXAMPLES)/images/$$f.png || exit 1; \
+	    continue; \
+	  fi; \
 	  n=$${f%%_*}; s=$${f#$$n}; s=$${s#_}; \
 	  $(NOTASI) render $(MANUAL_EXAMPLES)/$$n.nts $${s:+--score $$s} \
 	    --ppi $(IMAGES_PPI) -o $(MANUAL_EXAMPLES)/images/$$f.png >/dev/null || exit 1; \

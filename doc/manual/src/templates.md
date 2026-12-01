@@ -44,6 +44,21 @@ You can read the whole template on
 It loads a smaller template, `selisir`, which holds just the scale, so
 `(use selisir)` works too.
 
+### The keys of each instrument
+
+This chart shows which keys each instrument has, laid out like Lisa
+Gold's figure 2.7. Each column is one key, lowest on the left, and a
+heavier line starts each octave. The instrument with the lowest keys is
+at the bottom. A key the instrument has is filled with
+its pitch's colour, as in a score, and numbered from 1 at the
+instrument's lowest key: these are its key numbers.
+
+![The keys of each instrument in the gong kebyar template](figures/gong-kebyar-keys.png)
+
+So `e3` is key 9 on the trompong, key 6 on the reyong and key 2 on the
+kantilan. The jegogan, jublag (or calung) and panyacah have five keys
+each, one octave apiece, each an octave above the last.
+
 ## Your own template
 
 Write a template for your own gamelan in a file of its own. It holds

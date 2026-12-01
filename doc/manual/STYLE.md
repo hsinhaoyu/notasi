@@ -49,6 +49,9 @@ show it, then show what comes out.
   `figures/NAME_SCORE.png`. `make images` draws them into
   `examples/manual/images/`, where they are committed (CI draws the
   committed ones; see CLAUDE.md), and `make manual` copies them.
+  A figure that isn't a score, such as the chart of the gong kebyar
+  template's keys, is a Typst file, `examples/manual/NAME.typ`, shown
+  as `figures/NAME.png` all the same.
 - **No internals.** Don't mention Guile, modules, records or the JSON
   file, except on pages about installing or running notasi.
 - **No links to developer documents** (ADR 0076): never to

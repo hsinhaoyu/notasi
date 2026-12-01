@@ -12,6 +12,13 @@
 ;;;   since feat/drawing-output, ADR 0040).  A page showing a figure
 ;;;   by the old name, figures/NAME.SCORE.png, fails: make manual no
 ;;;   longer draws it.
+;;; - A figure that isn't a score has its own Typst file instead,
+;;;   examples/NAME.typ, compiled by `make images' with Typst alone.
+;;;   The one there now, gong-kebyar-keys.typ, charts the keys of the
+;;;   gong-kebyar template's pitched instruments: its rows must list
+;;;   every pitched instrument of the template once, with exactly its
+;;;   keys, and its palette must be pastel1's colours for selisir's
+;;;   pitches, so the chart can't drift from the template or the scores.
 ;;; - Files in a templates/ folder under examples/ or mistakes/ are
 ;;;   templates, not pieces: they are read through the pieces that use
 ;;;   them, and each must be included by a page.
@@ -30,7 +37,8 @@
              (ice-9 regex)
              (ice-9 textual-ports)
              (notasi piece)
-             (notasi reader))
+             (notasi reader)
+             (notasi style))
 
 (define src "doc/manual/src")
 
@@ -110,11 +118,20 @@ the file reads without a notasi error."
 before ADR 0040."
   (map match:substring (list-matches old-figure-pattern (slurp page))))
 
+(define (typst-figure m)
+  "The examples/NAME.typ file a figures/NAME.png match M is compiled
+from, or #f if it has none and is drawn from examples/NAME.nts."
+  (and (not (match:substring m 3))
+       (let ((typ (string-append examples-dir "/" (match:substring m 1)
+                                 ".typ")))
+         (and (file-exists? typ) typ))))
+
 (define (figures page)
-  "The examples/NAME.nts files PAGE's figures/NAME.png and
-figures/NAME_SCORE.png images need."
+  "The files PAGE's figures/NAME.png and figures/NAME_SCORE.png images
+are drawn from: examples/NAME.typ if it exists, else examples/NAME.nts."
   (map (lambda (m)
-         (string-append examples-dir "/" (match:substring m 1) ".nts"))
+         (or (typst-figure m)
+             (string-append examples-dir "/" (match:substring m 1) ".nts")))
        (list-matches figure-pattern (slurp page))))
 
 (define (score-figures page)
@@ -169,7 +186,7 @@ SCORE a symbol."
  (lambda (f)
    (test-assert (string-append "example is used by a page: " f)
      (member f included)))
- (append examples templates))
+ (append examples templates (files-under examples-dir ".typ")))
 
 (for-each
  (lambda (page)
@@ -230,6 +247,76 @@ SCORE a symbol."
  pages)
 
 (define runner (test-runner-current))
+;;; The chart of the gong-kebyar template's keys
+;;; (examples/manual/gong-kebyar-keys.typ) against the template.
+
+(define keys-chart (string-append examples-dir "/gong-kebyar-keys.typ"))
+
+(define (chart-rows)
+  "((NAMES . KEYS) ...) for each row of the chart: NAMES the instrument
+names the row shows, KEYS its keys as written (\"o1\"), lowest first."
+  (map (lambda (m)
+         (cons (string-split-on (match:substring m 1) ", ")
+               (string-tokenize (match:substring m 2))))
+       (list-matches "\\(\"([a-z, ]+)\", \"([a-z0-9 ]+)\"\\)"
+                     (slurp keys-chart))))
+
+(define (string-split-on str sep)
+  "STR split at each SEP."
+  (let loop ((str str) (acc '()))
+    (let ((i (string-contains str sep)))
+      (if i
+          (loop (substring str (+ i (string-length sep)))
+                (cons (substring str 0 i) acc))
+          (reverse (cons str acc))))))
+
+(define (chart-palette)
+  "The colours of the chart's palette, as written."
+  (let ((m (string-match "#let palette = \\(([^)]*)\\)" (slurp keys-chart))))
+    (map (lambda (c) (match:substring c 1))
+         (list-matches "\"(#[0-9a-f]+)\"" (match:substring m 1)))))
+
+(define template-piece
+  (car (read-pieces-file (string-append examples-dir "/use-gong-kebyar.nts"))))
+
+(define selisir
+  (find (lambda (s) (eq? 'selisir (scale-name s)))
+        (piece-scales template-piece)))
+
+(define (written-keys instrument)
+  "INSTRUMENT's keys as the chart writes them: pitch display and octave."
+  (let ((pitches (scale-pitches (instrument-scale instrument))))
+    (map (lambda (n)
+           (string-append (pitch-display (list-ref pitches (note-pitch n)))
+                          (number->string (note-octave n))))
+         (vector->list (instrument-notes instrument)))))
+
+(define pitched-instruments
+  (filter (lambda (i) (scale-pitched? (instrument-scale i)))
+          (piece-instruments template-piece)))
+
+(test-equal "the keys chart has a row for each pitched instrument, once"
+  (sort (map (lambda (i) (symbol->string (instrument-name i)))
+             pitched-instruments)
+        string<?)
+  (sort (append-map car (chart-rows)) string<?))
+
+(for-each
+ (lambda (row)
+   (for-each
+    (lambda (name)
+      (test-equal (string-append "the keys chart gives " name "'s keys")
+        (written-keys (find (lambda (i)
+                              (string=? name (symbol->string (instrument-name i))))
+                            pitched-instruments))
+        (cdr row)))
+    (car row)))
+ (chart-rows))
+
+(test-equal "the keys chart colours selisir's pitches as pastel1 does"
+  (list-head (palette-colors 'pastel1) (length (scale-pitches selisir)))
+  (chart-palette))
+
 (test-end "manual")
 
 (exit (zero? (+ (test-runner-fail-count runner)
