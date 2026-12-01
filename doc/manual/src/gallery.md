@@ -35,7 +35,7 @@ The figures above show only the notes of two players. The last figure shows the 
 
 ![Four players on every kettle of the reyong](gallery/gambangan-excerpt_four-players.png)
 
-## Multiple instruments
+## Multiple instruments: Baris
 
 [[source code](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/baris.nts)]
 
@@ -64,3 +64,25 @@ When each instrument's notes, which never overlap, are drawn on a single row, it
 Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row. It also adds an annotation row under the _reyong_, which can hold comments, such as the syllables sung for the _reyong_'s repeated figure:
 
 ![Each instrument on one row with its notes' names, and the reyong's figures named](gallery/baris_collapsed.png)
+
+## Jaya Semara
+
+[[source code](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/jaya-semara.nts)]
+
+This example is one gong cycle of the _pangecet_ (the closing portion of the piece) of _Jaya Semara_, composed by I Wayan Beratha in 1964, after Lisa Gold's _Music in Bali_ (2005). The cycle is 16 pulses long, and its melody, which is 8 pulses long, is played twice.
+
+The first figure shows the melody once, on two instruments:
+
+- The _pokok_ is the core melody, played here by the _jublag_: _ding_, _dang_, _deng_ and _dong_, each held for two pulses. Each of the _jublag_'s notes shows its key number: _ding_ is key 1, _dong_ key 2, _deng_ key 3 and _dang_ key 5.
+- Above it, the two players of the _gangsa pemade_ play _norot_ (the "following" _kotekan_). For each note of the _pokok_, the two parts together play a two-pulse figure that keeps returning to that note, decorated with the key above it. Each figure reaches its note a pulse before the _jublag_ plays it.
+- The numbers in the row under the _gangsa_ name each figure after the _pokok_ note it goes with, using that note's key number on the _jublag_. So the row reads 1 5 3 2, matching the numbers in the _jublag_'s notes. Gold writes the same melody as 1 6 3 2, in cipher, a number notation borrowed from Java in which _dang_ is always 6. The numbers here are key numbers, not cipher.
+
+![The norot kotekan against the pokok](gallery/jaya-semara_kotekan.png)
+
+Next, the whole cycle for the whole ensemble. The _gangsa kantilan_ plays the _pemade_'s _norot_ an octave higher. The _ugal_ plays the _pokok_, with _dang_ an octave lower, and the _panyacah_ fills in between its notes. The _jegogan_ plays every other note of the _pokok_. At the bottom, the gong, the _kempur_ (P) and the _klentong_ (T) mark the cycle, and the _kempli_ (K) keeps the beat:
+
+![The full score](gallery/jaya-semara_full.png)
+
+Finally, the same cycle with each part on a single row:
+
+![Each part on one row, with its notes' names](gallery/jaya-semara_collapsed.png)

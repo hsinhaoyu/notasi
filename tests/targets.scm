@@ -213,10 +213,12 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
       (list status (get-output-string out) (get-output-string err)))))
 
 ;;; The targets: example name and its scores, as the targets name them.
-;;; Jaya Semara's kantilan score is iteration 7's (its acceptance test 1:
-;;; a kantilan part written with (octave 1 @polos)).
+;;; Jaya Semara's kantilan score, iteration 7's acceptance test 1 (a
+;;; kantilan part written with (octave 1 @polos)), was retired in
+;;; iteration 8: its `full' and `collapsed' scores print the kantilan's
+;;; parts instead (checked below).
 (define targets
-  '(("jaya-semara" (full kotekan collapsed kantilan))
+  '(("jaya-semara" (full kotekan collapsed))
     ("baris" (kendang-parts kendang-compact kendang-gong ensemble
               ensemble-compact collapsed))))
 
@@ -319,6 +321,28 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
              (svg-file? out))))
        scores)))
    targets))
+
+;;; ------------------------------------------------------------------
+;;; Jaya Semara's kantilan: the pemade's polos and sangsih an octave
+;;; higher, printed by `full' and `collapsed' (since iteration 8)
+
+(test-group "jaya-semara kantilan"
+  (let ((pc (read-example "jaya-semara")))
+    (test-assert "(jaya-semara reads)" (piece? pc))
+    (when pc
+      (test-equal "the kantilan's parts"
+        '(kantilan-polos kantilan-sangsih)
+        (part-names-on pc 'kantilan))
+      (for-each
+       (lambda (name)
+         (let ((score (piece-score pc name)))
+           (test-assert (format #f "~a prints both kantilan parts" name)
+             (and score
+                  (every (lambda (part)
+                           (any (lambda (g) (memq part (group-part-names g)))
+                                (score-groups score)))
+                         '(kantilan-polos kantilan-sangsih))))))
+       '(full collapsed)))))
 
 ;;; ------------------------------------------------------------------
 ;;; Baris's gongs: the gong and the kempur as two parts (gilak-2-split)

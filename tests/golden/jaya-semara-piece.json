@@ -7,8 +7,7 @@
   "info": {
     "composer": "I Wayan Beratha",
     "composition-year": "1964",
-    "source": "Lisa Gold, Music in Bali (2005): the gong pattern from activity 2.4 (p. 43); the jublag, jegogan and panyacah from activities 3.1 and 3.2 (pp. 56-58); the gangsa norot kotekan and the ugal from figure 3.1 (p. 61); the instruments' ranges from figure 2.7 (p. 40)",
-    "remarks": "Not notated: the reyong norot (described but not written out in the book), the alternation with nyog-cag kotekan, dynamics and tempo."
+    "source": "Lisa Gold, Music in Bali (2005)"
   },
   "colotomies": [
     {
@@ -258,51 +257,62 @@
       "name": "pokok",
       "instrument": "jublag",
       "short": "pokok",
-      "long": "Pokok: 1 6 3 2",
+      "long": "pokok",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 35
+        "line": 20
       }
     },
     {
       "name": "pokok-ugal",
       "instrument": "ugal",
       "short": "pokok",
-      "long": "Pokok: 1 6 3 2, low 6",
+      "long": "pokok",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 39
+        "line": 24
       }
     },
     {
       "name": "panyacah-fill",
       "instrument": "panyacah",
       "short": "fill",
-      "long": "Panyacah: 6 1 5 6 2 3 1 2",
+      "long": "fill",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 43
+        "line": 28
       }
     },
     {
       "name": "jegogan-pokok",
       "instrument": "jegogan",
       "short": "jegogan",
-      "long": "Jegogan: 6 2",
+      "long": "jegogan",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 48
+        "line": 32
       }
     },
     {
       "name": "polos-1",
       "instrument": "pemade",
       "short": "1",
-      "long": "Norot polos on 1",
+      "long": "1",
+      "annotation": null,
+      "source": {
+        "file": "examples/gallery/jaya-semara.nts",
+        "line": 52
+      }
+    },
+    {
+      "name": "polos-3",
+      "instrument": "pemade",
+      "short": "3",
+      "long": "3",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
@@ -310,10 +320,10 @@
       }
     },
     {
-      "name": "polos-3",
+      "name": "sangsih-1",
       "instrument": "pemade",
-      "short": "3",
-      "long": "Norot polos on 3",
+      "short": "1",
+      "long": "1",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
@@ -321,36 +331,25 @@
       }
     },
     {
-      "name": "sangsih-1",
-      "instrument": "pemade",
-      "short": "1",
-      "long": "Norot sangsih on 1",
-      "annotation": null,
-      "source": {
-        "file": "examples/gallery/jaya-semara.nts",
-        "line": 58
-      }
-    },
-    {
       "name": "polos",
       "instrument": "pemade",
       "short": "norot",
-      "long": "Norot kotekan, polos",
+      "long": "norot",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 66
+        "line": 64
       }
     },
     {
       "name": "sangsih",
       "instrument": "pemade",
       "short": "norot",
-      "long": "Norot kotekan, sangsih",
+      "long": "norot",
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 71
+        "line": 69
       }
     }
   ],
@@ -575,7 +574,7 @@
         {
           "pattern": "polos-1",
           "short": "1",
-          "long": "Norot polos on 1",
+          "long": "1",
           "annotation": null,
           "start": 1,
           "end": 3,
@@ -584,7 +583,7 @@
         {
           "pattern": "polos",
           "short": "norot",
-          "long": "Norot kotekan, polos",
+          "long": "norot",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -592,8 +591,8 @@
         },
         {
           "pattern": "polos-1",
-          "short": "6",
-          "long": "Norot polos on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 3,
           "end": 5,
@@ -602,7 +601,7 @@
         {
           "pattern": "polos-3",
           "short": "3",
-          "long": "Norot polos on 3",
+          "long": "3",
           "annotation": null,
           "start": 5,
           "end": 7,
@@ -611,7 +610,7 @@
         {
           "pattern": "polos-1",
           "short": "2",
-          "long": "Norot polos on 2",
+          "long": "1",
           "annotation": null,
           "start": 7,
           "end": 9,
@@ -620,7 +619,7 @@
         {
           "pattern": "polos-1",
           "short": "1",
-          "long": "Norot polos on 1",
+          "long": "1",
           "annotation": null,
           "start": 9,
           "end": 11,
@@ -629,7 +628,7 @@
         {
           "pattern": "polos",
           "short": "norot",
-          "long": "Norot kotekan, polos",
+          "long": "norot",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -637,8 +636,8 @@
         },
         {
           "pattern": "polos-1",
-          "short": "6",
-          "long": "Norot polos on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 11,
           "end": 13,
@@ -647,7 +646,7 @@
         {
           "pattern": "polos-3",
           "short": "3",
-          "long": "Norot polos on 3",
+          "long": "3",
           "annotation": null,
           "start": 13,
           "end": 15,
@@ -656,7 +655,7 @@
         {
           "pattern": "polos-1",
           "short": "2",
-          "long": "Norot polos on 2",
+          "long": "1",
           "annotation": null,
           "start": 15,
           "end": 17,
@@ -889,7 +888,7 @@
         {
           "pattern": "sangsih-1",
           "short": "1",
-          "long": "Norot sangsih on 1",
+          "long": "1",
           "annotation": null,
           "start": 1,
           "end": 3,
@@ -898,7 +897,7 @@
         {
           "pattern": "sangsih",
           "short": "norot",
-          "long": "Norot kotekan, sangsih",
+          "long": "norot",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -906,8 +905,8 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "6",
-          "long": "Norot sangsih on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 3,
           "end": 5,
@@ -916,7 +915,7 @@
         {
           "pattern": "sangsih-1",
           "short": "3",
-          "long": "Norot sangsih on 3",
+          "long": "1",
           "annotation": null,
           "start": 5,
           "end": 7,
@@ -925,7 +924,7 @@
         {
           "pattern": "sangsih-1",
           "short": "2",
-          "long": "Norot sangsih on 2",
+          "long": "1",
           "annotation": null,
           "start": 7,
           "end": 9,
@@ -934,7 +933,7 @@
         {
           "pattern": "sangsih-1",
           "short": "1",
-          "long": "Norot sangsih on 1",
+          "long": "1",
           "annotation": null,
           "start": 9,
           "end": 11,
@@ -943,7 +942,7 @@
         {
           "pattern": "sangsih",
           "short": "norot",
-          "long": "Norot kotekan, sangsih",
+          "long": "norot",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -951,8 +950,8 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "6",
-          "long": "Norot sangsih on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 11,
           "end": 13,
@@ -961,7 +960,7 @@
         {
           "pattern": "sangsih-1",
           "short": "3",
-          "long": "Norot sangsih on 3",
+          "long": "1",
           "annotation": null,
           "start": 13,
           "end": 15,
@@ -970,7 +969,7 @@
         {
           "pattern": "sangsih-1",
           "short": "2",
-          "long": "Norot sangsih on 2",
+          "long": "1",
           "annotation": null,
           "start": 15,
           "end": 17,
@@ -1038,7 +1037,7 @@
         {
           "pattern": "pokok-ugal",
           "short": "pokok",
-          "long": "Pokok: 1 6 3 2, low 6",
+          "long": "pokok",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -1047,7 +1046,7 @@
         {
           "pattern": "pokok-ugal",
           "short": "pokok",
-          "long": "Pokok: 1 6 3 2, low 6",
+          "long": "pokok",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -1155,7 +1154,7 @@
         {
           "pattern": "panyacah-fill",
           "short": "fill",
-          "long": "Panyacah: 6 1 5 6 2 3 1 2",
+          "long": "fill",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -1164,7 +1163,7 @@
         {
           "pattern": "panyacah-fill",
           "short": "fill",
-          "long": "Panyacah: 6 1 5 6 2 3 1 2",
+          "long": "fill",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -1232,7 +1231,7 @@
         {
           "pattern": "pokok",
           "short": "pokok",
-          "long": "Pokok: 1 6 3 2",
+          "long": "pokok",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -1241,7 +1240,7 @@
         {
           "pattern": "pokok",
           "short": "pokok",
-          "long": "Pokok: 1 6 3 2",
+          "long": "pokok",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -1289,7 +1288,7 @@
         {
           "pattern": "jegogan-pokok",
           "short": "jegogan",
-          "long": "Jegogan: 6 2",
+          "long": "jegogan",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -1298,7 +1297,7 @@
         {
           "pattern": "jegogan-pokok",
           "short": "jegogan",
-          "long": "Jegogan: 6 2",
+          "long": "jegogan",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -1531,7 +1530,7 @@
         {
           "pattern": "polos-1",
           "short": "1",
-          "long": "Norot polos on 1",
+          "long": "1",
           "annotation": null,
           "start": 1,
           "end": 3,
@@ -1540,7 +1539,7 @@
         {
           "pattern": "polos",
           "short": "norot",
-          "long": "Norot kotekan, polos",
+          "long": "norot",
           "annotation": null,
           "start": 1,
           "end": 9,
@@ -1548,8 +1547,8 @@
         },
         {
           "pattern": "polos-1",
-          "short": "6",
-          "long": "Norot polos on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 3,
           "end": 5,
@@ -1558,7 +1557,7 @@
         {
           "pattern": "polos-3",
           "short": "3",
-          "long": "Norot polos on 3",
+          "long": "3",
           "annotation": null,
           "start": 5,
           "end": 7,
@@ -1567,7 +1566,7 @@
         {
           "pattern": "polos-1",
           "short": "2",
-          "long": "Norot polos on 2",
+          "long": "1",
           "annotation": null,
           "start": 7,
           "end": 9,
@@ -1576,7 +1575,7 @@
         {
           "pattern": "polos-1",
           "short": "1",
-          "long": "Norot polos on 1",
+          "long": "1",
           "annotation": null,
           "start": 9,
           "end": 11,
@@ -1585,7 +1584,7 @@
         {
           "pattern": "polos",
           "short": "norot",
-          "long": "Norot kotekan, polos",
+          "long": "norot",
           "annotation": null,
           "start": 9,
           "end": 17,
@@ -1593,8 +1592,8 @@
         },
         {
           "pattern": "polos-1",
-          "short": "6",
-          "long": "Norot polos on 6",
+          "short": "5",
+          "long": "1",
           "annotation": null,
           "start": 11,
           "end": 13,
@@ -1603,7 +1602,7 @@
         {
           "pattern": "polos-3",
           "short": "3",
-          "long": "Norot polos on 3",
+          "long": "3",
           "annotation": null,
           "start": 13,
           "end": 15,
@@ -1612,7 +1611,7 @@
         {
           "pattern": "polos-1",
           "short": "2",
-          "long": "Norot polos on 2",
+          "long": "1",
           "annotation": null,
           "start": 15,
           "end": 17,
@@ -1623,6 +1622,320 @@
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
         "line": 95
+      }
+    },
+    {
+      "name": "kantilan-sangsih",
+      "instrument": "kantilan",
+      "origin": "written",
+      "events": [
+        {
+          "start": "1/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "3/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "5/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "3/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "7/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "9/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "11/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "13/4",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "7/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "15/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "17/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "19/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "21/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "11/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "23/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "25/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "27/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "29/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "15/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "31/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "33/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "35/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "37/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "19/2",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "39/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "41/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "43/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "45/4",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "23/2",
+          "dur": "1/4",
+          "notes": ["dang3"]
+        },
+        {
+          "start": "47/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "49/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "51/4",
+          "dur": "1/4",
+          "notes": ["ding4"]
+        },
+        {
+          "start": "53/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "27/2",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "55/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "57/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "59/4",
+          "dur": "1/4",
+          "notes": ["dung4"]
+        },
+        {
+          "start": "61/4",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "31/2",
+          "dur": "1/4",
+          "notes": ["dong4"]
+        },
+        {
+          "start": "63/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "65/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        },
+        {
+          "start": "67/4",
+          "dur": "1/4",
+          "notes": ["deng4"]
+        }
+      ],
+      "spans": [
+        {
+          "pattern": "sangsih-1",
+          "short": "1",
+          "long": "1",
+          "annotation": null,
+          "start": 1,
+          "end": 3,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih",
+          "short": "norot",
+          "long": "norot",
+          "annotation": null,
+          "start": 1,
+          "end": 9,
+          "depth": 0
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "5",
+          "long": "1",
+          "annotation": null,
+          "start": 3,
+          "end": 5,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "3",
+          "long": "1",
+          "annotation": null,
+          "start": 5,
+          "end": 7,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "2",
+          "long": "1",
+          "annotation": null,
+          "start": 7,
+          "end": 9,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "1",
+          "long": "1",
+          "annotation": null,
+          "start": 9,
+          "end": 11,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih",
+          "short": "norot",
+          "long": "norot",
+          "annotation": null,
+          "start": 9,
+          "end": 17,
+          "depth": 0
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "5",
+          "long": "1",
+          "annotation": null,
+          "start": 11,
+          "end": 13,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "3",
+          "long": "1",
+          "annotation": null,
+          "start": 13,
+          "end": 15,
+          "depth": 1
+        },
+        {
+          "pattern": "sangsih-1",
+          "short": "2",
+          "long": "1",
+          "annotation": null,
+          "start": 15,
+          "end": 17,
+          "depth": 1
+        }
+      ],
+      "texts": [],
+      "source": {
+        "file": "examples/gallery/jaya-semara.nts",
+        "line": 96
       }
     },
     {
@@ -1767,7 +2080,7 @@
       "name": "full",
       "title": "Jaya Semara: pangecet",
       "subtitle": null,
-      "caption": null,
+      "caption": "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005).",
       "from": 0,
       "to": 17,
       "system_length": null,
@@ -1782,6 +2095,44 @@
       "cell_width": "2em",
       "cell_height": "2em",
       "groups": [
+        {
+          "label": "Gangsa kantilan",
+          "short": "Kan.",
+          "subtitle": "norot",
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "kantilan-polos",
+              "label": "kantilan-polos",
+              "show_duration": true
+            },
+            {
+              "part": "kantilan-sangsih",
+              "label": "kantilan-sangsih",
+              "show_duration": true
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/jaya-semara.nts",
+            "line": 104
+          }
+        },
         {
           "label": "Gangsa pemade",
           "short": "Pem.",
@@ -1817,7 +2168,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 106
+            "line": 105
           }
         },
         {
@@ -1850,7 +2201,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 107
+            "line": 106
           }
         },
         {
@@ -1883,7 +2234,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 108
+            "line": 107
           }
         },
         {
@@ -1916,7 +2267,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 109
+            "line": 108
           }
         },
         {
@@ -1949,7 +2300,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 110
+            "line": 109
           }
         },
         {
@@ -1987,20 +2338,20 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 111
+            "line": 110
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 104
+        "line": 101
       }
     },
     {
       "name": "kotekan",
       "title": "Norot kotekan against the pokok",
       "subtitle": null,
-      "caption": null,
+      "caption": "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005).",
       "from": 1,
       "to": 9,
       "system_length": null,
@@ -2057,7 +2408,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 118
+            "line": 120
           }
         },
         {
@@ -2073,7 +2424,7 @@
               "show_duration": true
             }
           ],
-          "note_label": "none",
+          "note_label": "key-number",
           "note_label_octave": true,
           "fill": "colour",
           "holds": "none",
@@ -2090,13 +2441,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 121
+            "line": 123
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 116
+        "line": 117
       }
     },
     {
@@ -2118,6 +2469,72 @@
       "cell_width": "2em",
       "cell_height": "2em",
       "groups": [
+        {
+          "label": "Kantilan - Sangsih",
+          "short": "Kantilan - Sangsih",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "compact",
+          "members": [
+            {
+              "part": "kantilan-sangsih",
+              "label": "kantilan-sangsih",
+              "show_duration": true
+            }
+          ],
+          "note_label": "pitch-display-name",
+          "note_label_octave": false,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/jaya-semara.nts",
+            "line": 133
+          }
+        },
+        {
+          "label": "Kantilan - Polos",
+          "short": "Kantilan - Polos",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "compact",
+          "members": [
+            {
+              "part": "kantilan-polos",
+              "label": "kantilan-polos",
+              "show_duration": true
+            }
+          ],
+          "note_label": "pitch-display-name",
+          "note_label_octave": false,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/jaya-semara.nts",
+            "line": 134
+          }
+        },
         {
           "label": "Gangsa - Sangsih",
           "short": "Gangsa - Sangsih",
@@ -2148,7 +2565,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 130
+            "line": 135
           }
         },
         {
@@ -2168,14 +2585,7 @@
           "note_label_octave": false,
           "fill": "colour",
           "holds": "none",
-          "annotation": {
-            "part": "polos",
-            "position": "below",
-            "align": "left",
-            "level": 1,
-            "text": "short",
-            "label": null
-          },
+          "annotation": null,
           "keys": "used",
           "row_label_octave": true,
           "key_numbers": false,
@@ -2188,7 +2598,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 131
+            "line": 136
           }
         },
         {
@@ -2221,7 +2631,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 134
+            "line": 137
           }
         },
         {
@@ -2254,7 +2664,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 136
+            "line": 138
           }
         },
         {
@@ -2287,7 +2697,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 137
+            "line": 139
           }
         },
         {
@@ -2325,109 +2735,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 138
+            "line": 140
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 128
-      }
-    },
-    {
-      "name": "kantilan",
-      "title": "Kantilan: the polos an octave higher",
-      "subtitle": null,
-      "caption": null,
-      "from": 1,
-      "to": 9,
-      "system_length": null,
-      "breaks": [],
-      "cycle_numbers": false,
-      "pulse_numbers": true,
-      "numbering": "gong-last",
-      "background": "grid",
-      "cycle_label": "Cycle",
-      "pulse_label": "Pulse",
-      "font_size": null,
-      "cell_width": "2em",
-      "cell_height": "2em",
-      "groups": [
-        {
-          "label": "Gangsa kantilan",
-          "short": "Gangsa kantilan",
-          "subtitle": null,
-          "labels": "long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "kantilan-polos",
-              "label": "kantilan-polos",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/jaya-semara.nts",
-            "line": 144
-          }
-        },
-        {
-          "label": "Gangsa pemade",
-          "short": "Gangsa pemade",
-          "subtitle": null,
-          "labels": "long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "polos",
-              "label": "polos",
-              "show_duration": true
-            },
-            {
-              "part": "sangsih",
-              "label": "sangsih",
-              "show_duration": true
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/jaya-semara.nts",
-            "line": 145
-          }
-        }
-      ],
-      "source": {
-        "file": "examples/gallery/jaya-semara.nts",
-        "line": 142
+        "line": 131
       }
     }
   ]

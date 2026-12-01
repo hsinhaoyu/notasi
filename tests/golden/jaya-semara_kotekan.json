@@ -345,7 +345,7 @@
               {
                 "start": 8,
                 "dur": 8,
-                "text": "6",
+                "text": "5",
                 "align": "left",
                 "continued": false
               },
@@ -382,7 +382,7 @@
                   "start": 0,
                   "dur": 4,
                   "row": 2,
-                  "text": null,
+                  "text": "2",
                   "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": true
@@ -391,7 +391,7 @@
                   "start": 4,
                   "dur": 8,
                   "row": 3,
-                  "text": null,
+                  "text": "1",
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
@@ -400,7 +400,7 @@
                   "start": 12,
                   "dur": 8,
                   "row": 0,
-                  "text": null,
+                  "text": "5",
                   "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
@@ -409,7 +409,7 @@
                   "start": 20,
                   "dur": 8,
                   "row": 1,
-                  "text": null,
+                  "text": "3",
                   "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
@@ -418,7 +418,7 @@
                   "start": 28,
                   "dur": 4,
                   "row": 2,
-                  "text": null,
+                  "text": "2",
                   "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": false
@@ -433,5 +433,5 @@
       ]
     }
   ],
-  "caption": null
+  "caption": "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005)."
 }
