@@ -369,7 +369,9 @@ about how it is played or printed. It has no options.
   redefines the strokes. The template defines the common colotomies
   (ADR 0046), `gilak` (8 pulses: gong
   lanang on 4, kempur on 5 and 7, gong on 8) and `gilak-2` (the same with
-  the gong on 4 instead of the gong lanang, as Baris uses); a piece names one
+  the gong on 4 instead of the gong lanang; Baris defines its own copy of
+  it, `gilak-2-split`, with the gong and the kempur as two parts, so its
+  scores can mark them apart); a piece names one
   with `:colotomy` and writes no `colotomy` form, or defines its own,
   or replaces the template's with one of the same name.
 

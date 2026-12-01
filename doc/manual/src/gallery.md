@@ -35,3 +35,32 @@ The figures above show only the notes of two players. The last figure shows the 
 
 ![Four players on every kettle of the reyong](gallery/gambangan-excerpt_four-players.png)
 
+## Baris
+
+[[source code](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/baris.nts)]
+
+One gong cycle of _gilak_, the music of the _Baris_ warrior dance, after Michael Tenzer's _Balinese Gamelan Music_ (3rd edition, 2011). The first three figures show only the drums. Each figure begins with the gong stroke that ends the cycle before.
+
+The two drums, _kendang lanang_ and _kendang wadon_, each have a row for each hand, with the strokes' names only. The _kempli_ keeps the beat, and the beats are numbered as Tenzer numbers them, from the gong:
+
+![The two kendang, a row for each hand, with the kempli](gallery/baris_kendang-parts.png)
+
+The same drumming with each drum on one row. The left hand's strokes are outlined in blue and the right hand's in orange:
+
+![Each kendang on one row, the hands outlined in blue and orange](gallery/baris_kendang-compact.png)
+
+As above, with the gong (outlined in red) and the _kempur_ (outlined in green) on one row:
+
+![The kendang with the gong and kempur, each outlined in its own colour](gallery/baris_kendang-gong.png)
+
+The whole ensemble in colour, with a row for each key or stroke:
+
+![The whole ensemble, a row for each key or stroke](gallery/baris_ensemble.png)
+
+The whole ensemble again, each instrument on one row. The gongs and the _kempli_ are labelled G, P and K, and the drum strokes L and R, by the hand that plays them:
+
+![The whole ensemble, each instrument on one row](gallery/baris_ensemble-compact.png)
+
+Each instrument on one row, with its notes' names. The _reyong_ has a row for each kettle, with a dot on the _sangsih_'s notes, and the _polos_'s three-against-four figures are named below it. The drum hands and the gongs are outlined as above:
+
+![Each instrument on one row with its notes' names, and the reyong's figures named](gallery/baris_collapsed.png)
