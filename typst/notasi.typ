@@ -96,6 +96,24 @@
 
 // The line at the left of a column, as the figure's `lines' says
 // (ADR 0037): thin at a pulse, heavier at the start of a gong cycle.
+// The space between a group's label and the key-number and row-label
+// columns.
+#let _label-inset = 10pt
+
+// The height of GROUP, in rows: its rows and its annotation row.
+#let _group-height(g) = g.rows.len() + if g.at("annotation", default: none) == none { 0 } else { 1 }
+
+// A group's label and subtitle, as the label column shows them.
+#let _group-label(g) = {
+  text(size: 1.1em, g.label)
+  if g.subtitle != none {
+    // A one-row group has no room for a second line: the
+    // subtitle follows the label on the same line.
+    if _group-height(g) > 1 { linebreak() } else { h(0.5em) }
+    text(fill: luma(110), style: "italic", g.subtitle)
+  }
+}
+
 #let _line(kind) = if kind == "cycle" {
   (left: 1pt + luma(90))
 } else if kind == "pulse" {
@@ -107,7 +125,7 @@
 // on top. A single grid can't do both: a note spanning several columns
 // would cover the lines under it. The template does no counting: every
 // number and line comes from the figure (ADRs 0036, 0043).
-#let _system(data, sys) = {
+#let _system(data, sys, label-width) = {
   let sizes = data.sizes
   // Columns: 0 group label, 1 key numbers, 2 row labels, then the grid
   // (ADR 0047).
@@ -166,15 +184,8 @@
     cells.push(grid.hline(y: row, stroke: 0.8pt + luma(120)))
     if height > 0 {
       cells.push(grid.cell(x: 0, y: row, rowspan: height,
-        align: horizon + left, inset: (right: 10pt), {
-          text(size: 1.1em, g.label)
-          if g.subtitle != none {
-            // A one-row group has no room for a second line: the
-            // subtitle follows the label on the same line.
-            if height > 1 { linebreak() } else { h(0.5em) }
-            text(fill: luma(110), style: "italic", g.subtitle)
-          }
-        }))
+        align: horizon + left, inset: (right: _label-inset),
+        _group-label(g)))
     }
     if rows.len() > 0 {
       for (i, l) in rows.enumerate() {
@@ -238,7 +249,7 @@
   }
   let rows-count = calc.max(row, 1)
 
-  let cols = ((_len(sizes.label_width),
+  let cols = ((label-width,
                _len(sizes.at("key_width", default: "0em")),
                _len(sizes.row_label_width))
     + (_len(sizes.cell_width),) * sys.steps)
@@ -277,6 +288,15 @@
 /// Draw DATA, the figure laid out by notasi: its systems stacked, 1em
 /// apart. Returns content; title, subtitle, caption and numbering are
 /// the caller's.
-#let score(data) = {
-  data.systems.map(sys => _system(data, sys)).join(v(1em))
+///
+/// The label column is as wide as the figure's `label_width`, or as its
+/// widest group label measured in the font in use, whichever is wider:
+/// notasi estimates the width from the number of characters, and a
+/// wider font than it expects would otherwise wrap a label.
+#let score(data) = context {
+  let labels = data.systems.map(sys => sys.groups
+    .filter(g => _group-height(g) > 0)
+    .map(g => measure(_group-label(g)).width + _label-inset)).flatten()
+  let label-width = calc.max(_len(data.sizes.label_width).to-absolute(), ..labels)
+  data.systems.map(sys => _system(data, sys, label-width)).join(v(1em))
 }

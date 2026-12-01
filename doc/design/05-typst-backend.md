@@ -437,7 +437,11 @@ changing the above:
   group's `row_lines` is true, a thin line (`0.5pt`, `luma(170)`, like
   a pulse line) runs between each two of its rows.
 - **Columns** (**Implemented**, ADR 0047): `label_width`, then `key_width` (key
-  numbers), then `lane_width` (row labels), then the grid. A key number
+  numbers), then `lane_width` (row labels), then the grid. The label
+  column is as wide as `label_width` or as the widest group label with
+  its subtitle, measured in the font in use, whichever is wider, the
+  same for every system (ADR 0080, **Implemented**), so a font wider
+  than the layout's estimate doesn't wrap a label. A key number
   is right-aligned in its column, the same size as a row label, in a
   lighter grey (`luma(170)`, judged by eye); a group whose
   `key_numbers` is `null` leaves the column empty. A column of width

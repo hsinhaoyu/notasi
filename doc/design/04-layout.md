@@ -372,7 +372,9 @@ text. `dark2` gives strong colours with mostly white text.
   note layers in Typst must use identical fixed column widths (see 05).
   They are estimated from the number of characters, for the whole
   figure (all systems):
-  - `label_width` (group labels and subtitles): 0.6em × the longest
+  - `label_width` (group labels and subtitles), the label column's
+    least width: the template widens the column to its widest group
+    label, measured in the font in use (ADR 0080). 0.6em × the longest
     label or subtitle printed (long or short, as each system prints
     it) + 1.5em. A group of one row prints its subtitle after its label
     (05), so there the subtitle counts as the longer of its labels, two
