@@ -35,32 +35,32 @@ The figures above show only the notes of two players. The last figure shows the 
 
 ![Four players on every kettle of the reyong](gallery/gambangan-excerpt_four-players.png)
 
-## Baris
+## Multiple instruments
 
 [[source code](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/baris.nts)]
 
-One gong cycle of _gilak_, the music of the _Baris_ warrior dance, after Michael Tenzer's _Balinese Gamelan Music_ (3rd edition, 2011). The first three figures show only the drums. Each figure begins with the gong stroke that ends the cycle before.
+This example is one complete gong cycle of the music for _Baris_, a warrior dance, after Michael Tenzer's _Balinese Gamelan Music_ (3rd edition, 2011).
 
-The two drums, _kendang lanang_ and _kendang wadon_, each have a row for each hand, with the strokes' names only. The _kempli_ keeps the beat, and the beats are numbered as Tenzer numbers them, from the gong:
+We first look at the two _kendang_ (drums). They are not pitched instruments, so their sounds are written as syllables: _pak_ and _dug_ on the _kendang lanang_, _kap_ and _dag_ on the _kendang wadon_. _Pak_ and _kap_ are played with the left hand, and _dug_ and _dag_ with a mallet in the right hand. In the figure below, each drum has a row for each hand, showing the strokes' names only. The _kempli_ keeps the beat:
 
 ![The two kendang, a row for each hand, with the kempli](gallery/baris_kendang-parts.png)
 
-The same drumming with each drum on one row. The left hand's strokes are outlined in blue and the right hand's in orange:
+Below is a compact view, with each drum on one row. The left hand's strokes are outlined in blue, and the right hand's in orange:
 
 ![Each kendang on one row, the hands outlined in blue and orange](gallery/baris_kendang-compact.png)
 
-As above, with the gong (outlined in red) and the _kempur_ (outlined in green) on one row:
+The next figure adds the gong (outlined in red) and the _kempur_ (outlined in green), on one row:
 
 ![The kendang with the gong and kempur, each outlined in its own colour](gallery/baris_kendang-gong.png)
 
-The whole ensemble in colour, with a row for each key or stroke:
+Now the whole ensemble:
 
 ![The whole ensemble, a row for each key or stroke](gallery/baris_ensemble.png)
 
-The whole ensemble again, each instrument on one row. The gongs and the _kempli_ are labelled G, P and K, and the drum strokes L and R, by the hand that plays them:
+When each instrument's notes, which never overlap, are drawn on a single row, it is easier to see that the pitched instruments tend to play the same pitch when the gong sounds:
 
 ![The whole ensemble, each instrument on one row](gallery/baris_ensemble-compact.png)
 
-Each instrument on one row, with its notes' names. The _reyong_ has a row for each kettle, with a dot on the _sangsih_'s notes, and the _polos_'s three-against-four figures are named below it. The drum hands and the gongs are outlined as above:
+Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row:
 
 ![Each instrument on one row with its notes' names, and the reyong's figures named](gallery/baris_collapsed.png)

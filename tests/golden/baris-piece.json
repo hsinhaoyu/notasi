@@ -1380,7 +1380,7 @@
   "scores": [
     {
       "name": "kendang-parts",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Kendang",
       "subtitle": null,
       "caption": "Kendang parts for Baris. Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -1427,7 +1427,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 75
+            "line": 76
           }
         },
         {
@@ -1465,7 +1465,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 76
+            "line": 77
           }
         },
         {
@@ -1503,7 +1503,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 78
+            "line": 79
           }
         }
       ],
@@ -1514,7 +1514,7 @@
     },
     {
       "name": "kendang-compact",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Kendang",
       "subtitle": null,
       "caption": "Kendang parts for Baris. Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -1561,7 +1561,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 89
+            "line": 91
           }
         },
         {
@@ -1616,7 +1616,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 90
+            "line": 92
           }
         },
         {
@@ -1671,18 +1671,18 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 93
+            "line": 95
           }
         }
       ],
       "source": {
         "file": "examples/gallery/baris.nts",
-        "line": 81
+        "line": 82
       }
     },
     {
       "name": "kendang-gong",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Kendang and gongs",
       "subtitle": null,
       "caption": "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -1729,7 +1729,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 105
+            "line": 108
           }
         },
         {
@@ -1784,7 +1784,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 106
+            "line": 109
           }
         },
         {
@@ -1839,7 +1839,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 109
+            "line": 112
           }
         },
         {
@@ -1894,18 +1894,18 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 112
+            "line": 115
           }
         }
       ],
       "source": {
         "file": "examples/gallery/baris.nts",
-        "line": 97
+        "line": 99
       }
     },
     {
       "name": "ensemble",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Ensemble",
       "subtitle": null,
       "caption": "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -1937,138 +1937,6 @@
             {
               "part": "sangsih",
               "label": "sangsih",
-              "show_duration": false
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/baris.nts",
-            "line": 118
-          }
-        },
-        {
-          "label": "Gangsa-1",
-          "short": "Gangsa-1",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "pemade-1",
-              "label": "pemade-1",
-              "show_duration": false
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/baris.nts",
-            "line": 119
-          }
-        },
-        {
-          "label": "Gangsa-2",
-          "short": "Gangsa-2",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "pemade-2",
-              "label": "pemade-2",
-              "show_duration": false
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/baris.nts",
-            "line": 120
-          }
-        },
-        {
-          "label": "Ugal",
-          "short": "Ugal",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "ugal",
-              "label": "ugal",
-              "show_duration": false
-            }
-          ],
-          "note_label": "none",
-          "note_label_octave": true,
-          "fill": "colour",
-          "holds": "none",
-          "annotation": null,
-          "keys": "used",
-          "row_label_octave": true,
-          "key_numbers": false,
-          "row_labels": "pitch-display-name",
-          "display": [],
-          "part_marker": [],
-          "scheme": "by-pitch",
-          "palette": "pastel1",
-          "colors": [],
-          "background": "grid",
-          "source": {
-            "file": "examples/gallery/baris.nts",
-            "line": 121
-          }
-        },
-        {
-          "label": "Calung",
-          "short": "Calung",
-          "subtitle": null,
-          "labels": "first-long",
-          "rows": "notes",
-          "members": [
-            {
-              "part": "calung",
-              "label": "calung",
               "show_duration": false
             }
           ],
@@ -2093,6 +1961,138 @@
           }
         },
         {
+          "label": "Gangsa-1",
+          "short": "Gangsa-1",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "pemade-1",
+              "label": "pemade-1",
+              "show_duration": false
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/baris.nts",
+            "line": 123
+          }
+        },
+        {
+          "label": "Gangsa-2",
+          "short": "Gangsa-2",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "pemade-2",
+              "label": "pemade-2",
+              "show_duration": false
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/baris.nts",
+            "line": 124
+          }
+        },
+        {
+          "label": "Ugal",
+          "short": "Ugal",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "ugal",
+              "label": "ugal",
+              "show_duration": false
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/baris.nts",
+            "line": 125
+          }
+        },
+        {
+          "label": "Calung",
+          "short": "Calung",
+          "subtitle": null,
+          "labels": "first-long",
+          "rows": "notes",
+          "members": [
+            {
+              "part": "calung",
+              "label": "calung",
+              "show_duration": false
+            }
+          ],
+          "note_label": "none",
+          "note_label_octave": true,
+          "fill": "colour",
+          "holds": "none",
+          "annotation": null,
+          "keys": "used",
+          "row_label_octave": true,
+          "key_numbers": false,
+          "row_labels": "pitch-display-name",
+          "display": [],
+          "part_marker": [],
+          "scheme": "by-pitch",
+          "palette": "pastel1",
+          "colors": [],
+          "background": "grid",
+          "source": {
+            "file": "examples/gallery/baris.nts",
+            "line": 126
+          }
+        },
+        {
           "label": "Jegogan",
           "short": "Jegogan",
           "subtitle": null,
@@ -2122,7 +2122,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 123
+            "line": 127
           }
         },
         {
@@ -2165,7 +2165,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 124
+            "line": 128
           }
         },
         {
@@ -2203,7 +2203,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 125
+            "line": 129
           }
         },
         {
@@ -2241,18 +2241,18 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 126
+            "line": 130
           }
         }
       ],
       "source": {
         "file": "examples/gallery/baris.nts",
-        "line": 116
+        "line": 119
       }
     },
     {
       "name": "ensemble-compact",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Ensemble",
       "subtitle": null,
       "caption": "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -2304,7 +2304,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 130
+            "line": 135
           }
         },
         {
@@ -2337,7 +2337,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 131
+            "line": 136
           }
         },
         {
@@ -2370,7 +2370,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 132
+            "line": 137
           }
         },
         {
@@ -2403,7 +2403,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 133
+            "line": 138
           }
         },
         {
@@ -2436,7 +2436,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 134
+            "line": 139
           }
         },
         {
@@ -2469,7 +2469,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 135
+            "line": 140
           }
         },
         {
@@ -2512,7 +2512,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 136
+            "line": 141
           }
         },
         {
@@ -2559,7 +2559,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 137
+            "line": 142
           }
         },
         {
@@ -2606,18 +2606,18 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 140
+            "line": 145
           }
         }
       ],
       "source": {
         "file": "examples/gallery/baris.nts",
-        "line": 128
+        "line": 132
       }
     },
     {
       "name": "collapsed",
-      "title": "Baris (excerpt)",
+      "title": "Baris (excerpt) - Ensemble",
       "subtitle": null,
       "caption": "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)",
       "from": 0,
@@ -2685,7 +2685,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 146
+            "line": 152
           }
         },
         {
@@ -2718,7 +2718,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 150
+            "line": 156
           }
         },
         {
@@ -2751,7 +2751,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 151
+            "line": 157
           }
         },
         {
@@ -2784,7 +2784,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 152
+            "line": 158
           }
         },
         {
@@ -2817,7 +2817,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 153
+            "line": 159
           }
         },
         {
@@ -2850,7 +2850,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 154
+            "line": 160
           }
         },
         {
@@ -2910,7 +2910,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 155
+            "line": 161
           }
         },
         {
@@ -2965,7 +2965,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 158
+            "line": 164
           }
         },
         {
@@ -3020,13 +3020,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/baris.nts",
-            "line": 161
+            "line": 167
           }
         }
       ],
       "source": {
         "file": "examples/gallery/baris.nts",
-        "line": 144
+        "line": 149
       }
     }
   ]

@@ -64,6 +64,7 @@
   dag - - - | dag - - - | - - dag - | - - - - |  dag - dag - ||)
 
 (score kendang-parts
+  :title "Baris (excerpt) - Kendang"
   :fill none
   :note-label pitch-display-name
   :note-label-octave no
@@ -79,6 +80,7 @@
     (wadon-lh :label "LH") (wadon-rh :label "RH")))
 
 (score kendang-compact
+  :title "Baris (excerpt) - Kendang"
   :note-label pitch-display-name
   :note-label-octave no
   :numbering gong-first
@@ -95,6 +97,7 @@
     wadon-lh wadon-rh))
 
 (score kendang-gong
+  :title "Baris (excerpt) - Kendang and gongs"
   :note-label pitch-display-name
   :note-label-octave no
   :numbering gong-first
@@ -113,7 +116,8 @@
       :part-marker ((wadon-lh :border "#1f78b4") (wadon-rh :border "#ff7f00"))
     wadon-lh wadon-rh))
 
-(score ensemble :show-duration no
+(score ensemble
+  :title "Baris (excerpt) - Ensemble" :show-duration no
   :caption "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)"
   (group "Reyong" :subtitle "polos, sangsih"  polos sangsih)
   (group "Gangsa-1"  pemade-1)
@@ -125,7 +129,8 @@
   (group "Kendang lanang"  lanang-lh lanang-rh)
   (group "Kendang wadon"  wadon-lh wadon-rh))
 
-(score ensemble-compact :show-duration no :rows compact
+(score ensemble-compact
+  :title "Baris (excerpt) - Ensemble" :show-duration no :rows compact
   :caption "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)"
   (group "Reyong" :subtitle "polos, sangsih"  polos sangsih)
   (group "Gangsa-1"  pemade-1)
@@ -141,7 +146,8 @@
       :display ((kap "L") (dag "R"))
     wadon-lh wadon-rh))
 
-(score collapsed :note-label pitch-display-name :note-label-octave no :rows compact
+(score collapsed
+  :title "Baris (excerpt) - Ensemble" :note-label pitch-display-name :note-label-octave no :rows compact
   :caption "Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)"
   (group "Reyong" :subtitle "polos, sangsih" :rows notes :note-label none
       :annotation-part polos :annotation-text long
