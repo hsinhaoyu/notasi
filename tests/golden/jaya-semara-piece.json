@@ -19,7 +19,7 @@
       "parts": ["gong"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 56
+        "line": 41
       }
     }
   ],
@@ -61,7 +61,7 @@
       ],
       "source": {
         "file": "./templates/selisir.nts",
-        "line": 5
+        "line": 1
       }
     },
     {
@@ -77,7 +77,7 @@
       ],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 10
+        "line": 5
       }
     },
     {
@@ -111,7 +111,7 @@
       ],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 11
+        "line": 6
       }
     },
     {
@@ -139,7 +139,7 @@
       ],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 12
+        "line": 7
       }
     }
   ],
@@ -150,7 +150,7 @@
       "keys": ["ding1", "dong1", "deng1", "dung1", "dang1"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 16
+        "line": 11
       }
     },
     {
@@ -159,7 +159,7 @@
       "keys": ["ding2", "dong2", "deng2", "dung2", "dang2"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 17
+        "line": 12
       }
     },
     {
@@ -168,7 +168,7 @@
       "keys": ["ding2", "dong2", "deng2", "dung2", "dang2"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 18
+        "line": 13
       }
     },
     {
@@ -177,7 +177,7 @@
       "keys": ["ding3", "dong3", "deng3", "dung3", "dang3"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 19
+        "line": 14
       }
     },
     {
@@ -186,7 +186,7 @@
       "keys": ["dong1", "deng1", "dung1", "dang1", "ding2", "dong2", "deng2", "dung2", "dang2", "ding3"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 20
+        "line": 15
       }
     },
     {
@@ -195,7 +195,7 @@
       "keys": ["dong2", "deng2", "dung2", "dang2", "ding3", "dong3", "deng3", "dung3", "dang3", "ding4"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 21
+        "line": 16
       }
     },
     {
@@ -204,7 +204,7 @@
       "keys": ["dong3", "deng3", "dung3", "dang3", "ding4", "dong4", "deng4", "dung4", "dang4", "ding5"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 22
+        "line": 17
       }
     },
     {
@@ -213,7 +213,7 @@
       "keys": ["dang1", "ding2", "dong2", "deng2", "dung2", "dang2", "ding3", "dong3", "deng3", "dung3"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 23
+        "line": 18
       }
     },
     {
@@ -222,7 +222,7 @@
       "keys": ["deng2", "dung2", "dang2", "ding3", "dong3", "deng3", "dung3", "dang3", "ding4", "dong4", "deng4", "dung4"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 24
+        "line": 19
       }
     },
     {
@@ -231,7 +231,7 @@
       "keys": ["K"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 27
+        "line": 22
       }
     },
     {
@@ -240,7 +240,7 @@
       "keys": ["G", "GL", "P", "T"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 28
+        "line": 23
       }
     },
     {
@@ -249,7 +249,7 @@
       "keys": ["dag", "dug", "du"],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 29
+        "line": 24
       }
     }
   ],
@@ -1660,7 +1660,7 @@
       "texts": [],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 56
+        "line": 41
       }
     },
     {
@@ -1758,7 +1758,7 @@
       "texts": [],
       "source": {
         "file": "./templates/gong-kebyar.nts",
-        "line": 56
+        "line": 41
       }
     }
   ],
