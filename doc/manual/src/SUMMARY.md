@@ -1,5 +1,7 @@
 # Summary
 
+[Introduction](introduction.md)
+
 - [Gallery](gallery.md)
 - [Getting started: installing notasi](getting-started.md)
 - [Tutorial](tutorial.md)

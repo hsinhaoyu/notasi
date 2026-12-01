@@ -1,63 +1,37 @@
 # Gallery
+<!-- owner: user -->
 
-notasi draws gamelan music as colourful scores in which its structure is
-easy to see. This page shows one passage drawn in six ways, each
-suited to a different purpose.
+## A simple kotekan pattern
 
-The passage is a reyong kotekan from *Gambangan*, after Colin McPhee's
-transcription (*Balinese Ceremonial Music*, 1940). Two players, the
-polos and the sangsih, play notes that fit together into one fast,
-continuous line; a fuller version adds two more players an octave
-higher. All six drawings come from one file,
-[gambangan-excerpt.nts](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/gambangan-excerpt.nts),
-in which the music is written once and each drawing is one score.
+[[source code](https://github.com/hsinhaoyu/notasi/blob/dev/examples/gallery/gambangan-excerpt.nts)]
 
-## The pattern
+This is a short passage of an interlocking pattern (_[kotekan](https://en.wikipedia.org/wiki/Kotekan)_), played by two musicians on the _reyong_. The _reyong_ is an instrument of twelve kettles, played by four musicians. The next two figures show the parts played by the musicians at chair 1 and chair 2, each on its own. Each row is a kettle, and each colour is a pitch:
 
-![The kotekan: each note drawn where it is struck](gallery/gambangan-excerpt_two-players.png)
+![](gallery/gambangan-excerpt_two-players-polos.png)
 
-Each kettle of the reyong has a row, and each note is a square where it
-is struck, so the interlocking of the two parts shows at a glance: one
-player's notes fill the other's gaps. The colours follow the pitches, the
-same in every octave.
+![](gallery/gambangan-excerpt_two-players-sangsih.png)
 
-## Notes as long as they sound
+Put together, the two parts interlock to form one musical phrase:
+
+![](gallery/gambangan-excerpt_two-players.png)
+
+The figures above use a display option, `:show-duration no`, to show only when each kettle is struck. Without it, each note is drawn as long as it lasts. The figure below also uses a different colour palette:
 
 ![The same passage, each note as long as it sounds](gallery/gambangan-excerpt_two-players-show-duration.png)
 
-The file keeps how long each note lasts, as McPhee writes it, sixteenths
-and eighths. Drawn at their lengths, the notes show where a kettle rings
-on, and the reyong's damped strokes become longer boxes.
-
-## For the players
+In the figure below, a red border tells one player's notes from the other's (`:part-marker ((chair2 :border "#d62728"))`), and each note shows the number of the kettle played (`:note-label key-number`):
 
 ![Key numbers in each note, and one player's notes outlined](gallery/gambangan-excerpt_two-players-keys.png)
 
-Each note shows its key number, counted from the reyong's lowest kettle,
-which is how a player finds it. One player's notes are outlined in red,
-so each can follow their own part where the two meet on the same
-kettle.
-
-## A compact view
+For musicians learning to play the piece, it is sometimes more convenient to show each player's notes on a single row:
 
 ![One row per player, with key numbers](gallery/gambangan-excerpt_two-players-parts-color.png)
 
-One row per player instead of one per kettle: shorter, and closer to a
-part a player reads from, with the key number in each note.
-
-## Names only
+And sometimes even the colours are a distraction (`:fill none`):
 
 ![One row per player, the notes' names without colour](gallery/gambangan-excerpt_two-players-parts.png)
 
-The same rows without colour, each note written by its letter (`i`,
-`o`, `e`, `u`, `a` for ding, dong, deng, dung, dang), much as a cipher
-notation writes it. Handy for printing in black and white.
-
-## Four players
+The figures above show only the notes of two players. The last figure shows the whole range of the _reyong_. The third and fourth players often play the same parts as the first and second, an octave higher, and notasi's `octave` form makes these easy to write, as `(octave 1 @polos)`:
 
 ![Four players on every kettle of the reyong](gallery/gambangan-excerpt_four-players.png)
 
-The fuller version: two more players double the polos and sangsih an
-octave higher, written once and moved up an octave. Every kettle of
-the reyong has a row, numbered 1 to 12, and the notes of players 2 and
-4 carry a dot.

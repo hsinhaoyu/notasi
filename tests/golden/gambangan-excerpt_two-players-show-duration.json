@@ -39,7 +39,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -48,7 +48,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -57,7 +57,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -66,7 +66,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -75,7 +75,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -84,7 +84,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -93,7 +93,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -102,7 +102,7 @@
                   "dur": 1,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -111,7 +111,7 @@
                   "dur": 1,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -120,7 +120,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -129,7 +129,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -138,7 +138,7 @@
                   "dur": 1,
                   "row": 4,
                   "text": null,
-                  "fill": "#decbe4",
+                  "fill": "#e78ac3",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -147,7 +147,7 @@
                   "dur": 2,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -156,7 +156,7 @@
                   "dur": 1,
                   "row": 4,
                   "text": null,
-                  "fill": "#decbe4",
+                  "fill": "#e78ac3",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -165,7 +165,7 @@
                   "dur": 2,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -174,7 +174,7 @@
                   "dur": 1,
                   "row": 4,
                   "text": null,
-                  "fill": "#decbe4",
+                  "fill": "#e78ac3",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -183,7 +183,7 @@
                   "dur": 2,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -192,7 +192,7 @@
                   "dur": 1,
                   "row": 4,
                   "text": null,
-                  "fill": "#decbe4",
+                  "fill": "#e78ac3",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -201,7 +201,7 @@
                   "dur": 1,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -210,7 +210,7 @@
                   "dur": 1,
                   "row": 4,
                   "text": null,
-                  "fill": "#decbe4",
+                  "fill": "#e78ac3",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -219,7 +219,7 @@
                   "dur": 2,
                   "row": 3,
                   "text": null,
-                  "fill": "#fed9a6",
+                  "fill": "#a6d854",
                   "text_color": "#222222",
                   "continued": false
                 }
@@ -234,7 +234,7 @@
                   "dur": 2,
                   "row": 1,
                   "text": null,
-                  "fill": "#b3cde3",
+                  "fill": "#fc8d62",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -243,7 +243,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -252,7 +252,7 @@
                   "dur": 1,
                   "row": 1,
                   "text": null,
-                  "fill": "#b3cde3",
+                  "fill": "#fc8d62",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -261,7 +261,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -270,7 +270,7 @@
                   "dur": 2,
                   "row": 1,
                   "text": null,
-                  "fill": "#b3cde3",
+                  "fill": "#fc8d62",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -279,7 +279,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -288,7 +288,7 @@
                   "dur": 2,
                   "row": 1,
                   "text": null,
-                  "fill": "#b3cde3",
+                  "fill": "#fc8d62",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -297,7 +297,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -306,7 +306,7 @@
                   "dur": 1,
                   "row": 1,
                   "text": null,
-                  "fill": "#b3cde3",
+                  "fill": "#fc8d62",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -315,7 +315,7 @@
                   "dur": 2,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -324,7 +324,7 @@
                   "dur": 2,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -333,7 +333,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -342,7 +342,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -351,7 +351,7 @@
                   "dur": 1,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -360,7 +360,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -369,7 +369,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -378,7 +378,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -387,7 +387,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -396,7 +396,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -405,7 +405,7 @@
                   "dur": 2,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -414,7 +414,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": null,
-                  "fill": "#ccebc5",
+                  "fill": "#8da0cb",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -423,7 +423,7 @@
                   "dur": 1,
                   "row": 2,
                   "text": null,
-                  "fill": "#fbb4ae",
+                  "fill": "#66c2a5",
                   "text_color": "#222222",
                   "continued": false
                 }

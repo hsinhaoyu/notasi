@@ -67,7 +67,8 @@ show it, then show what comes out.
 ## Outline
 
 Five chapters (ADRs 0076, 0078), each with a landing page saying what
-it is for; the manual opens on the Gallery, with no introduction. Three levels: chapter, page, sub-page; the
+it is for, after a short introduction (ADR 0079): what notasi is, the
+README's opening example, a link to the repository, and the chapters. Three levels: chapter, page, sub-page; the
 sidebar folds. Add a page to `src/SUMMARY.md` only when it is written.
 
 1. **Gallery**: drawings that show what notasi can do, from
