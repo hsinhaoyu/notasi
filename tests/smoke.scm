@@ -1,11 +1,15 @@
 ;;; Smoke test: all modules load, and the test harness works.
 
 (use-modules (srfi srfi-64)
-             (gamelan model)
-             (gamelan reader)
-             (gamelan layout)
-             (gamelan typst)
-             (gamelan analysis))
+             (notasi piece)
+             (notasi expand)
+             (notasi reader)
+             (notasi layout)
+             (notasi json-writer)
+             (notasi style)
+             (notasi command)
+             (notasi export-piece)
+             (notasi typst))
 
 (test-begin "smoke")
 (test-assert "modules load" #t)

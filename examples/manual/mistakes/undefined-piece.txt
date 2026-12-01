@@ -1,0 +1,1 @@
+undefined-piece.nts:8: there is no piece called `shrot'

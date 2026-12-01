@@ -1,0 +1,105 @@
+(use gong-kebyar)
+
+(pattern sangsih :instrument reyong
+  o3:1/2 e3:1/4 o3 | - e3 o3:1/2 | e3:1/4 o3:1/2 e3:1/4 | o3 e3:1/2 e3:1/4 |
+  /
+  _ e3 e3 i3 | - e3 i3:1/2 | e3:1/4 i3:1/2 e3:1/4 | i3:1/2 e3:1/4 i3 |)
+
+(pattern polos :instrument reyong
+  -:1/4 a2 i3:1/2 | a2:1/4 i3:1/2 a2:1/4 | i3:1/2 a2:1/4 i3 | - i3 a2 i3 |
+  /
+  _ u2 a2:1/2 | u2:1/4 a2:1/2 u2:1/4 | a2:1/2 u2:1/4 a2 | - u2 a2:1/2 |)
+
+(section kotekan
+  (part :instrument reyong :name chair2  @sangsih)
+  (part :instrument reyong :name chair1  @polos))
+
+;; Four players: the two voices, and each again an octave higher.
+(section kotekan-4
+  (part :instrument reyong :name chair4       (octave 1 @sangsih))
+  (part :instrument reyong :name chair3       (octave 1 @polos))
+  (part :instrument reyong :name chair2        @sangsih)
+  (part :instrument reyong :name chair1        @polos))
+
+(piece gambangan "Gambangan (excerpt): reyong kotekan"
+  kotekan)
+
+(piece gambangan-4 "Gambangan (excerpt): reyong kotekan, four players"
+  kotekan-4)
+
+;; Example 0: Only shows the onset of a note, to make the pattern easier to see. 
+(score two-players-polos
+  :piece gambangan 
+  :show-duration no 
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes :subtitle "Chair 1"   
+    chair1 )
+)
+
+(score two-players-sangsih
+  :piece gambangan 
+  :show-duration no 
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes :subtitle "Chair 2"   
+    chair2 )
+)
+
+;; Example 1: Only shows the onset of a note, to make the pattern easier to see. 
+(score two-players
+  :piece gambangan 
+  :show-duration no 
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes  
+    chair1 chair2))
+
+;; Example 2: The duration of each note is stored, and can be displayed if needed.
+(score two-players-show-duration
+  :piece gambangan
+  :palette set2
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes  
+    chair1 chair2))
+
+;; Example 3: Display the key number for the benefit of musicians.  Also use a marker to show the notes played by the two players.
+(score two-players-keys
+  :piece gambangan
+  :show-duration no
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong" :rows notes
+         :note-label key-number
+         :part-marker ((chair2 :border "#d62728"))
+    chair1 chair2))
+
+;; Example 4: A compact view
+(score two-players-parts-color
+  :piece gambangan 
+  :show-duration no 
+  :note-label key-number
+  :note-label-octave no 
+  :rows parts 
+  (group "Reyong"
+    chair2 chair1))
+
+;; Example 5: Colors can be turned off if needed.
+(score two-players-parts
+  :piece gambangan 
+  :title ""
+  :show-duration no 
+  :note-label key-number
+  :rows parts 
+  :fill none
+  (group "Reyong"
+    chair2 chair1))
+
+;; Example 6: Show the score for the 4 players
+(score four-players 
+  :piece gambangan-4 
+  :show-duration no
+  :caption "Source: Balinese Ceremonial Music - Gambangan, transcr. Colin McPhee (1940)"
+  (group "Reyong"
+    :rows notes
+    :keys all
+    :row-label-octave no
+    :key-numbers yes
+    :part-marker ((chair2 :symbol dot) (chair4 :symbol dot))
+    chair1 chair2 chair3 chair4))

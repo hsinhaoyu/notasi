@@ -1,0 +1,1 @@
+undefined-section.nts:1: there is no section called `C'

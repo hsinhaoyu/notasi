@@ -1,0 +1,19 @@
+(piece "Sung lines")
+
+(use gong-kebyar)
+
+;; The pitches as syllables: ringing (nang) and cut short (na').
+(scale selisir
+  (ding :alias (i ning) :display "ning" :damped "ni'")
+  (dong :alias (o nong) :display "nong" :damped "no'")
+  (deng :alias (e neng) :display "neng" :damped "ne'")
+  (dung :alias (u nung) :display "nung" :damped "nu'")
+  (dang :alias (a nang) :display "nang" :damped "na'"))
+
+(part :instrument reyong :name polos    a2:1/4 _  a2 i3 | _  a2 i3 _  | i3 a2 _  i3 | a2 _  a2 i3)
+(part :instrument reyong :name sangsih  e3:1/4 o3 e3 _  | o3 e3 _  o3 | _  e3 o3 _  | e3 o3 e3 _)
+
+;; Each part on a row of its own, names only, "-" while a note is held.
+(score sung :fill none :note-label pitch-display-name :note-label-octave no :rows parts :holds dash
+    :cell-width "3em"
+  (group "Reyong" (polos :label "Polos") (sangsih :label "Sangsih")))

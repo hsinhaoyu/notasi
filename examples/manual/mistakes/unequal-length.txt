@@ -1,0 +1,1 @@
+unequal-length.nts:5: part `two': lasts 3 pulses, but part `one' lasts 4; every part must have the same length

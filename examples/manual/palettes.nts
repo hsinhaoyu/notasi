@@ -1,0 +1,25 @@
+(piece "The palettes")
+
+(use gong-kebyar)
+
+;; The same five notes, one for each pitch of the scale (ding, dong,
+;; deng, dung, dang), once for each palette.
+(part :instrument jublag :name pastel1  i2 o2 e2 u2 a2)
+(part :instrument jublag :name pastel2  i2 o2 e2 u2 a2)
+(part :instrument jublag :name set1  i2 o2 e2 u2 a2)
+(part :instrument jublag :name set2  i2 o2 e2 u2 a2)
+(part :instrument jublag :name set3  i2 o2 e2 u2 a2)
+(part :instrument jublag :name dark2  i2 o2 e2 u2 a2)
+(part :instrument jublag :name paired  i2 o2 e2 u2 a2)
+(part :instrument jublag :name accent  i2 o2 e2 u2 a2)
+
+;; One row per palette, each note with its name.
+(score palettes :rows parts :row-labels none :note-label pitch-display-name
+  (group "pastel1" :palette pastel1 pastel1)
+  (group "pastel2" :palette pastel2 pastel2)
+  (group "set1" :palette set1 set1)
+  (group "set2" :palette set2 set2)
+  (group "set3" :palette set3 set3)
+  (group "dark2" :palette dark2 dark2)
+  (group "paired" :palette paired paired)
+  (group "accent" :palette accent accent))

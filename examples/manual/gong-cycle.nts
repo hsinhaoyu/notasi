@@ -1,0 +1,8 @@
+(piece "Gilak" :colotomy gilak :pickup 1)
+
+;; gong-kebyar defines the gilak cycle: gong lanang on pulse 4, kempur
+;; on 5 and 7, gong on 8.
+(use gong-kebyar)
+
+;; One pulse before the cycle, on the gong; then the cycle.
+(part :instrument ugal  a1 || o2 i2 e2 o2 | a1 o2 i2 a1 ||)

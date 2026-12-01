@@ -1,0 +1,1 @@
+show-duration-value.nts:5: `:show-duration' must be yes or no, not short

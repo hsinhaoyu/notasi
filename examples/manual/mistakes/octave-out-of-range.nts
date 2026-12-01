@@ -1,0 +1,4 @@
+(piece "Polos")
+(use gong-kebyar)
+(pattern polos :instrument pemade e3 o3 - o3)
+(part :instrument kantilan (octave 2 @polos))

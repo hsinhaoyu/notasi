@@ -1,0 +1,4 @@
+(piece "Kendang")
+(strokes kendang-strokes dag dug x2)
+(instrument kendang kendang-strokes dag dug x2)
+(part :instrument kendang dag dug x2 dug)

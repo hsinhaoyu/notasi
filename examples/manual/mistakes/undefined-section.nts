@@ -1,0 +1,5 @@
+(piece "Two sections" :colotomy gilak
+  A C)
+(use gong-kebyar)
+(section A
+  (part :instrument ugal  o2 i2 e2 o2 | a1 o2 i2 a1 ||))

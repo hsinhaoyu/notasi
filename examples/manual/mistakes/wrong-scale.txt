@@ -1,0 +1,1 @@
+wrong-scale.nts:6: part `reyong', pulse 1: pattern `figure' is written for `gender', on scale `pelog'; `reyong' has scale `selisir'

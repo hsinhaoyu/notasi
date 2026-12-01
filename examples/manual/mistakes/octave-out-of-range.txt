@@ -1,0 +1,1 @@
+octave-out-of-range.nts:4: part `kantilan', pulse 1: moved by 2 octaves, note `deng3' leaves instrument `kantilan'

@@ -1,0 +1,1 @@
+reserved-name.nts:2: `x2' can't name a pitch or stroke: it is reserved

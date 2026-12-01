@@ -1,0 +1,7 @@
+(use gong-kebyar)
+(section A
+  (part :instrument ugal  o2 i2 e2 o2 | a1 o2 i2 a1 ||))
+(piece "Gilak, once" :colotomy gilak
+  A)
+(piece "Gilak, twice" :colotomy gilak
+  (x2 A))
