@@ -16,9 +16,11 @@
 ;; (the note before keeps sounding) is _ .
 
 ;; The pokok, 8 pulses, as Gold writes it for the jublag: . 1 . 6 . 3 . 2
-;; It starts with a hold: the note before it keeps sounding.
+;; It starts with a hold: the note before it keeps sounding. Each note
+;; carries Gold's number as a (text ...), two pulses long, so that the
+;; kotekan score can print it under the jublag (its annotation row).
 (pattern pokok :instrument jublag :short "pokok"
-  _ i2 _ a2 _ e2 _ o2)
+  _ (text "1" 2) i2 _ (text "6" 2) a2 _ (text "3" 2) e2 _ (text "2" 2) o2)
 
 ;; The ugal's pokok, with the 6 (a) displaced an octave down.
 (pattern pokok-ugal :instrument ugal :short "pokok"
@@ -36,41 +38,42 @@
 ;; pulse. In the first pulse both parts anticipate the tone; in the
 ;; second the polos stays on it and the sangsih plays the key above.
 ;;
-;; Each figure's short name is the jublag key of the pokok tone it
-;; serves, counted from 1 at the jublag's lowest key, as the kotekan
-;; score numbers the jublag's notes:
+;; Each figure's short name is Gold's number for the pokok tone it
+;; serves, the same number the kotekan score prints under the jublag.
+;; Gold numbers the five pitches 1 2 3 5 6, skipping 4: they are five
+;; of the seven tones of the scale they are drawn from (pelog), counted
+;; from 1. So the numbers are not the jublag's key numbers:
 ;;
-;;   jublag key   1    2    3    4    5
-;;   pitch        i2   o2   e2   u2   a2
-;;   Gold         1    2    3    5    6
+;;   pitch          i    o    e    u    a
+;;   Gold's number  1    2    3    5    6
+;;   jublag key     1    2    3    4    5
 ;;
-;; So the pokok 1 6 3 2 (i a e o) is on keys 1 5 3 2, and the figures
-;; are named "1", "5", "3", "2". The names are ours: Gold's figure 3.1
-;; doesn't name the figures, it only writes the pokok's cipher under
-;; the ugal.
+;; The pokok i a e o is 1 6 3 2, and the figures are named "1", "6",
+;; "3", "2". The names are ours: Gold's figure 3.1 doesn't name the
+;; figures, it only writes the pokok's numbers under the ugal.
 
-(pattern polos-1 :instrument pemade :short "1"     ; on i, key 1
+(pattern polos-1 :instrument pemade :short "1"     ; i, 1
   o3:1/4 i3 i3 - | i3 - i3 -)
-(pattern polos-3 :instrument pemade :short "3"     ; on e, key 3
+(pattern polos-3 :instrument pemade :short "3"     ; e, 3
   a2:1/4 e3 e3 - | e3 - e3 -)
-(pattern sangsih-1 :instrument pemade :short "1"   ; on i, key 1
+(pattern sangsih-1 :instrument pemade :short "1"   ; i, 1
   -:1/4 i3 i3 o3 | - o3 - o3)
 
 ;; One pass of the melody, 8 pulses. The figures on a (6) and o (2) are
 ;; the figure on i (1) moved a pitch down and up; the sangsih on e (3)
 ;; is its figure on i moved two pitches up. A moved figure is renamed
-;; with the jublag key of its pokok tone (see the table above), so that
-;; polos and sangsih carry the same names: "1", "5", "3", "2".
+;; with Gold's number for its pokok tone (see the table above), so that
+;; polos and sangsih carry the same names: "1", "6", "3", "2".
 (pattern polos :instrument pemade :short "norot"
-  @polos-1                         ; i, key 1
-  (@ polos-1 :step -1 :short "5")  ; a, key 5
-  @polos-3                         ; e, key 3
-  (@ polos-1 :step 1  :short "2")) ; o, key 2
+  @polos-1                         ; i, 1
+  (@ polos-1 :step -1 :short "6")  ; a, 6
+  @polos-3                         ; e, 3
+  (@ polos-1 :step 1  :short "2")) ; o, 2
 (pattern sangsih :instrument pemade :short "norot"
-  @sangsih-1                         ; i, key 1
-  (@ sangsih-1 :step -1 :short "5")  ; a, key 5
-  (@ sangsih-1 :step 2  :short "3")  ; e, key 3
-  (@ sangsih-1 :step 1  :short "2")) ; o, key 2
+  @sangsih-1                         ; i, 1
+  (@ sangsih-1 :step -1 :short "6")  ; a, 6
+  (@ sangsih-1 :step 2  :short "3")  ; e, 3
+  (@ sangsih-1 :step 1  :short "2")) ; o, 2
 
 ;; ---------------------------------------------------------------
 ;; The music: one section, the gong cycle, which the piece's body plays
@@ -110,17 +113,19 @@
   (group "Gong, kempli"  :short "G. K." :note-label pitch-display-name :note-label-octave no  gong kempli))
 
 ;; An excerpt: the kotekan against the pokok, one pass of the melody
-;; (cycle 1, pulses 1 to 8). Each jublag note shows its key number, and
-;; each norot figure is named below the gangsa by the key number of the
-;; pokok tone it serves (see the patterns), so the two can be matched.
-;; The other parts are not printed.
+;; (cycle 1, pulses 1 to 8). Each jublag note is named below the jublag
+;; by Gold's number (from the pokok pattern's texts), and each norot
+;; figure is named below the gangsa by the number of the pokok tone it
+;; serves (see the patterns), so the two can be matched. The other parts
+;; are not printed.
 (score kotekan :title "Norot kotekan against the pokok"
     :from (1 1) :to (1 8) :labels long :cycle-numbers no
     :caption "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005)."
   (group "Gangsa pemade"
       :annotation-part polos :annotation-level 1 :annotation-text short
     polos sangsih)
-  (group "Jublag" :note-label key-number
+  (group "Jublag" :annotation-part jublag :annotation-level 1
+      :annotation-align center
     jublag))
 
 ;; Collapsed: each part on a single row, labelled at the left, with every

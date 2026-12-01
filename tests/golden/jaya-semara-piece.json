@@ -261,7 +261,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 20
+        "line": 22
       }
     },
     {
@@ -272,7 +272,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 24
+        "line": 26
       }
     },
     {
@@ -283,7 +283,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 28
+        "line": 30
       }
     },
     {
@@ -294,7 +294,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 32
+        "line": 34
       }
     },
     {
@@ -305,7 +305,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 52
+        "line": 55
       }
     },
     {
@@ -316,7 +316,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 54
+        "line": 57
       }
     },
     {
@@ -327,7 +327,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 56
+        "line": 59
       }
     },
     {
@@ -338,7 +338,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 64
+        "line": 67
       }
     },
     {
@@ -349,7 +349,7 @@
       "annotation": null,
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 69
+        "line": 72
       }
     }
   ],
@@ -591,7 +591,7 @@
         },
         {
           "pattern": "polos-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 3,
@@ -636,7 +636,7 @@
         },
         {
           "pattern": "polos-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 11,
@@ -665,7 +665,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 89
+        "line": 92
       }
     },
     {
@@ -905,7 +905,7 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 3,
@@ -950,7 +950,7 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 11,
@@ -979,7 +979,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 90
+        "line": 93
       }
     },
     {
@@ -1056,7 +1056,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 91
+        "line": 94
       }
     },
     {
@@ -1173,7 +1173,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 92
+        "line": 95
       }
     },
     {
@@ -1247,10 +1247,51 @@
           "depth": 0
         }
       ],
-      "texts": [],
+      "texts": [
+        {
+          "start": 2,
+          "length": 2,
+          "text": "1"
+        },
+        {
+          "start": 4,
+          "length": 2,
+          "text": "6"
+        },
+        {
+          "start": 6,
+          "length": 2,
+          "text": "3"
+        },
+        {
+          "start": 8,
+          "length": 2,
+          "text": "2"
+        },
+        {
+          "start": 10,
+          "length": 2,
+          "text": "1"
+        },
+        {
+          "start": 12,
+          "length": 2,
+          "text": "6"
+        },
+        {
+          "start": 14,
+          "length": 2,
+          "text": "3"
+        },
+        {
+          "start": 16,
+          "length": 2,
+          "text": "2"
+        }
+      ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 93
+        "line": 96
       }
     },
     {
@@ -1307,7 +1348,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 94
+        "line": 97
       }
     },
     {
@@ -1547,7 +1588,7 @@
         },
         {
           "pattern": "polos-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 3,
@@ -1592,7 +1633,7 @@
         },
         {
           "pattern": "polos-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 11,
@@ -1621,7 +1662,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 95
+        "line": 98
       }
     },
     {
@@ -1861,7 +1902,7 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 3,
@@ -1906,7 +1947,7 @@
         },
         {
           "pattern": "sangsih-1",
-          "short": "5",
+          "short": "6",
           "long": "1",
           "annotation": null,
           "start": 11,
@@ -1935,7 +1976,7 @@
       "texts": [],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 96
+        "line": 99
       }
     },
     {
@@ -2130,7 +2171,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 104
+            "line": 107
           }
         },
         {
@@ -2168,7 +2209,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 105
+            "line": 108
           }
         },
         {
@@ -2201,7 +2242,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 106
+            "line": 109
           }
         },
         {
@@ -2234,7 +2275,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 107
+            "line": 110
           }
         },
         {
@@ -2267,7 +2308,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 108
+            "line": 111
           }
         },
         {
@@ -2300,7 +2341,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 109
+            "line": 112
           }
         },
         {
@@ -2338,13 +2379,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 110
+            "line": 113
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 101
+        "line": 104
       }
     },
     {
@@ -2408,7 +2449,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 120
+            "line": 124
           }
         },
         {
@@ -2424,11 +2465,18 @@
               "show_duration": true
             }
           ],
-          "note_label": "key-number",
+          "note_label": "none",
           "note_label_octave": true,
           "fill": "colour",
           "holds": "none",
-          "annotation": null,
+          "annotation": {
+            "part": "jublag",
+            "position": "below",
+            "align": "center",
+            "level": 1,
+            "text": "annotation",
+            "label": null
+          },
           "keys": "used",
           "row_label_octave": true,
           "key_numbers": false,
@@ -2441,13 +2489,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 123
+            "line": 127
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 117
+        "line": 121
       }
     },
     {
@@ -2499,7 +2547,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 133
+            "line": 138
           }
         },
         {
@@ -2532,7 +2580,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 134
+            "line": 139
           }
         },
         {
@@ -2565,7 +2613,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 135
+            "line": 140
           }
         },
         {
@@ -2598,7 +2646,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 136
+            "line": 141
           }
         },
         {
@@ -2631,7 +2679,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 137
+            "line": 142
           }
         },
         {
@@ -2664,7 +2712,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 138
+            "line": 143
           }
         },
         {
@@ -2697,7 +2745,7 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 139
+            "line": 144
           }
         },
         {
@@ -2735,13 +2783,13 @@
           "background": "grid",
           "source": {
             "file": "examples/gallery/jaya-semara.nts",
-            "line": 140
+            "line": 145
           }
         }
       ],
       "source": {
         "file": "examples/gallery/jaya-semara.nts",
-        "line": 131
+        "line": 136
       }
     }
   ]
