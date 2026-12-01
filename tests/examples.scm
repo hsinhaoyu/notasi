@@ -53,12 +53,14 @@
 ;;;   one with `:rows' parts or compact.
 ;;; - In `collapsed', the group holding the gong and kempli parts has
 ;;;   `:rows compact' and lays out as exactly two rows in every system.
-;;; - Annotation rows, below their group: Jaya Semara's polos group in
-;;;   `collapsed' reads 1 6 3 2 1 6 3 2 (the melody twice), and the
-;;;   group of `kotekan' holding polos reads 1 6 3 2; Baris's reyong
-;;;   group (the group holding polos) in `collapsed' includes "na' - ni'".
+;;; - Annotation rows, below their group: the group of Jaya Semara's
+;;;   `kotekan' holding polos reads 1 5 3 2 (the jublag's key numbers;
+;;;   since its rewrite in iteration 8, its `collapsed' has no annotation
+;;;   row); Baris's reyong group (the group holding polos) in `collapsed'
+;;;   includes "na' - ni'".
 ;;; - Piece information: Jaya Semara has composer "I Wayan Beratha",
-;;;   composition-year "1964" and a non-empty source and remarks; Baris
+;;;   composition-year "1964" and a non-empty source (and, since its
+;;;   rewrite in iteration 8, no remarks, on purpose); Baris
 ;;;   has a non-empty source and no composer (and, since its rewrite in
 ;;;   iteration 8, no remarks, on purpose).
 ;;; - Acceptance 2 (an image NAME_SCORE.png for every score) is already
@@ -431,12 +433,8 @@ holding PART, or #f."
                       (figure-groups fig gk)))))))))
    (list (list "jaya-semara" jaya-semara) (list "baris" baris)))
 
-  (test-equal "jaya-semara: collapsed's polos group has an annotation row below: 1 6 3 2, twice"
-    '(("1" "6" "3" "2" "1" "6" "3" "2") ("below"))
-    (annotation-check jaya-semara 'collapsed 'polos))
-
-  (test-equal "jaya-semara: kotekan's pemade group has an annotation row below: 1 6 3 2"
-    '(("1" "6" "3" "2") ("below"))
+  (test-equal "jaya-semara: kotekan's pemade group has an annotation row below: 1 5 3 2"
+    '(("1" "5" "3" "2") ("below"))
     (annotation-check jaya-semara 'kotekan 'polos))
 
   (let ((check (annotation-check baris 'collapsed 'polos)))
@@ -452,8 +450,6 @@ holding PART, or #f."
     (info-ref jaya-semara 'composition-year))
   (test-assert "jaya-semara: a source"
     (non-empty-string? (info-ref jaya-semara 'source)))
-  (test-assert "jaya-semara: remarks"
-    (non-empty-string? (info-ref jaya-semara 'remarks)))
   (test-assert "baris: a source"
     (non-empty-string? (info-ref baris 'source)))
   (test-assert "baris: no composer"

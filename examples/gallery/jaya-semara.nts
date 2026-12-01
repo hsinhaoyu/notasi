@@ -1,78 +1,76 @@
-;; "Jaya Semara": one gong cycle of the pangecet. The composer, the
-;; source (which part comes from which figure of Gold's book) and what
-;; is left out are in the piece form below.
-;;
-;; Gold's cipher in this notation: 1 2 3 5 6 are i o e u a, and a cipher
-;; dot (an empty beat on which the note keeps sounding) is _ .
-;;
-;; The pokok is a four-note descending melody, 8 pulses long, played
-;; twice in each 16-pulse gong cycle. Gold reads it starting from the
-;; gong stroke, so the piece opens with a one-pulse pickup on the gong,
-;; where every part plays 2 (o): the end of the melody, which the piece
-;; takes from the end of its music, :pickup (from-end 1).
-
-(piece "Jaya Semara: pangecet" :colotomy bapang-16 :pickup (from-end 1)
-  :composer "I Wayan Beratha" :composition-year "1964"
-  :source "Lisa Gold, Music in Bali (2005): the gong pattern from activity 2.4 (p. 43); the jublag, jegogan and panyacah from activities 3.1 and 3.2 (pp. 56-58); the gangsa norot kotekan and the ugal from figure 3.1 (p. 61); the instruments' ranges from figure 2.7 (p. 40)"
-  :remarks "Not notated: the reyong norot (described but not written out in the book), the alternation with nyog-cag kotekan, dynamics and tempo."
+(piece "Jaya Semara: pangecet"
+  :colotomy bapang-16
+  :pickup (from-end 1)
+  :composer "I Wayan Beratha"
+  :composition-year "1964"
+  :source "Lisa Gold, Music in Bali (2005)"
   norot)
 
 (use gong-kebyar)
-
-;; The instruments, with Gold's ranges (figure 2.7), and the gongs come
-;; from the template.
-
-;; The meter is the 16-pulse bapang, from the template (Gold, pp. 57,
-;; 58 and 140): kempur, klentong, kempur, gong, kempur on 4 and 12,
-;; klentong on 8, gong on 16.
 
 ;; ---------------------------------------------------------------
 ;; Patterns. Each part below is built from these. Each pattern says
 ;; which instrument it is written for, and is checked against its keys.
 
+;; Gold writes pitches in cipher: 1 2 3 5 6 are i o e u a, and a dot
+;; (the note before keeps sounding) is _ .
+
 ;; The pokok, 8 pulses, as Gold writes it for the jublag: . 1 . 6 . 3 . 2
 ;; It starts with a hold: the note before it keeps sounding.
-(pattern pokok :instrument jublag :short "pokok" :long "Pokok: 1 6 3 2"
+(pattern pokok :instrument jublag :short "pokok"
   _ i2 _ a2 _ e2 _ o2)
 
 ;; The ugal's pokok, with the 6 (a) displaced an octave down.
-(pattern pokok-ugal :instrument ugal :short "pokok" :long "Pokok: 1 6 3 2, low 6"
+(pattern pokok-ugal :instrument ugal :short "pokok"
   _ i2 _ a1 _ e2 _ o2)
 
 ;; The panyacah fills in the pokok: 6 1 5 6 2 3 1 2
 (pattern panyacah-fill :instrument panyacah :short "fill"
-    :long "Panyacah: 6 1 5 6 2 3 1 2"
   a3 i3 u3 a3 o3 e3 i3 o3)
 
 ;; The jegogan plays every other pokok tone: . . . 6 . . . 2
-(pattern jegogan-pokok :instrument jegogan :short "jegogan" :long "Jegogan: 6 2"
+(pattern jegogan-pokok :instrument jegogan :short "jegogan"
   _ _ _ a1 _ _ _ o1)
 
 ;; Norot kotekan: a 2-pulse figure for each pokok tone, four notes per
 ;; pulse. In the first pulse both parts anticipate the tone; in the
 ;; second the polos stays on it and the sangsih plays the key above.
-(pattern polos-1 :instrument pemade :short "1" :long "Norot polos on 1"
+;;
+;; Each figure's short name is the jublag key of the pokok tone it
+;; serves, counted from 1 at the jublag's lowest key, as the kotekan
+;; score numbers the jublag's notes:
+;;
+;;   jublag key   1    2    3    4    5
+;;   pitch        i2   o2   e2   u2   a2
+;;   Gold         1    2    3    5    6
+;;
+;; So the pokok 1 6 3 2 (i a e o) is on keys 1 5 3 2, and the figures
+;; are named "1", "5", "3", "2". The names are ours: Gold's figure 3.1
+;; doesn't name the figures, it only writes the pokok's cipher under
+;; the ugal.
+
+(pattern polos-1 :instrument pemade :short "1"     ; on i, key 1
   o3:1/4 i3 i3 - | i3 - i3 -)
-(pattern polos-3 :instrument pemade :short "3" :long "Norot polos on 3"
+(pattern polos-3 :instrument pemade :short "3"     ; on e, key 3
   a2:1/4 e3 e3 - | e3 - e3 -)
-(pattern sangsih-1 :instrument pemade :short "1" :long "Norot sangsih on 1"
+(pattern sangsih-1 :instrument pemade :short "1"   ; on i, key 1
   -:1/4 i3 i3 o3 | - o3 - o3)
 
-;; One pass of the melody, 8 pulses. The figures on 6 and 2 are the
-;; figure on 1 moved a pitch down and up; the sangsih on 3 is its
-;; figure on 1 moved two pitches up. A moved figure is given the name of
-;; the pokok tone it serves, so that polos and sangsih carry the same
-;; names: "1", "6", "3", "2".
-(pattern polos :instrument pemade :short "norot" :long "Norot kotekan, polos"
-  @polos-1
-  (@ polos-1 :step -1 :short "6" :long "Norot polos on 6")
-  @polos-3
-  (@ polos-1 :step 1  :short "2" :long "Norot polos on 2"))
-(pattern sangsih :instrument pemade :short "norot" :long "Norot kotekan, sangsih"
-  @sangsih-1
-  (@ sangsih-1 :step -1 :short "6" :long "Norot sangsih on 6")
-  (@ sangsih-1 :step 2  :short "3" :long "Norot sangsih on 3")
-  (@ sangsih-1 :step 1  :short "2" :long "Norot sangsih on 2"))
+;; One pass of the melody, 8 pulses. The figures on a (6) and o (2) are
+;; the figure on i (1) moved a pitch down and up; the sangsih on e (3)
+;; is its figure on i moved two pitches up. A moved figure is renamed
+;; with the jublag key of its pokok tone (see the table above), so that
+;; polos and sangsih carry the same names: "1", "5", "3", "2".
+(pattern polos :instrument pemade :short "norot"
+  @polos-1                         ; i, key 1
+  (@ polos-1 :step -1 :short "5")  ; a, key 5
+  @polos-3                         ; e, key 3
+  (@ polos-1 :step 1  :short "2")) ; o, key 2
+(pattern sangsih :instrument pemade :short "norot"
+  @sangsih-1                         ; i, key 1
+  (@ sangsih-1 :step -1 :short "5")  ; a, key 5
+  (@ sangsih-1 :step 2  :short "3")  ; e, key 3
+  (@ sangsih-1 :step 1  :short "2")) ; o, key 2
 
 ;; ---------------------------------------------------------------
 ;; The music: one section, the gong cycle, which the piece's body plays
@@ -82,8 +80,10 @@
 ;; Each part: the 8-pulse melody twice (one 16-pulse cycle), ||. The
 ;; pickup is its last pulse, on the gong.
 ;;
-;; The kantilan plays the pemade's polos an octave higher; only the
-;; kantilan score prints it.
+;; The kantilan plays the pemade's kotekan an octave higher: its polos and
+;; sangsih are the pemade's, written once each, as (octave 1 @polos) and
+;; (octave 1 @sangsih). The full and collapsed scores print them, above
+;; the pemade.
 
 (section norot
   (part :instrument pemade :name polos    (x2 @polos)         ||)
@@ -92,17 +92,16 @@
   (part :instrument panyacah              (x2 @panyacah-fill) ||)
   (part :instrument jublag                (x2 @pokok)         ||)
   (part :instrument jegogan               (x2 @jegogan-pokok) ||)
-  (part :instrument kantilan :name kantilan-polos  (x2 (octave 1 @polos)) ||))
+  (part :instrument kantilan :name kantilan-polos   (x2 (octave 1 @polos))   ||)
+  (part :instrument kantilan :name kantilan-sangsih (x2 (octave 1 @sangsih)) ||))
 
 ;; ---------------------------------------------------------------
-;; Scores: how the music is printed.
+;; Scores
 
-;; The full score. The gong and kempli parts are generated from the
-;; colotomy; they are printed by naming them like any other part.
-;; Notes are colours only, except the gongs and kempli, which show their
-;; letters.
 (score full :palette pastel1
     :font-size "8pt" :cell-width "2em" :cell-height "2em"
+    :caption "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005)."
+  (group "Gangsa kantilan" :short "Kan." :subtitle "norot" kantilan-polos kantilan-sangsih)
   (group "Gangsa pemade" :short "Pem." :subtitle "norot"  polos sangsih)
   (group "Ugal"          :short "Ug."   ugal)
   (group "Panyacah"      :short "Pny."  panyacah)
@@ -111,35 +110,31 @@
   (group "Gong, kempli"  :short "G. K." :note-label pitch-display-name :note-label-octave no  gong kempli))
 
 ;; An excerpt: the kotekan against the pokok, one pass of the melody
-;; (cycle 1, pulses 1 to 8), with each norot figure named below the
-;; gangsa. The other parts are not printed.
+;; (cycle 1, pulses 1 to 8). Each jublag note shows its key number, and
+;; each norot figure is named below the gangsa by the key number of the
+;; pokok tone it serves (see the patterns), so the two can be matched.
+;; The other parts are not printed.
 (score kotekan :title "Norot kotekan against the pokok"
     :from (1 1) :to (1 8) :labels long :cycle-numbers no
+    :caption "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005)."
   (group "Gangsa pemade"
       :annotation-part polos :annotation-level 1 :annotation-text short
     polos sangsih)
-  (group "Jublag"        jublag))
+  (group "Jublag" :note-label key-number
+    jublag))
 
 ;; Collapsed: each part on a single row, labelled at the left, with every
-;; note's name written in its coloured cell. The pemade polos and sangsih
-;; are printed as two groups, so each gets its own label; below the
-;; polos, a row names each norot figure by the pokok tone it serves. The
-;; gongs share one row and the kempli has the other, with their letters.
+;; note's name written in its coloured cell. The kantilan's and the
+;; pemade's polos and sangsih are each a group of their own, so each
+;; gets its own label. The gongs share one row and the kempli has the
+;; other, with their letters.
 (score collapsed :note-label pitch-display-name :note-label-octave no :rows compact
     :caption "Source: Lisa Gold, Music in Bali: Experiencing Music, Expressing Culture (Oxford University Press, 2005)."
-  (group "Gangsa - Sangsih" sangsih)
-  (group "Gangsa - Polos"
-      :annotation-part polos :annotation-level 1 :annotation-text short
-    polos)
-  (group "Panyacah"         panyacah)
-;;  (group "Ugal"             ugal)
-  (group "Jublag"           jublag)
-  (group "Jegogan"          jegogan)
-  (group "Gong, kempli"     gong kempli))
-
-;; The kantilan: the pemade's polos an octave higher, written once, as
-;; (octave 1 @polos), against the pemade's polos and sangsih.
-(score kantilan :title "Kantilan: the polos an octave higher"
-    :from (1 1) :to (1 8) :labels long :cycle-numbers no
-  (group "Gangsa kantilan" kantilan-polos)
-  (group "Gangsa pemade"   polos sangsih))
+  (group "Kantilan - Sangsih" kantilan-sangsih)
+  (group "Kantilan - Polos"   kantilan-polos)
+  (group "Gangsa - Sangsih"   sangsih)
+  (group "Gangsa - Polos"     polos)
+  (group "Panyacah"           panyacah)
+  (group "Jublag"             jublag)
+  (group "Jegogan"            jegogan)
+  (group "Gong, kempli"       gong kempli))
