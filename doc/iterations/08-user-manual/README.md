@@ -81,7 +81,10 @@ the design ideas:
   Gallery is a single page the reader scrolls through, drawings mixed
   with commentary, and the manual has no introduction: it opens on the
   Gallery; installing is its own chapter, "Getting started: installing
-  notasi", before the Tutorial (ADR 0078).
+  notasi", before the Tutorial (ADR 0078). Changed again on
+  2026-12-01: a reader can reach the manual without the README, so it
+  opens with a short introduction after all, recycled from the README's
+  opening, with a link to the repository (ADR 0079).
 - **Tutorial:** getting started and Gambangan in this iteration; Baris
   later. The tutorial has its own step-by-step files in
   `examples/manual/`, ending at a file that matches the gallery's
