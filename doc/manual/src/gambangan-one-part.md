@@ -30,6 +30,23 @@ notasi render gambangan.nts
 Each kettle the part plays has a row, and each note is a box as long as
 it sounds. notasi adds the kempli, the steady beat, by itself.
 
+## Where the note names come from
+
+The note names aren't built into notasi: `(use gong-kebyar)` brings
+them in, with the instruments. It is a **template**, a file of scales
+and instruments any piece can load. Its scale, selisir, names the five
+pitches `i o e u a` (ding, dong, deng, dung, dang), and each instrument
+has the keys shown below. Each column is one key, lowest on the left,
+and a heavier line starts each octave:
+
+![The keys of each instrument in the gong kebyar template](figures/gong-kebyar-keys.png)
+
+So the reyong's twelve kettles run from `e2` to `u4`. A note the
+instrument doesn't have is
+[an error](errors.md#note-not-on-the-instrument). To see everything the template
+holds, or to write one for your own gamelan, see
+[Templates](templates.md).
+
 ## By key number
 
 You can also write a note as its key: the number of the kettle on the
