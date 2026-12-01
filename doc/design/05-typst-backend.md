@@ -707,9 +707,9 @@ can't start, and the shell says so.
 
 **`notasi --version`** prints `notasi VERSION` on one line to standard
 output and exits with status 0, where VERSION is notasi's version
-(`0.7.0`, or `0.7.0-dev` on `dev`, as the tags are written without
-the `v`). It is kept in one place, in `(notasi command)`, and set when
-a version is tagged. `notasi --help` lists it in the usage.
+(`0.1.0`, as the tags are written without the `v`). It is kept in
+one place, in `(notasi command)`, and set when a version is released;
+between releases, `dev` keeps the last release's number (ADR 0081). `notasi --help` lists it in the usage.
 
 The logic is in the module `(notasi command)`:
 `(run-notasi args)` takes the arguments after the program name (a list

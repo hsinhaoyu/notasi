@@ -30,7 +30,7 @@ Emacs 30 or later:
 ```elisp
 (use-package notasi-mode
   :vc (:url "https://github.com/hsinhaoyu/notasi"
-       :lisp-dir "editors/emacs" :branch "dev"))
+       :lisp-dir "editors/emacs" :branch "main"))
 ```
 
 In Emacs 29:
@@ -39,7 +39,7 @@ In Emacs 29:
 (unless (package-installed-p 'notasi-mode)
   (package-vc-install
    '(notasi-mode :url "https://github.com/hsinhaoyu/notasi"
-                 :lisp-dir "editors/emacs" :branch "dev")))
+                 :lisp-dir "editors/emacs" :branch "main")))
 ```
 
 The first time Emacs starts with it, it downloads notasi from GitHub,

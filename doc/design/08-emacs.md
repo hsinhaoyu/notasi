@@ -39,7 +39,7 @@ tests included, since `package-vc` compiles every file in
 - **Name:** `notasi-mode`, the package and the major mode.
 - **An Emacs package:** the standard headers, with
   `Package-Requires: ((emacs "29.1"))` and `Version:` notasi's version
-  (`0.4.0`; on `dev` too, since package versions can't carry `-dev`);
+  (`0.1.0` since the first release, ADR 0081; `0.4.0` before);
   `lexical-binding`; autoload cookies on the mode and on its
   `auto-mode-alist` entry for `.nts`, so installing it is enough and
   nothing needs `require`; every setting in a `notasi` customisation
@@ -286,8 +286,8 @@ Decided when `feat/emacs-docs` started:
   ADR 0066; in the README until `feat/readme-sections`):
   `use-package :vc` for Emacs 30 and later and `package-vc-install`
   for Emacs 29, both with `:url "https://github.com/hsinhaoyu/notasi"`,
-  `:lisp-dir "editors/emacs"` and `:branch "dev"` (until notasi is
-  released to `main`). The README's section comes after "Drawing a
+  `:lisp-dir "editors/emacs"` and `:branch "main"` (`"dev"` until
+  the first release, ADR 0081). The README's section comes after "Drawing a
   score" and links to the chapter.
 - **The manual's chapter** is a part of its own, "Writing in Emacs",
   of six short pages: Installing (Guile, Typst, the package); Your
@@ -367,11 +367,11 @@ own branch and PR into `dev`, started with `/start-milestone <branch>`:
      the hidden file `.notasi-preview-FILE` (`.notasi-preview-jaya-semara.nts`);
      the picture `DIR/NAME.svg`, or `DIR/piece.svg` without a score
      name. `notasi-preview-redraw` returns the drawing's process.
-   - **`notasi --version`** prints `notasi 0.7.0-dev` on `dev`, from
+   - **`notasi --version`** prints `notasi 0.1.0`, from
      `notasi-version` in `(notasi command)`. The mode runs it once per
      program found; when its numbers (ignoring `-dev`) are older than
-     the package's, the preview's header line says "This notasi (0.3.0)
-     is older than notasi-mode (0.4.0)" after the title, until the next
+     the package's, the preview's header line says "This notasi (0.0.9)
+     is older than notasi-mode (0.1.0)" after the title, until the next
      drawing, and the score is still drawn.
    - **The picture fits** the preview's width, and refits when the
      window changes size.

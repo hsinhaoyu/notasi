@@ -1,6 +1,8 @@
 # Iteration 8: the user manual
 
-Status: building
+Status: done
+
+Closed on 2026-12-02, and released as notasi's first version, v0.1.0 (ADR 0081): versions are now numbered by release, and the old tags were deleted. The acceptance test passes (`make check` and `make manual`, in CI too), with changes agreed in review, marked below: the Gallery grew beyond Gambangan at the user's request (item 3), the error messages stay on one page with topic headings (item 6), and following the Linux steps by hand on a Linux machine moved to the backlog (item 4). Along the way, Baris and Jaya Semara were rewritten and given their own Gallery sections, and the template's label column now fits its labels in any font (ADR 0080). `/doc-audit` was run before closing; its fixes are in the closing PR.
 
 ## Goal
 
@@ -10,8 +12,8 @@ with one job, built in small steps.
 
 1. **Gallery**: drawings that show what notasi is good for, with text
    that explains what each one shows.
-2. **Tutorial**: a friendly introduction through two worked pieces, a
-   simple kotekan (Gambangan) and a fuller piece (Baris).
+2. **Tutorial**: a friendly introduction through a worked piece, a
+   simple kotekan (Gambangan); a fuller piece (Baris) is later.
 3. **Reference**: the full rules a user needs (notation, score settings,
    the `notasi` command, templates, error messages), so the manual no
    longer sends readers to the design docs.
@@ -34,18 +36,23 @@ Agreed (2026-11-30):
    `two-players-parts-color`, `two-players-parts`, `four-players`), and
    only those for now, on a single page (ADR 0078), each drawing with
    text, and a link to the file on `dev`; `tests/manual.scm` checks that the images
-   and the links exist.
+   and the links exist. *Changed in review:* the Gallery shows more of
+   Gambangan's scores, and Baris and Jaya Semara, each with text, as
+   the user asked.
 4. "Getting started: installing notasi", a chapter before the
    Tutorial (ADR 0078), covers installing on macOS and on Linux, a check
    that notasi works straight after cloning, and setting up a folder
    of your own with a `notasi` command that works anywhere; a new user
    can follow it on a Mac, or a Linux machine, with nothing installed.
+   *Changed in review:* CI installs and runs everything on Linux, but
+   following the page by hand on a Linux machine is in the backlog.
 5. The Tutorial takes the reader through Gambangan, from the first part
    to a drawn score, with its own files in `examples/manual/`. Baris is
    later.
 6. Every form, score setting and command option that works now has a
    Reference page, and the error messages are split into pages by
-   topic.
+   topic. *Changed in review:* the error messages are one page with a
+   heading for each topic; splitting it is in the backlog.
 7. `make check` and `make manual` pass, in CI too, and the manual is
    published from `dev` (ADR 0077).
 
@@ -74,7 +81,8 @@ in CLAUDE.md, in one PR. Settled with the user (2026-11-30), beyond
 the design ideas:
 
 - **Publishing:** the manual is deployed from `dev`, and gallery links
-  point to `dev` (ADR 0077); `-dev` tags go on as before.
+  point to `dev` (ADR 0077); `-dev` tags go on as before (until ADR
+  0081: no more tags for iterations, and users install from `main`).
 - **Gallery:** the six scores of `gambangan-excerpt.nts`, their
   captions drawn from the file's "Example 1-6" comments and shaped with
   the user. Changed while building the skeleton (2026-11-30): the
