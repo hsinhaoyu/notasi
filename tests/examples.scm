@@ -59,7 +59,8 @@
 ;;;   group (the group holding polos) in `collapsed' includes "na' - ni'".
 ;;; - Piece information: Jaya Semara has composer "I Wayan Beratha",
 ;;;   composition-year "1964" and a non-empty source and remarks; Baris
-;;;   has a non-empty source and remarks and no composer.
+;;;   has a non-empty source and no composer (and, since its rewrite in
+;;;   iteration 8, no remarks, on purpose).
 ;;; - Acceptance 2 (an image NAME_SCORE.png for every score) is already
 ;;;   checked for every gallery file by "The set of images" above.
 ;;; Choices made where the docs are not explicit:
@@ -455,8 +456,6 @@ holding PART, or #f."
     (non-empty-string? (info-ref jaya-semara 'remarks)))
   (test-assert "baris: a source"
     (non-empty-string? (info-ref baris 'source)))
-  (test-assert "baris: remarks"
-    (non-empty-string? (info-ref baris 'remarks)))
   (test-assert "baris: no composer"
     (and baris (not (assq 'composer (piece-info baris))))))
 

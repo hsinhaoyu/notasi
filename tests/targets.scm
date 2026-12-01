@@ -2,6 +2,13 @@
 ;;; targets, Gold's Jaya Semara and Tenzer's Baris, read and draw; and of
 ;;; iteration 3 (milestone feat/examples), Baris's colour score (below).
 ;;;
+;;; Since iteration 8 (2026-12-01), examples/gallery/baris.nts is a
+;;; rewrite: its Tenzer-layout scores (full, polos-alone, sangsih-alone,
+;;; kendang-composite) were retired on purpose, and the colour score is
+;;; called `ensemble'.  The tests of those Tenzer-layout scores (the
+;;; score list and GL shown as "G") went with them; the colour score's
+;;; tests now check `ensemble'.
+;;;
 ;;; Written from doc/iterations/02-gold-and-tenzer/README.md (the
 ;;; acceptance test and milestone 3's decisions), the targets in its
 ;;; targets/ folder (their score names), 01-notation.md (colotomy),
@@ -34,26 +41,24 @@
 ;;; `:display'), 02-piece.md (the score and group records), 04-layout.md
 ;;; (lanes, `display', "Golden tests") and ADR 0040, not from the
 ;;; implementation:
-;;; - Baris has a fifth score, `colour', after the four Tenzer-style
-;;;   ones; it renders and has its golden file baris_colour.json.
-;;; - Baris's gong instrument keeps the template's strokes: GL's own
-;;;   display form is "GL".  The four Tenzer-style scores' gong group
-;;;   shows GL as "G" (`:display ((GL "G"))'); `colour' does not.
-;;; - `colour' has Jaya Semara's look: gong-last numbering, every group
+;;; - Baris has a score in colour, `ensemble' (`colour' until iteration
+;;;   8); it renders and has its golden file baris_ensemble.json.
+;;; - Baris's gongs (since iteration 8): its own colotomy, gilak-2-split,
+;;;   plays the gong and the kempur as two parts, and the score
+;;;   `kendang-gong' has a gong group holding both.
+;;; - `ensemble' has Jaya Semara's look: gong-last numbering, every group
 ;;;   with notes rows, colour fill, no note names, keys used and grid
 ;;;   background; one system (no system-length, no breaks); two kendang
 ;;;   groups, "Kendang lanang" and "Kendang wadon", holding the parts on
 ;;;   the instruments kendang-lanang and kendang-wadon.  Its figure has one
 ;;;   system, and the gong group's lanes include "G" and "GL".
-;;;   Since 2026-11-26 Baris uses the template's `gilak-2', which strikes
-;;;   G where `gilak' strikes GL, so the lanes include "G" and not "GL".
+;;;   Since 2026-11-26 Baris uses gilak-2 (since iteration 8 its own
+;;;   gilak-2-split), which strikes G where `gilak' strikes GL, so the
+;;;   lanes include "G" and not "GL".
 ;;; - Jaya Semara and Baris each have a score `collapsed' (2026-11-26).
 ;;; Choices made where the docs are not explicit:
 ;;; - The gong group of a score is the group with a part on the instrument
 ;;;   `gong'; the gong group in the figure is the one at the same index.
-;;; - A Tenzer-style score without a gong group (some excerpts have no
-;;;   gongs, and `:display' must name a stroke of the group's instruments)
-;;;   is not checked for `:display'; `full' must have one.
 ;;; - A kendang group's parts are compared with the instrument's parts as
 ;;;   sets (the order within the group is not checked).
 ;;;
@@ -212,11 +217,8 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
 ;;; a kantilan part written with (octave 1 @polos)).
 (define targets
   '(("jaya-semara" (full kotekan collapsed kantilan))
-    ("baris" (full polos-alone sangsih-alone kendang-composite colour
-              collapsed))))
-
-;;; Baris's scores in Tenzer's style (iteration 2's).
-(define tenzer-scores '(full polos-alone sangsih-alone kendang-composite))
+    ("baris" (kendang-parts kendang-compact kendang-gong ensemble
+              ensemble-compact collapsed))))
 
 (define (instrument-named pc name)
   (find (lambda (i) (eq? (instrument-name i) name)) (piece-instruments pc)))
@@ -319,42 +321,27 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
    targets))
 
 ;;; ------------------------------------------------------------------
-;;; Baris's gongs: the template's GL, shown as "G" in Tenzer's scores
+;;; Baris's gongs: the gong and the kempur as two parts (gilak-2-split)
 
 (test-group "baris gongs"
-  (let ((pc (read-example "baris")))
+  (let* ((pc (read-example "baris"))
+         (score (and pc (piece-score pc 'kendang-gong)))
+         (i (and score (gong-group-index score)))
+         (group (and i (list-ref (score-groups score) i))))
     (test-assert "(baris reads)" (piece? pc))
-    (when pc
-      (let* ((gong (instrument-named pc 'gong))
-             (gl (and gong (find (lambda (d) (eq? 'GL (pitch-name d)))
-                                 (scale-pitches (instrument-scale gong))))))
-        (test-assert "the instrument gong has the stroke GL" gl)
-        (test-equal "GL's own display form is \"GL\"" "GL"
-          (and gl (pitch-display gl))))
-      (for-each
-       (lambda (name)
-         (let* ((score (piece-score pc name))
-                (i (and score (gong-group-index score)))
-                (group (and i (list-ref (score-groups score) i))))
-           (test-assert (format #f "(baris has the score ~a)" name) score)
-           (when (or group (eq? name 'full))
-             (test-equal (format #f "~a: the gong group shows GL as \"G\"" name)
-               "G" (and group (ref (group-display group) 'GL))))))
-       tenzer-scores)
-      (let* ((score (piece-score pc 'colour))
-             (i (and score (gong-group-index score)))
-             (group (and i (list-ref (score-groups score) i))))
-        (test-assert "colour: has a gong group" group)
-        (test-assert "colour: the gong group has no display for GL"
-          (and group (not (assq 'GL (group-display group)))))))))
+    (test-assert "kendang-gong has a gong group" group)
+    (test-equal "kendang-gong's gong group holds the parts gong and kempur"
+      '(gong kempur)
+      (and group (group-part-names group)))))
 
 ;;; ------------------------------------------------------------------
-;;; Baris's colour score: Jaya Semara's look, one system, two kendang groups
+;;; Baris's colour score, `ensemble': Jaya Semara's look, one system, two
+;;; kendang groups
 
-(test-group "baris colour"
+(test-group "baris ensemble"
   (let* ((pc (read-example "baris"))
-         (score (and pc (piece-score pc 'colour))))
-    (test-assert "baris has the score colour" score)
+         (score (and pc (piece-score pc 'ensemble))))
+    (test-assert "baris has the score ensemble" score)
     (when score
       (test-equal "numbering gong-last" 'gong-last (score-numbering score))
       (test-equal "no system-length" #f (score-system-length score))
@@ -393,7 +380,7 @@ test writes into demo-dir (tenzer1, an example until 2026-11-28)."
                              (vector->list (ref (vector-ref groups i) 'rows)))))
             (test-assert "the gong group's lanes include \"G\""
               (and lanes (member "G" lanes)))
-            (test-assert "the gong group's lanes don't include \"GL\" (gilak-2)"
+            (test-assert "the gong group's lanes don't include \"GL\" (gilak-2-split)"
               (and lanes (not (member "GL" lanes))))))))))
 
 (remove-tree tmp-dir)
