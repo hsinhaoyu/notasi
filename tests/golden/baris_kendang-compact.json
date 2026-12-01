@@ -1,67 +1,44 @@
 {
   "version": 4,
-  "title": "Baris",
+  "title": "Baris (excerpt)",
   "subtitle": null,
   "steps_per_pulse": 4,
   "sizes": {
     "font_size": null,
-    "label_width": "8.7em",
+    "label_width": "9.9em",
     "key_width": "0.0em",
-    "row_label_width": "1.0em",
+    "row_label_width": "4.1em",
     "cell_width": "3em",
     "cell_height": "2em"
   },
   "systems": [
     {
       "start": 0,
-      "steps": 8,
+      "steps": 36,
       "header": {
-        "cycle_label": "Cycle",
-        "pulse_label": "Beats (Clap)",
-        "cycles": [
-          {
-            "column": 0,
-            "text": "0"
-          },
-          {
-            "column": 4,
-            "text": "1"
-          }
-        ],
-        "pulses": ["1", null, null, null, "2", null, null, null],
+        "cycle_label": null,
+        "pulse_label": "Beats",
+        "cycles": null,
+        "pulses": ["1", null, null, null, "2", null, null, null, "3", null, null, null, "4", null, null, null, "5", null, null, null, "6", null, null, null, "7", null, null, null, "8", null, null, null, "1", null, null, null],
         "pulse_lines": true
       },
-      "lines": ["none", "none", "none", "none", "cycle", "none", "none", "none"],
+      "lines": ["none", "none", "none", "none", "cycle", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none"],
       "groups": [
         {
-          "label": "Kendang",
+          "label": "",
           "subtitle": null,
-          "rows": [""],
+          "rows": ["Kempli"],
           "key_numbers": null,
           "voices": [
             {
-              "name": "lanang-lh",
-              "marker": null,
-              "events": []
-            },
-            {
-              "name": "lanang-rh",
+              "name": "kempli",
               "marker": null,
               "events": [
                 {
-                  "start": 1,
+                  "start": 0,
                   "dur": 1,
                   "row": 0,
-                  "text": "dug",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 3,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "du'",
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
@@ -70,63 +47,70 @@
                   "start": 4,
                   "dur": 1,
                   "row": 0,
-                  "text": "dug",
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 6,
+                  "start": 8,
                   "dur": 1,
                   "row": 0,
-                  "text": "dug",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                }
-              ]
-            },
-            {
-              "name": "wadon-lh",
-              "marker": null,
-              "events": []
-            },
-            {
-              "name": "wadon-rh",
-              "marker": null,
-              "events": [
-                {
-                  "start": 0,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 2,
+                  "start": 12,
                   "dur": 1,
                   "row": 0,
-                  "text": "dag",
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 5,
+                  "start": 16,
                   "dur": 1,
                   "row": 0,
-                  "text": "dag",
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 7,
+                  "start": 20,
                   "dur": 1,
                   "row": 0,
-                  "text": "dag",
+                  "text": "K",
+                  "fill": null,
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 24,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "K",
+                  "fill": null,
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 28,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "K",
+                  "fill": null,
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 32,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "K",
                   "fill": null,
                   "text_color": "#222222",
                   "continued": false
@@ -137,64 +121,29 @@
           "annotation": null,
           "pulse_lines": true,
           "row_lines": true
-        }
-      ]
-    },
-    {
-      "start": 8,
-      "steps": 28,
-      "header": {
-        "cycle_label": "Cycle",
-        "pulse_label": "Beats (Clap)",
-        "cycles": [],
-        "pulses": ["3", null, null, null, "4", null, null, null, "5", null, null, null, "6", null, null, null, "7", null, null, null, "8", null, null, null, "1", null, null, null],
-        "pulse_lines": true
-      },
-      "lines": ["none", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none", "pulse", "none", "none", "none"],
-      "groups": [
+        },
         {
-          "label": "Kendang",
+          "label": "Kendang lanang",
           "subtitle": null,
           "rows": [""],
           "key_numbers": null,
           "voices": [
             {
               "name": "lanang-lh",
-              "marker": null,
+              "marker": {
+                "symbol": "none",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": "#1f78b4",
+                "border_width": null
+              },
               "events": [
                 {
-                  "start": 9,
+                  "start": 17,
                   "dur": 1,
                   "row": 0,
                   "text": "pak",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 13,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "pak",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 15,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "pak",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 19,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "pak",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -203,7 +152,34 @@
                   "dur": 1,
                   "row": 0,
                   "text": "pak",
-                  "fill": null,
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 23,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "pak",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 27,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "pak",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 29,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "pak",
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 }
@@ -211,23 +187,29 @@
             },
             {
               "name": "lanang-rh",
-              "marker": null,
+              "marker": {
+                "symbol": "none",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": "#ff7f00",
+                "border_width": null
+              },
               "events": [
                 {
-                  "start": 0,
+                  "start": 1,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 2,
+                  "start": 3,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -236,43 +218,61 @@
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 7,
+                  "start": 6,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 11,
+                  "start": 8,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 17,
+                  "start": 10,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 23,
+                  "start": 12,
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 15,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dug",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 19,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dug",
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -281,58 +281,66 @@
                   "dur": 1,
                   "row": 0,
                   "text": "dug",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
                 {
-                  "start": 27,
+                  "start": 31,
                   "dur": 1,
                   "row": 0,
-                  "text": "du'",
-                  "fill": null,
+                  "text": "dug",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 33,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dug",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 35,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dug",
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 }
               ]
-            },
+            }
+          ],
+          "annotation": null,
+          "pulse_lines": true,
+          "row_lines": true
+        },
+        {
+          "label": "Kendang wadon",
+          "subtitle": null,
+          "rows": [""],
+          "key_numbers": null,
+          "voices": [
             {
               "name": "wadon-lh",
-              "marker": null,
+              "marker": {
+                "symbol": "none",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": "#1f78b4",
+                "border_width": null
+              },
               "events": [
                 {
-                  "start": 10,
+                  "start": 18,
                   "dur": 1,
                   "row": 0,
                   "text": "kap",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 14,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "kap",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 16,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "kap",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 20,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "kap",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -341,76 +349,7 @@
                   "dur": 1,
                   "row": 0,
                   "text": "kap",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                }
-              ]
-            },
-            {
-              "name": "wadon-rh",
-              "marker": null,
-              "events": [
-                {
-                  "start": 1,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 3,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 5,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "da'",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 6,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 8,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 12,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
-                  "text_color": "#222222",
-                  "continued": false
-                },
-                {
-                  "start": 18,
-                  "dur": 1,
-                  "row": 0,
-                  "text": "dag",
-                  "fill": null,
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -418,8 +357,128 @@
                   "start": 24,
                   "dur": 1,
                   "row": 0,
+                  "text": "kap",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 28,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "kap",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 30,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "kap",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                }
+              ]
+            },
+            {
+              "name": "wadon-rh",
+              "marker": {
+                "symbol": "none",
+                "symbol_size": null,
+                "symbol_color": null,
+                "border": "#ff7f00",
+                "border_width": null
+              },
+              "events": [
+                {
+                  "start": 0,
+                  "dur": 1,
+                  "row": 0,
                   "text": "dag",
-                  "fill": null,
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 2,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 5,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 7,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 9,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 11,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 13,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 14,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 16,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 20,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 },
@@ -428,7 +487,25 @@
                   "dur": 1,
                   "row": 0,
                   "text": "dag",
-                  "fill": null,
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 32,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
+                  "text_color": "#222222",
+                  "continued": false
+                },
+                {
+                  "start": 34,
+                  "dur": 1,
+                  "row": 0,
+                  "text": "dag",
+                  "fill": "#e6e6e6",
                   "text_color": "#222222",
                   "continued": false
                 }
@@ -442,5 +519,5 @@
       ]
     }
   ],
-  "caption": "Singing the composite drum part (for one person)"
+  "caption": "Kendang parts for Baris. Source: Michael Tenzer, Balinese Gamelan Music, 3rd edition (Tuttle Publishing, 2011)"
 }
