@@ -61,6 +61,6 @@ When each instrument's notes, which never overlap, are drawn on a single row, it
 
 ![The whole ensemble, each instrument on one row](gallery/baris_ensemble-compact.png)
 
-Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row:
+Each instrument can be drawn in its own way. The next figure shows the _reyong_'s notes on several rows, while every other instrument is drawn on one row. It also adds an annotation row under the _reyong_, which can hold comments, such as the syllables sung for the _reyong_'s repeated figure:
 
 ![Each instrument on one row with its notes' names, and the reyong's figures named](gallery/baris_collapsed.png)
