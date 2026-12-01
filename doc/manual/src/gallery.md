@@ -73,9 +73,11 @@ This example is one gong cycle of the _pangecet_ (the closing portion of the pie
 
 The first figure shows the melody once, on two instruments:
 
-- The _pokok_ is the core melody, played here by the _jublag_: _ding_, _dang_, _deng_ and _dong_, each held for two pulses. Each of the _jublag_'s notes shows its key number: _ding_ is key 1, _dong_ key 2, _deng_ key 3 and _dang_ key 5.
+- The _pokok_ is the core melody, played here by the _jublag_: _ding_, _dang_, _deng_ and _dong_, each held for two pulses. The row under the _jublag_ gives each note's number: 1 6 3 2.
 - Above it, the two players of the _gangsa pemade_ play _norot_ (the "following" _kotekan_). For each note of the _pokok_, the two parts together play a two-pulse figure that keeps returning to that note, decorated with the key above it. Each figure reaches its note a pulse before the _jublag_ plays it.
-- The numbers in the row under the _gangsa_ name each figure after the _pokok_ note it goes with, using that note's key number on the _jublag_. So the row reads 1 5 3 2, matching the numbers in the _jublag_'s notes. Gold writes the same melody as 1 6 3 2, in cipher, a number notation borrowed from Java in which _dang_ is always 6. The numbers here are key numbers, not cipher.
+- The row under the _gangsa_ names each figure by the number of the _pokok_ note it goes with, so it also reads 1 6 3 2.
+
+The numbers are the ones Gold uses for the five pitches: _ding_ 1, _dong_ 2, _deng_ 3, _dung_ 5 and _dang_ 6. There is no 4 because the five pitches are taken from a scale of seven, and each number is the pitch's place in that scale. So the numbers are not key numbers: _dang_ is 6, though it is the _jublag_'s fifth key.
 
 ![The norot kotekan against the pokok](gallery/jaya-semara_kotekan.png)
 

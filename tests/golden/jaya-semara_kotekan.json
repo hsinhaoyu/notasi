@@ -345,7 +345,7 @@
               {
                 "start": 8,
                 "dur": 8,
-                "text": "5",
+                "text": "6",
                 "align": "left",
                 "continued": false
               },
@@ -382,7 +382,7 @@
                   "start": 0,
                   "dur": 4,
                   "row": 2,
-                  "text": "2",
+                  "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": true
@@ -391,7 +391,7 @@
                   "start": 4,
                   "dur": 8,
                   "row": 3,
-                  "text": "1",
+                  "text": null,
                   "fill": "#fbb4ae",
                   "text_color": "#222222",
                   "continued": false
@@ -400,7 +400,7 @@
                   "start": 12,
                   "dur": 8,
                   "row": 0,
-                  "text": "5",
+                  "text": null,
                   "fill": "#fed9a6",
                   "text_color": "#222222",
                   "continued": false
@@ -409,7 +409,7 @@
                   "start": 20,
                   "dur": 8,
                   "row": 1,
-                  "text": "3",
+                  "text": null,
                   "fill": "#ccebc5",
                   "text_color": "#222222",
                   "continued": false
@@ -418,7 +418,7 @@
                   "start": 28,
                   "dur": 4,
                   "row": 2,
-                  "text": "2",
+                  "text": null,
                   "fill": "#b3cde3",
                   "text_color": "#222222",
                   "continued": false
@@ -426,7 +426,40 @@
               ]
             }
           ],
-          "annotation": null,
+          "annotation": {
+            "position": "below",
+            "label": null,
+            "items": [
+              {
+                "start": 4,
+                "dur": 8,
+                "text": "1",
+                "align": "center",
+                "continued": false
+              },
+              {
+                "start": 12,
+                "dur": 8,
+                "text": "6",
+                "align": "center",
+                "continued": false
+              },
+              {
+                "start": 20,
+                "dur": 8,
+                "text": "3",
+                "align": "center",
+                "continued": false
+              },
+              {
+                "start": 28,
+                "dur": 4,
+                "text": "2",
+                "align": "center",
+                "continued": false
+              }
+            ]
+          },
           "pulse_lines": true,
           "row_lines": true
         }

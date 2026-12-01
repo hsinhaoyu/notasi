@@ -433,9 +433,13 @@ holding PART, or #f."
                       (figure-groups fig gk)))))))))
    (list (list "jaya-semara" jaya-semara) (list "baris" baris)))
 
-  (test-equal "jaya-semara: kotekan's pemade group has an annotation row below: 1 5 3 2"
-    '(("1" "5" "3" "2") ("below"))
+  (test-equal "jaya-semara: kotekan's pemade group has an annotation row below: 1 6 3 2"
+    '(("1" "6" "3" "2") ("below"))
     (annotation-check jaya-semara 'kotekan 'polos))
+
+  (test-equal "jaya-semara: kotekan's jublag group has an annotation row below: 1 6 3 2, the same numbers"
+    '(("1" "6" "3" "2") ("below"))
+    (annotation-check jaya-semara 'kotekan 'jublag))
 
   (let ((check (annotation-check baris 'collapsed 'polos)))
     (test-assert "baris: collapsed's reyong group has an annotation row naming na' - ni'"
